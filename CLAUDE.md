@@ -11,6 +11,7 @@ Cizí data se nepoužívají (povolené by byly jen CC0 šablony – zatím žá
 ## Navázání a plán
 - Postup a zásady: `STRATEGIE.md`. Plán další iterace (projít každý objekt, texturu, fyziku i průběh): `AUDIT.md`.
   Jak začít novou sešnu (repo, GitHub, artefakt, startovní prompt): `NAVAZANI.md`. Reference: `REFERENCE.md`.
+- **První úkol:** `HLASENI_2026-11-28_HD520.md` (bílé plátno na Intel HD 520, ztráta kontextu v prvním snímku).
 - Stav k 2026-11-28 v noci: iterace 1–7 hotové. Iterace 7 = jádro bez grafiky, zbraně, hašení, následky; 39 scénářů, 36 assetů.
   Artefakt je **veřejný**: novou verzi publikovat jen po výslovném souhlasu Ondřeje v dané sešně (D-055).
 - Obecný model (jeden popis ohně a výbuchu, přestup tepla, vznícení, následky): **`MODEL.md`**. Analýza tématu: `ANALYZA_2026-11-27.md`.
@@ -106,6 +107,8 @@ Parametry URL: `?scn=<id>&tier=0..5&wind=0..3&o2=0..1&t=<s>&ui=0`.
 - `Debris.burst` přičítá k výšce 0,2 m (nábojnice a střepy posunout dolů). Čas `start`/`end` zdroje se počítá od jeho
   vytvoření, `Q(t)` dostává čas od `start`.
 - Výbuchy přes `fx.blast(spec, pos, { src })` (působí na okna, nálože, plameny); `fx.addExplosion` je jen obraz.
+- „Shader Error 1282 – VALIDATE_STATUS false“ s prázdným výpisem u všech materiálů naráz = ztráta kontextu, ne chyba
+  shaderu; hlášení Chrome o ztrátě na řádku za koncem souboru = přišla zvenčí (proces GPU, ovladač), ne z našeho kódu.
 - Úvodní obrazovka nesmí viset: výjimka při startu končí hlášením (`fatal` v `main.js`, D-048). Testy hlídají i prostředí
   uživatele: zvětšení stránky (`test:layout`), start bez WebGL a ztrátu kontextu (`test:nogl`).
 - Hledání na Commons: názvy kategorií neodhadovat (většina neexistuje) – krátké textové dotazy o 2–3 slovech fungují líp.

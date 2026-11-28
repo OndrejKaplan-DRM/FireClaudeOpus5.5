@@ -16,8 +16,10 @@
   Commity: `400d72a` (rozložení D-047), `768e17c` (start bez WebGL D-048), `7cef94c` (iterace 7), `d5c4d18` (dataset).
 - **Artefakt je sdílený veřejně** a obsahuje jen verzi `1795893249-6463` (oprava rozložení D-047). Novou verzi smím zapsat
   až po Ondřejově výslovném souhlasu; do té doby dostává `dist/index.html` jako soubor.
-- Ondřej hlásil, že se artefakt nespustil („Error creating WebGL context“): hypotéza zablokovaného WebGL v Chrome, čeká se
-  na jeho ověření (restart prohlížeče, `chrome://gpu`). Na naší straně D-048.
+- Ondřej hlásil 21:11, že se artefakt nespustil („Error creating WebGL context“), a 23:26, že se spustí, ale **pohled je
+  bílý** (Intel HD 520, kontext se ztratí v prvním snímku). Příčina neznámá. **První úkol další sešny:**
+  `HLASENI_2026-11-28_HD520.md` (rozbor, co chtít od Ondřeje, plán opravy – návrh D-057). Na naší straně zatím D-048.
+- Předávka sešny 27.–28. 11.: projekt `claude/FireLab_predavka_2026-11-28_cast1.md` … `_cast3.md`.
 - Testy: fyzika 116, kouřové T0 a T3 všech 39 scénářů, UI, rozložení (dpr 1–3), start bez WebGL, zvuk, xEngine.
 - Otevřené otázky pro Ondřeje a plán iterace 8: `AUDIT.md` (první oddíl), `TODO.md` („Otevřené po iteraci 7“).
 - Číst navíc: `ANALYZA_2026-11-28.md`, `RESERSE_HRY.md`, `MODEL.md` §9–14.
@@ -41,10 +43,10 @@
 ## Startovní prompt (ke zkopírování)
 > Ahoj Kristíno, navazujeme na FireLab (FireEngine) – ohňové assety a fyziku ohně pro 3D FPS engine.
 > Repo https://github.com/OndrejKaplan-DRM/FireClaudeOpus5.5 (main). Přidej si ho (`add_repo`, push), naklonuj a přečti
-> CLAUDE.md, STRATEGIE.md, TODO.md, AUDIT.md a DECISIONS.md. Předávka z 2026-11-27 je v projektu
-> `claude/FireLab_predavka_2026-11-27_cast1.md` … `_cast3.md`.
-> Stav: iterace 6 hotová (obecný model ohně – `MODEL.md`, 24 scénářů, paleta 42 fotek v `REFERENCE.md`).
-> Úkol další iterace: pokračuj podle AUDIT.md a „Známých slabin iterace 6“ v TODO.md – přepiš staré scénáře na `fireSpec`,
-> rozděl auto, dům a stoh na hořlavé části, doplň saze na zdivu, sklo a tavení, oprav prostřelený sud a zapalovač;
-> každou věc porovnej se skutečností (fotky, literatura). Pracuj samostatně, rozhoduj sama, výsledek ukaž v prohlížeči
-> FireLab (artefakt) a na konci mi dej 3–5 otázek a/b.
+> CLAUDE.md, STRATEGIE.md, TODO.md, AUDIT.md a DECISIONS.md. Předávka z 2026-11-28 je v projektu
+> `claude/FireLab_predavka_2026-11-28_cast1.md` … `_cast3.md` – přečti ji celou.
+> Stav: iterace 7 hotová v `main` (39 scénářů, jádro bez grafiky, zbraně, hašení, následky), v artefaktu je jen stará verze.
+> První úkol: `HLASENI_2026-11-28_HD520.md` – na mém notebooku (Intel HD 520) je pohled bílý, grafický kontext se ztratí
+> v prvním snímku. Udělej pojistku proti smyčce znovunačítání, diagnostický start, šetrný první snímek a nouzovou cestu,
+> otestuj a pošli mi soubor; do veřejného artefaktu publikuj až po mém výslovném souhlasu.
+> Potom pokračuj podle AUDIT.md (iterace 8) a mých odpovědí na otázky z předávky. Na konci mi dej 3–5 otázek a/b.

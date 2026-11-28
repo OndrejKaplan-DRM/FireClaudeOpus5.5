@@ -2,6 +2,13 @@
 
 Stav k 2026-11-28 v noci: **iterace 7 hotová v `main`**; do artefaktu se čeká na Ondřejův souhlas (artefakt je veřejný). Iterace 1 viz git historie.
 
+## PRVNÍ ÚKOL (hlášení 2026-11-28 23:26): bílé plátno na Intel HD 520
+- [ ] Ondřejův notebook: artefakt se načte, ale pohled je bílý (`draw 0`); grafický kontext se ztratí v prvním snímku.
+      Rozbor, hypotézy, co rozhodne a plán opravy (návrh D-057): **`HLASENI_2026-11-28_HD520.md`**.
+- [ ] Pojistka proti smyčce znovunačítání po ztrátě kontextu (`main.js`), diagnostický start `?diag=1`, šetrný první snímek,
+      nouzová cesta `?safe=1`, rozšíření `test:nogl`.
+- [ ] Sondy: `node tools/diag-programs.mjs [tier]` (programy prvního snímku), `node tools/diag-resize.mjs [dist.html]`.
+
 ## Hotovo (iterace 7 – jádro bez grafiky, zbraně, hašení, následky; Ondřej 2026-11-28 19:46)
 - [x] Nezávislá kritika iterace 6 (15 nálezů, 11 opraveno) a dvakrát aliasy: `ANALYZA_2026-11-28.md`.
 - [x] Jádro bez grafiky `physics/sim.js` (`ThermalBody`, `FireSim`), strop počtu ohňů, protokol událostí. D-049.
