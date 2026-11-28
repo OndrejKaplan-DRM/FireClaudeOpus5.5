@@ -35,6 +35,15 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [
+  {
+   "id": "film",
+   "label": "Filmový výbuch (umělecký)",
+   "type": "check",
+   "value": false
+  }
+ ],
  "physics": [
   {
    "k": "Zapojené palivo",

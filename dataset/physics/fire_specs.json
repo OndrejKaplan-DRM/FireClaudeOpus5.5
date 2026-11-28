@@ -450,6 +450,396 @@
    ]
   ]
  },
+ "propaneTorch2g": {
+  "spec": {
+   "kind": "jet",
+   "fuel": "propane",
+   "mdot": 0.0022
+  },
+  "result": {
+   "kind": "jet",
+   "fuel": "propane",
+   "Q": 101200,
+   "Qpeak": 101200,
+   "D": 0.15991,
+   "L": 1.2301,
+   "mdot": 0.0022,
+   "mass": 11,
+   "duration": 5000,
+   "chiR": 0.28
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "plamen z trysky",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "11.0 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "83 min",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Druh plamene",
+    "turbulentní tryskový",
+    "Lowesmith 2007 ★4"
+   ],
+   [
+    "Spotřeba",
+    "2.2 g/s",
+    "Q/ΔHc ★4"
+   ]
+  ]
+ },
+ "propaneValve200g": {
+  "spec": {
+   "kind": "jet",
+   "fuel": "propane",
+   "mdot": 0.2
+  },
+  "result": {
+   "kind": "jet",
+   "fuel": "propane",
+   "Q": 9200000,
+   "Qpeak": 9200000,
+   "D": 0.85908,
+   "L": 6.6083,
+   "mdot": 0.2,
+   "mass": 11,
+   "duration": 55,
+   "chiR": 0.28
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "plamen z trysky",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "11.0 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "55 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Druh plamene",
+    "turbulentní tryskový",
+    "Lowesmith 2007 ★4"
+   ],
+   [
+    "Spotřeba",
+    "200.0 g/s",
+    "Q/ΔHc ★4"
+   ]
+  ]
+ },
+ "gasolineTrail12m": {
+  "spec": {
+   "kind": "line",
+   "fuel": "gasoline",
+   "length": 12,
+   "width": 0.28
+  },
+  "result": {
+   "kind": "line",
+   "fuel": "gasoline",
+   "Q": 1795100,
+   "Qpeak": 1795100,
+   "D": 0.28,
+   "L": 0.98629,
+   "mdot": 0.041078,
+   "mass": 2.4864,
+   "duration": 60.529,
+   "length": 12,
+   "width": 0.28,
+   "spread": 1.7,
+   "Qper_m": 149590,
+   "chiR": 0.35
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "hořící pruh / stopa",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "2.5 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "61 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Výkon na metr délky",
+    "150 kW/m",
+    "tenká vrstva = ½ louže ★3"
+   ],
+   [
+    "Šíření po stopě",
+    "1.7 m/s",
+    "SFPE ★4"
+   ]
+  ]
+ },
+ "dieselTrail12m": {
+  "spec": {
+   "kind": "line",
+   "fuel": "diesel",
+   "length": 12,
+   "width": 0.28
+  },
+  "result": {
+   "kind": "line",
+   "fuel": "diesel",
+   "Q": 1492200,
+   "Qpeak": 1492200,
+   "D": 0.28,
+   "L": 0.87198,
+   "mdot": 0.033609,
+   "mass": 2.8224,
+   "duration": 83.978,
+   "length": 12,
+   "width": 0.28,
+   "spread": 0.05,
+   "Qper_m": 124350,
+   "chiR": 0.35
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "hořící pruh / stopa",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "2.8 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "84 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Výkon na metr délky",
+    "124 kW/m",
+    "tenká vrstva = ½ louže ★3"
+   ],
+   [
+    "Šíření po stopě",
+    "5 cm/s",
+    "SFPE ★4"
+   ]
+  ]
+ },
+ "room4x35": {
+  "spec": {
+   "kind": "room",
+   "floor": [
+    4,
+    3.5
+   ],
+   "H": 2.6,
+   "opening": [
+    1.2,
+    1.4
+   ],
+   "load": 25
+  },
+  "result": {
+   "kind": "room",
+   "fuel": "houseContents",
+   "Qpeak": 3500000,
+   "D": 4.222,
+   "L": 1.841,
+   "mass": 350,
+   "duration": 2932.5,
+   "chiR": 0.33
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "místnost s otvorem",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "350.0 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "49 min",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Celkové vzplanutí při",
+    "1.26 MW, za 2.7 min",
+    "Thomas ★4"
+   ],
+   [
+    "Strop větráním",
+    "2.98 MW",
+    "1 500·A√H ★4"
+   ],
+   [
+    "Hoří venku před oknem",
+    "0.52 MW",
+    "přebytek paliva ★3"
+   ],
+   [
+    "Plamen nad oknem",
+    "2.5 m",
+    "Law ★3"
+   ]
+  ]
+ },
+ "thermite1kg": {
+  "spec": {
+   "kind": "metal",
+   "fuel": "thermite",
+   "mass": 1
+  },
+  "result": {
+   "kind": "metal",
+   "fuel": "thermite",
+   "Q": 331670,
+   "Qpeak": 331670,
+   "D": 0.12,
+   "L": 0.35,
+   "mdot": 0.083333,
+   "mass": 1,
+   "duration": 12,
+   "chiR": 0.6
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "hořící kov",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "1.0 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "12 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Teplota",
+    "2427 °C",
+    "★4"
+   ],
+   [
+    "Voda",
+    "požár zhorší (vodík, výbuch páry)",
+    "třída D"
+   ]
+  ]
+ },
+ "magnesium2kg": {
+  "spec": {
+   "kind": "metal",
+   "fuel": "magnesium",
+   "mass": 2
+  },
+  "result": {
+   "kind": "metal",
+   "fuel": "magnesium",
+   "Q": 435650,
+   "Qpeak": 435650,
+   "D": 0.31498,
+   "L": 0.85595,
+   "mdot": 0.017638,
+   "mass": 2,
+   "duration": 113.39,
+   "chiR": 0.55
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "hořící kov",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "2.0 kg",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "113 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Teplota",
+    "2927 °C",
+    "★4"
+   ],
+   [
+    "Voda",
+    "požár zhorší (vodík, výbuch páry)",
+    "třída D"
+   ]
+  ]
+ },
+ "molotovSpill": {
+  "spec": {
+   "kind": "spill",
+   "fuel": "gasoline",
+   "volumeL": 0.55,
+   "depthMM": 0.55
+  },
+  "result": {
+   "kind": "spill",
+   "fuel": "gasoline",
+   "Q": 1089400,
+   "Qpeak": 1089400,
+   "D": 1.1284,
+   "L": 2.7033,
+   "mass": 0.407,
+   "mdot": 0.024928,
+   "duration": 16.327,
+   "chiR": 0.35
+  },
+  "rows": [
+   [
+    "Druh ohně",
+    "rozlitá kapalina",
+    "fireSpec"
+   ],
+   [
+    "Hmotnost paliva",
+    "407.0 g",
+    ""
+   ],
+   [
+    "Doba hoření",
+    "16 s",
+    "m·ΔHc / Q"
+   ],
+   [
+    "Plocha",
+    "1.0 m²",
+    "vrstva 0.55 mm ★3"
+   ]
+  ]
+ },
  "pallets2": {
   "spec": {
    "kind": "solid",

@@ -22,6 +22,45 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [
+  {
+   "id": "fuel",
+   "label": "Palivo",
+   "type": "select",
+   "value": "woodDry",
+   "options": [
+    "woodDry",
+    "diesel",
+    "gasoline",
+    "rubber",
+    "straw",
+    "paraffin",
+    "vehicle",
+    "houseContents",
+    "butane",
+    "acetylene",
+    "acetone",
+    "ethanol"
+   ]
+  },
+  {
+   "id": "Q",
+   "label": "Výkon Q [kW]",
+   "type": "range",
+   "value": 500,
+   "min": 1,
+   "max": 20000
+  },
+  {
+   "id": "D",
+   "label": "Průměr D [m]",
+   "type": "range",
+   "value": 1,
+   "min": 0.05,
+   "max": 6
+  }
+ ],
  "physics": [
   {
    "k": "Palivo",

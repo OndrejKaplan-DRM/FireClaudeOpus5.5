@@ -48,6 +48,19 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [
+  {
+   "id": "cylLook",
+   "label": "Varianta výbuchu",
+   "type": "select",
+   "value": "fyzikální",
+   "options": [
+    "fyzikální",
+    "filmová"
+   ]
+  }
+ ],
  "physics": [
   {
    "k": "Stav",
@@ -61,7 +74,7 @@
   },
   {
    "k": "Tok na plášť",
-   "v": "198 kW/m²",
+   "v": "197 kW/m²",
    "src": "kontakt ★3"
   },
   {

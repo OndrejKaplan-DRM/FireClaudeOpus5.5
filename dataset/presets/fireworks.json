@@ -1,0 +1,114 @@
+{
+ "format": "firelab-preset/1",
+ "id": "fireworks",
+ "name": "Ohňostroj: kulová puma",
+ "group": "Exploze",
+ "desc": "Barva hvězdic není teplota, ale čárové spektrum kovových solí: stroncium červená, baryum zelená, měď modrá, sodík žlutá. Výmetná náplň vystřelí pumu z trubky, zpožďovač hoří 3–6 s, trhací náplň ji ve výšce roztrhne a zapálí hvězdice. Pravidla pyrotechniků: výška 1,2 m a průměr květu 0,54 m na každý milimetr ráže.",
+ "time": "noc",
+ "timeScale": 1,
+ "duration": 22,
+ "cams": [
+  {
+   "name": "diváci (150 m)",
+   "pos": [
+    0,
+    1.7,
+    150
+   ],
+   "target": [
+    0,
+    70,
+    0
+   ]
+  },
+  {
+   "name": "u trubek",
+   "pos": [
+    3,
+    1.2,
+    5
+   ],
+   "target": [
+    0,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "ze strany (300 m)",
+   "pos": [
+    280,
+    20,
+    120
+   ],
+   "target": [
+    0,
+    90,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: 40 hvězdic na pumu, bez stopy",
+  "T2–T3: 70–160 hvězdic, zlatá stopa při výstupu, kouř rozprasku",
+  "T4–T5: plný počet, dohořívající jiskry, osvětlený kouř"
+ ],
+ "controls": [
+  {
+   "id": "fwCal",
+   "label": "Ráže [mm]",
+   "type": "range",
+   "value": 100,
+   "min": 50,
+   "max": 200
+  }
+ ],
+ "physics": [
+  {
+   "k": "Ráže / hmotnost",
+   "v": "100 mm / 1.10 kg",
+   "src": "★3"
+  },
+  {
+   "k": "Výška rozprasku",
+   "v": "120 m za 4.5 s",
+   "src": "1,2 m na mm ★3"
+  },
+  {
+   "k": "Průměr květu",
+   "v": "54 m",
+   "src": "0,54 m na mm ★3"
+  },
+  {
+   "k": "Barva",
+   "v": "baryum",
+   "src": "čárové spektrum, ne teplota ★5"
+  },
+  {
+   "k": "Hvězdice",
+   "v": "70 ks, hoří 2.8 s",
+   "src": "★2"
+  },
+  {
+   "k": "Rychlost z trubky",
+   "v": "61 m/s",
+   "src": "★2"
+  },
+  {
+   "k": "Rána u diváků (150 m) za",
+   "v": "0.56 s po záblesku",
+   "src": "rychlost zvuku"
+  },
+  {
+   "k": "Bezpečná vzdálenost",
+   "v": "80 m",
+   "src": "~0,8 m na mm ráže (NFPA 1123: 70 stop na palec) ★3"
+  },
+  {
+   "k": "Modrá je nejtěžší",
+   "v": "chlorid měďný se nad ~1 200 °C rozpadá → slabá a snadno vybledne",
+   "src": "★4"
+  }
+ ],
+ "sources": []
+}

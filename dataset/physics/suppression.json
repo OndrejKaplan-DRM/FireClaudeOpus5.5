@@ -1,0 +1,233 @@
+{
+ "L_water_J_kg": 2600000,
+ "steam_m3_per_kg": 1.7,
+ "agents": {
+  "waterJet": {
+   "name": "Voda – plný proud",
+   "mode": "cool",
+   "eta": 0.3,
+   "reach": 20,
+   "rate": 3.3,
+   "conf": 3
+  },
+  "waterFog": {
+   "name": "Voda – mlha (roztříštěný proud)",
+   "mode": "cool",
+   "eta": 0.6,
+   "reach": 6,
+   "rate": 1.7,
+   "conf": 3
+  },
+  "hose": {
+   "name": "Zahradní hadice",
+   "mode": "cool",
+   "eta": 0.3,
+   "reach": 8,
+   "rate": 0.3,
+   "conf": 3
+  },
+  "bucket": {
+   "name": "Kbelík vody (10 l naráz)",
+   "mode": "cool",
+   "eta": 0.25,
+   "reach": 3,
+   "rate": 10,
+   "burst": 1,
+   "conf": 2
+  },
+  "foam": {
+   "name": "Pěna (AFFF)",
+   "mode": "smother",
+   "eta": 0.8,
+   "reach": 12,
+   "rate": 3.3,
+   "conf": 4
+  },
+  "powder": {
+   "name": "Prášek ABC (přístroj 6 kg)",
+   "mode": "inhibit",
+   "eta": 0.6,
+   "reach": 5,
+   "rate": 0.4,
+   "total": 6,
+   "conf": 2
+  },
+  "co2": {
+   "name": "CO₂ (přístroj 5 kg)",
+   "mode": "dilute",
+   "eta": 0.3,
+   "reach": 2,
+   "rate": 0.35,
+   "total": 5,
+   "conf": 3
+  },
+  "sand": {
+   "name": "Suchý písek",
+   "mode": "smother",
+   "eta": 0.9,
+   "reach": 2,
+   "rate": 2,
+   "conf": 2
+  }
+ },
+ "rules": {
+  "A": {
+   "waterJet": [
+    1,
+    "chladí povrch a vsákne se"
+   ],
+   "waterFog": [
+    1,
+    "chladí plamen i povrch"
+   ],
+   "hose": [
+    1,
+    "chladí"
+   ],
+   "bucket": [
+    1,
+    "chladí"
+   ],
+   "foam": [
+    0.8,
+    "smáčí a chladí"
+   ],
+   "powder": [
+    0.7,
+    "srazí plamen, žhavé jádro zůstává → znovu vzplane"
+   ],
+   "co2": [
+    0.25,
+    "venku se rozptýlí; žhavé jádro zůstává"
+   ],
+   "sand": [
+    0.6,
+    "udusí malé ohnisko"
+   ]
+  },
+  "B": {
+   "waterJet": [
+    -0.3,
+    "rozstřikuje hořící kapalinu, benzín plave na vodě"
+   ],
+   "waterFog": [
+    0.35,
+    "jen kapaliny s bodem vzplanutí nad ~60 °C (nafta)"
+   ],
+   "hose": [
+    -0.3,
+    "rozstřikuje a roznáší"
+   ],
+   "bucket": [
+    -0.5,
+    "vyšplíchne hořící kapalinu"
+   ],
+   "foam": [
+    1,
+    "pokryje hladinu a odřízne páry"
+   ],
+   "powder": [
+    1,
+    "zastaví reakci v plameni"
+   ],
+   "co2": [
+    0.6,
+    "malé plochy bez větru"
+   ],
+   "sand": [
+    0.7,
+    "malou louži zasype"
+   ]
+  },
+  "C": {
+   "waterJet": [
+    0,
+    "plamen plynu nehasit – uzavřít přívod, chladit okolí"
+   ],
+   "waterFog": [
+    0,
+    "jen chladit okolí"
+   ],
+   "powder": [
+    0.8,
+    "srazí plamen; plyn uniká dál → hrozí výbuch"
+   ],
+   "co2": [
+    0.4,
+    ""
+   ]
+  },
+  "D": {
+   "waterJet": [
+    -1,
+    "voda se na kovu rozkládá na vodík → výbuch"
+   ],
+   "waterFog": [
+    -1,
+    "vodík, prudké rozhoření"
+   ],
+   "hose": [
+    -1,
+    "vodík"
+   ],
+   "bucket": [
+    -1,
+    "výbuch páry a vodíku"
+   ],
+   "foam": [
+    -0.8,
+    "obsahuje vodu"
+   ],
+   "powder": [
+    0,
+    "běžný prášek nestačí, jen speciální (třída D)"
+   ],
+   "co2": [
+    -0.3,
+    "hořčík hoří i v CO₂"
+   ],
+   "sand": [
+    1,
+    "jediná běžná možnost"
+   ]
+  },
+  "F": {
+   "waterJet": [
+    -1,
+    "voda pod olejem se vypaří → ohnivá koule"
+   ],
+   "waterFog": [
+    -0.6,
+    ""
+   ],
+   "bucket": [
+    -1,
+    "ohnivá koule"
+   ],
+   "hose": [
+    -1,
+    ""
+   ],
+   "foam": [
+    0.4,
+    ""
+   ],
+   "powder": [
+    0.4,
+    "znovu vzplane, olej je nad teplotou vznícení"
+   ],
+   "co2": [
+    0.3,
+    ""
+   ],
+   "sand": [
+    0.2,
+    ""
+   ]
+  }
+ },
+ "waterDemand_l_min_per_MW": {
+  "waterJet": 38.5,
+  "waterFog": 19.2
+ }
+}

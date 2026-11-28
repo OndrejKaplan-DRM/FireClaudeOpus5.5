@@ -1,0 +1,136 @@
+{
+ "format": "firelab-preset/1",
+ "id": "molotov",
+ "name": "Zápalná láhev",
+ "group": "Kapaliny",
+ "desc": "Láhev 0,7 l benzínu s hořícím hadrem letí 10 m. Po rozbití se část benzínu rozpráší a vzplane v kouli ~2 m (0,15 s), zbytek se rozlije na ~1 m² a hoří čtvrt minuty: ~2 MW na metr čtvereční hladiny. Bedna vedle chytne od sálání a plamenů, paleta dál jen zčerná.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 50,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    1.5,
+    2.4,
+    9
+   ],
+   "target": [
+    3.2,
+    0.9,
+    0
+   ]
+  },
+  {
+   "name": "hráč (vrhač)",
+   "pos": [
+    -7,
+    1.7,
+    1.2
+   ],
+   "target": [
+    4,
+    0.6,
+    0
+   ]
+  },
+  {
+   "name": "u dopadu",
+   "pos": [
+    7.5,
+    1.4,
+    3.2
+   ],
+   "target": [
+    4.6,
+    0.5,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: koule z 20 obláčků, louže jako jeden plošný plamen",
+  "T2–T3: objemový plamen louže, střepy, černý kouř",
+  "T4–T5: objemový kouř, jiskry z hadru, tetelení"
+ ],
+ "controls": [],
+ "physics": [
+  {
+   "k": "Náplň",
+   "v": "0,7 l benzínu (0,5 kg)",
+   "src": ""
+  },
+  {
+   "k": "Let",
+   "v": "10 m/s, 1.19 s, 10.7 m",
+   "src": "balistika"
+  },
+  {
+   "k": "Koule při rozbití",
+   "v": "2.0 m / 0.13 s",
+   "src": "~15 % náplně se rozpráší ★2"
+  },
+  {
+   "k": "Hmotnost paliva",
+   "v": "407.0 g",
+   "src": ""
+  },
+  {
+   "k": "Doba hoření",
+   "v": "16 s",
+   "src": "m·ΔHc / Q"
+  },
+  {
+   "k": "Plocha",
+   "v": "1.0 m²",
+   "src": "vrstva 0.55 mm ★3"
+  },
+  {
+   "k": "louže: Tepelný výkon Q",
+   "v": "1.09 MW",
+   "src": "model scénáře"
+  },
+  {
+   "k": "louže: Výška plamene L",
+   "v": "2.52 m",
+   "src": "Heskestad ★5"
+  },
+  {
+   "k": "bedna (0,9 m)",
+   "v": "89 kW/m² · dávka 10 %",
+   "src": ""
+  },
+  {
+   "k": "paleta (2,6 m)",
+   "v": "7.5 kW/m² · dávka 0 %",
+   "src": "práh dřeva 12 kW/m²"
+  },
+  {
+   "k": "Hašení",
+   "v": "voda benzín roznese; prášek, pěna, písek nebo deka",
+   "src": "třída B"
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "gasoline",
+   "pos": [
+    4.971,
+    0.01,
+    0
+   ],
+   "D": 1.311,
+   "Q_W": 1089364,
+   "L_m": 2.517,
+   "T_K": 1200,
+   "puff_Hz": 1.31,
+   "smoke_tau": 0.945,
+   "smoke_rgb": [
+    0.086,
+    0.083,
+    0.081
+   ],
+   "light_cd": 10070.1
+  }
+ ]
+}

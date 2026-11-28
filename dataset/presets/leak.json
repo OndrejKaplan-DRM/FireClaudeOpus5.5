@@ -48,6 +48,19 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [
+  {
+   "id": "leakFuel",
+   "label": "Palivo",
+   "type": "select",
+   "value": "diesel",
+   "options": [
+    "diesel",
+    "gasoline"
+   ]
+  }
+ ],
  "physics": [
   {
    "k": "Druh ohně",
@@ -126,7 +139,7 @@
   },
   {
    "k": "Tok na plášť",
-   "v": "109 kW/m²",
+   "v": "108 kW/m²",
    "src": "★3"
   },
   {

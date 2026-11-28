@@ -747,5 +747,434 @@
     "note": "generuje se za běhu (D-007)"
    }
   ]
+ },
+ "pistol": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 96,
+    "file": "pistol_L0.glb",
+    "kB": 115
+   },
+   {
+    "lod": 1,
+    "tris": 104,
+    "file": "pistol_L1.glb",
+    "kB": 116
+   },
+   {
+    "lod": 2,
+    "tris": 128,
+    "file": "pistol_L2.glb",
+    "kB": 118
+   },
+   {
+    "lod": 3,
+    "tris": 184,
+    "file": "pistol_L3.glb",
+    "kB": 124
+   },
+   {
+    "lod": 4,
+    "tris": 328,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "machineGun": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 188,
+    "file": "machineGun_L0.glb",
+    "kB": 102
+   },
+   {
+    "lod": 1,
+    "tris": 316,
+    "file": "machineGun_L1.glb",
+    "kB": 114
+   },
+   {
+    "lod": 2,
+    "tris": 604,
+    "file": "machineGun_L2.glb",
+    "kB": 141
+   },
+   {
+    "lod": 3,
+    "tris": 1572,
+    "file": "machineGun_L3.glb",
+    "kB": 232
+   },
+   {
+    "lod": 4,
+    "tris": 5928,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "fieldGun": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 300,
+    "file": "fieldGun_L0.glb",
+    "kB": 209
+   },
+   {
+    "lod": 1,
+    "tris": 404,
+    "file": "fieldGun_L1.glb",
+    "kB": 218
+   },
+   {
+    "lod": 2,
+    "tris": 908,
+    "file": "fieldGun_L2.glb",
+    "kB": 266
+   },
+   {
+    "lod": 3,
+    "tris": 2828,
+    "file": "fieldGun_L3.glb",
+    "kB": 446
+   },
+   {
+    "lod": 4,
+    "tris": 11220,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "shellStack": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 1200,
+    "file": "shellStack_L0.glb",
+    "kB": 633
+   },
+   {
+    "lod": 1,
+    "tris": 1992,
+    "file": "shellStack_L1.glb",
+    "kB": 652
+   },
+   {
+    "lod": 2,
+    "tris": 3972,
+    "file": "shellStack_L2.glb",
+    "kB": 700
+   },
+   {
+    "lod": 3,
+    "tris": 3972,
+    "file": "shellStack_L3.glb",
+    "kB": 700
+   },
+   {
+    "lod": 4,
+    "tris": 3972,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "molotov": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 104,
+    "file": "molotov_L0.glb",
+    "kB": 7
+   },
+   {
+    "lod": 1,
+    "tris": 220,
+    "file": "molotov_L1.glb",
+    "kB": 14
+   },
+   {
+    "lod": 2,
+    "tris": 460,
+    "file": "molotov_L2.glb",
+    "kB": 26
+   },
+   {
+    "lod": 3,
+    "tris": 880,
+    "file": "molotov_L3.glb",
+    "kB": 46
+   },
+   {
+    "lod": 4,
+    "tris": 1844,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "flamethrower": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 360,
+    "file": "flamethrower_L0.glb",
+    "kB": 115
+   },
+   {
+    "lod": 1,
+    "tris": 516,
+    "file": "flamethrower_L1.glb",
+    "kB": 130
+   },
+   {
+    "lod": 2,
+    "tris": 948,
+    "file": "flamethrower_L2.glb",
+    "kB": 170
+   },
+   {
+    "lod": 3,
+    "tris": 2796,
+    "file": "flamethrower_L3.glb",
+    "kB": 343
+   },
+   {
+    "lod": 4,
+    "tris": 11868,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "nozzle": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 156,
+    "file": "nozzle_L0.glb",
+    "kB": 96
+   },
+   {
+    "lod": 1,
+    "tris": 204,
+    "file": "nozzle_L1.glb",
+    "kB": 101
+   },
+   {
+    "lod": 2,
+    "tris": 408,
+    "file": "nozzle_L2.glb",
+    "kB": 120
+   },
+   {
+    "lod": 3,
+    "tris": 1304,
+    "file": "nozzle_L3.glb",
+    "kB": 204
+   },
+   {
+    "lod": 4,
+    "tris": 5448,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "room": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 156,
+    "file": "room_L0.glb",
+    "kB": 132
+   },
+   {
+    "lod": 1,
+    "tris": 156,
+    "file": "room_L1.glb",
+    "kB": 132
+   },
+   {
+    "lod": 2,
+    "tris": 416,
+    "file": "room_L2.glb",
+    "kB": 156
+   },
+   {
+    "lod": 3,
+    "tris": 1248,
+    "file": "room_L3.glb",
+    "kB": 234
+   },
+   {
+    "lod": 4,
+    "tris": 4160,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "aluWheel": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 252,
+    "file": "aluWheel_L0.glb",
+    "kB": 26
+   },
+   {
+    "lod": 1,
+    "tris": 396,
+    "file": "aluWheel_L1.glb",
+    "kB": 39
+   },
+   {
+    "lod": 2,
+    "tris": 732,
+    "file": "aluWheel_L2.glb",
+    "kB": 71
+   },
+   {
+    "lod": 3,
+    "tris": 1596,
+    "file": "aluWheel_L3.glb",
+    "kB": 152
+   },
+   {
+    "lod": 4,
+    "tris": 3900,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "propaneCylinder": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 416,
+    "file": "propaneCylinder_L0.glb",
+    "kB": 70
+   },
+   {
+    "lod": 1,
+    "tris": 576,
+    "file": "propaneCylinder_L1.glb",
+    "kB": 74
+   },
+   {
+    "lod": 2,
+    "tris": 1068,
+    "file": "propaneCylinder_L2.glb",
+    "kB": 87
+   },
+   {
+    "lod": 3,
+    "tris": 2300,
+    "file": "propaneCylinder_L3.glb",
+    "kB": 119
+   },
+   {
+    "lod": 4,
+    "tris": 5384,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "mortarRack": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 84,
+    "file": "mortarRack_L0.glb",
+    "kB": 70
+   },
+   {
+    "lod": 1,
+    "tris": 96,
+    "file": "mortarRack_L1.glb",
+    "kB": 71
+   },
+   {
+    "lod": 2,
+    "tris": 144,
+    "file": "mortarRack_L2.glb",
+    "kB": 76
+   },
+   {
+    "lod": 3,
+    "tris": 276,
+    "file": "mortarRack_L3.glb",
+    "kB": 88
+   },
+   {
+    "lod": 4,
+    "tris": 612,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "thermitePot": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 312,
+    "file": "thermitePot_L0.glb",
+    "kB": 235
+   },
+   {
+    "lod": 1,
+    "tris": 384,
+    "file": "thermitePot_L1.glb",
+    "kB": 237
+   },
+   {
+    "lod": 2,
+    "tris": 600,
+    "file": "thermitePot_L2.glb",
+    "kB": 244
+   },
+   {
+    "lod": 3,
+    "tris": 1176,
+    "file": "thermitePot_L3.glb",
+    "kB": 261
+   },
+   {
+    "lod": 4,
+    "tris": 2688,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
+ },
+ "figure": {
+  "lods": [
+   {
+    "lod": 0,
+    "tris": 290,
+    "file": "figure_L0.glb",
+    "kB": 28
+   },
+   {
+    "lod": 1,
+    "tris": 512,
+    "file": "figure_L1.glb",
+    "kB": 49
+   },
+   {
+    "lod": 2,
+    "tris": 864,
+    "file": "figure_L2.glb",
+    "kB": 82
+   },
+   {
+    "lod": 3,
+    "tris": 1760,
+    "file": "figure_L3.glb",
+    "kB": 166
+   },
+   {
+    "lod": 4,
+    "tris": 3584,
+    "note": "generuje se za běhu (D-007)"
+   }
+  ]
  }
 }

@@ -48,6 +48,34 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [
+  {
+   "id": "bKind",
+   "label": "Druh",
+   "type": "select",
+   "value": "he",
+   "options": [
+    "he",
+    "fireball",
+    "gasCylinder"
+   ]
+  },
+  {
+   "id": "bMass",
+   "label": "Hmotnost [kg]",
+   "type": "range",
+   "value": 10,
+   "min": 0.05,
+   "max": 5000
+  },
+  {
+   "id": "bCased",
+   "label": "Kovový plášť (střepiny)",
+   "type": "check",
+   "value": false
+  }
+ ],
  "physics": [
   {
    "k": "Nálož",

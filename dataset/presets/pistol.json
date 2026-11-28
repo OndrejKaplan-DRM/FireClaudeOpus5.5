@@ -1,0 +1,122 @@
+{
+ "format": "firelab-preset/1",
+ "id": "pistol",
+ "name": "Výstřel z pistole 9 mm",
+ "group": "Zbraně",
+ "desc": "Náplň 0,4 g bezdýmného prachu: třetina energie jde do střely, pětina ohřeje hlaveň, zbytek odchází ústím jako horké plyny bohaté na CO a vodík. Ty se smísí se vzduchem a dohoří – to je záblesk: ~12 cm, 1,5 ms (kratší než jeden snímek, proto ho kreslíme 1/30 s). Rána 160 dB u střelce.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 9,
+ "cams": [
+  {
+   "name": "detail",
+   "pos": [
+    0.34,
+    0.31,
+    0.5
+   ],
+   "target": [
+    0.14,
+    0.215,
+    0
+   ]
+  },
+  {
+   "name": "střelec",
+   "pos": [
+    -0.55,
+    0.42,
+    0.22
+   ],
+   "target": [
+    0.6,
+    0.2,
+    0
+   ]
+  },
+  {
+   "name": "z boku 3 m",
+   "pos": [
+    0.3,
+    1.1,
+    3
+   ],
+   "target": [
+    0.3,
+    0.3,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: 2 ohnivé obláčky + světlo na jeden snímek",
+  "T2–T3: + zrna prachu, obláček kouře, vyhozená nábojnice",
+  "T4–T5: + tetelení, víc částic, stíny od záblesku"
+ ],
+ "controls": [
+  {
+   "id": "gunSupp",
+   "label": "Tlumič hluku",
+   "type": "check",
+   "value": false
+  }
+ ],
+ "physics": [
+  {
+   "k": "Zbraň",
+   "v": "Pistole 9×19 mm",
+   "src": "tabulky nábojů ★4"
+  },
+  {
+   "k": "Prachová náplň",
+   "v": "0.40 g",
+   "src": ""
+  },
+  {
+   "k": "Energie náplně",
+   "v": "1.6 kJ",
+   "src": "4,0 MJ/kg ★3"
+  },
+  {
+   "k": "Střela",
+   "v": "8.0 g, 360 m/s → 0.5 kJ",
+   "src": "účinnost 32 %"
+  },
+  {
+   "k": "Záblesk u ústí",
+   "v": "12 cm / 1.5 ms",
+   "src": "vlastní proložení ★2"
+  },
+  {
+   "k": "Rána v 1 m / 10 m",
+   "v": "160 dB / 140 dB",
+   "src": "Kinney–Graham, 3 % energie ★2"
+  },
+  {
+   "k": "Ohřev hlavně jednou ranou",
+   "v": "5.4 K",
+   "src": "20 % energie ★3"
+  },
+  {
+   "k": "Zpětný ráz",
+   "v": "3.72 N·s",
+   "src": "střela + plyny ★3"
+  },
+  {
+   "k": "Výstřelů",
+   "v": "1",
+   "src": ""
+  },
+  {
+   "k": "Kam jde energie",
+   "v": "střela 32 %, hlaveň 20 %, plyny u ústí 48 %",
+   "src": "vnitřní balistika ★3"
+  },
+  {
+   "k": "Proč tlumič zhasne záblesk",
+   "v": "plyny se v komorách ochladí a zpomalí dřív, než potkají vzduch",
+   "src": "★4"
+  }
+ ],
+ "sources": []
+}

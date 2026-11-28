@@ -1,0 +1,192 @@
+{
+ "format": "firelab-preset/1",
+ "id": "trail",
+ "name": "Hořící stopa k sudu",
+ "group": "Kapaliny",
+ "desc": "Stopa rozlitého paliva 12 m dlouhá vede k sudu. Benzín je nad bodem vzplanutí: plamen běží parami nad hladinou 1,7 m/s a je u sudu za 7 sekund. Nafta je pod bodem vzplanutí (55 °C): čelo plamene si musí kapalinu před sebou ohřát a leze 5 cm/s – čtyři minuty. Sud se zbytkem benzínu po ohřátí pláště vybuchne ohnivou koulí.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 60,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    6,
+    3.5,
+    13
+   ],
+   "target": [
+    6,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "od zapálení",
+   "pos": [
+    -2.5,
+    1.7,
+    2
+   ],
+   "target": [
+    8,
+    0.5,
+    0
+   ]
+  },
+  {
+   "name": "u sudu",
+   "pos": [
+    15,
+    1.8,
+    5
+   ],
+   "target": [
+    12,
+    0.8,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: 4 úseky stopy, plošné plameny",
+  "T2–T3: 6 úseků s objemovým plamenem, černý kouř",
+  "T4–T5: + objemový kouř, plná ohnivá koule sudu"
+ ],
+ "controls": [
+  {
+   "id": "trFuel",
+   "label": "Palivo",
+   "type": "select",
+   "value": "gasoline",
+   "options": [
+    "gasoline",
+    "diesel"
+   ]
+  }
+ ],
+ "physics": [
+  {
+   "k": "Druh ohně",
+   "v": "hořící pruh / stopa",
+   "src": "fireSpec"
+  },
+  {
+   "k": "Hmotnost paliva",
+   "v": "3.0 kg",
+   "src": ""
+  },
+  {
+   "k": "Doba hoření",
+   "v": "73 s",
+   "src": "m·ΔHc / Q"
+  },
+  {
+   "k": "Výkon na metr délky",
+   "v": "150 kW/m",
+   "src": "tenká vrstva = ½ louže ★3"
+  },
+  {
+   "k": "Šíření po stopě",
+   "v": "1.7 m/s",
+   "src": "SFPE ★4"
+  },
+  {
+   "k": "Palivo",
+   "v": "Benzín",
+   "src": "bod vzplanutí -43 °C"
+  },
+  {
+   "k": "Čelo plamene u sudu za",
+   "v": "7 s",
+   "src": "12 m / 1.7 m/s"
+  },
+  {
+   "k": "Výška plamenů stopy",
+   "v": "0.99 m",
+   "src": "Yuan & Cox ★4"
+  },
+  {
+   "k": "Výkon celé stopy",
+   "v": "871.7 kW",
+   "src": ""
+  },
+  {
+   "k": "Plášť sudu",
+   "v": "20 °C (tok 0.3 kW/m²)",
+   "src": "roztržení při ~290 °C pláště ★2"
+  },
+  {
+   "k": "Ohnivá koule D",
+   "v": "13.3 m",
+   "src": "CCPS ★4"
+  },
+  {
+   "k": "Trvání",
+   "v": "1.03 s",
+   "src": "CCPS ★4"
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "gasoline",
+   "pos": [
+    1,
+    0.01,
+    0
+   ],
+   "D": 1.133,
+   "Q_W": 299182,
+   "L_m": 1.143,
+   "T_K": 1200,
+   "puff_Hz": 1.41,
+   "smoke_tau": 0.566,
+   "smoke_rgb": [
+    0.086,
+    0.083,
+    0.081
+   ],
+   "light_cd": 2765.6
+  },
+  {
+   "fuel": "gasoline",
+   "pos": [
+    3,
+    0.01,
+    0
+   ],
+   "D": 1.133,
+   "Q_W": 299182,
+   "L_m": 1.143,
+   "T_K": 1200,
+   "puff_Hz": 1.41,
+   "smoke_tau": 0.566,
+   "smoke_rgb": [
+    0.086,
+    0.083,
+    0.081
+   ],
+   "light_cd": 2765.6
+  },
+  {
+   "fuel": "gasoline",
+   "pos": [
+    5,
+    0.01,
+    0
+   ],
+   "D": 1.133,
+   "Q_W": 273334,
+   "L_m": 1.061,
+   "T_K": 1200,
+   "puff_Hz": 1.41,
+   "smoke_tau": 0.546,
+   "smoke_rgb": [
+    0.086,
+    0.083,
+    0.081
+   ],
+   "light_cd": 2526.7
+  }
+ ]
+}

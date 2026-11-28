@@ -1,0 +1,160 @@
+{
+ "format": "firelab-preset/1",
+ "id": "jetFire",
+ "name": "Tryskový plamen: hořák → utržený ventil",
+ "group": "Zážeh",
+ "desc": "Plyn pod tlakem hoří jinak než louže: hybnost proudu převládá nad vztlakem, plamen je dlouhý, úzký, hlučný a u trysky modrý. Jedna korelace (Lowesmith: L = 2,89·Q^0,37) platí od opalovacího hořáku (2 g/s, 100 kW, 1,2 m) po utržený ventil lahve (200 g/s, 9 MW, 6,6 m). Posuň průtok a sleduj délku, výkon a sálání.",
+ "time": "noc",
+ "timeScale": 1,
+ "duration": 3600,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    3.4,
+    1.6,
+    4.2
+   ],
+   "target": [
+    1.3,
+    1.5,
+    0
+   ]
+  },
+  {
+   "name": "detail hořáku",
+   "pos": [
+    2.1,
+    0.9,
+    1.1
+   ],
+   "target": [
+    1.35,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "z dálky",
+   "pos": [
+    8,
+    3,
+    14
+   ],
+   "target": [
+    1.3,
+    3.5,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: plošné jazyky bez modré paty",
+  "T2–T3: objemový plamen s modrou patou, tetelení",
+  "T4–T5: + jemná turbulence, objemový kouř u velkých průtoků"
+ ],
+ "controls": [
+  {
+   "id": "jetFlow",
+   "label": "Průtok plynu [g/s]",
+   "type": "range",
+   "value": 2.2,
+   "min": 0.02,
+   "max": 300
+  }
+ ],
+ "physics": [
+  {
+   "k": "Druh ohně",
+   "v": "plamen z trysky",
+   "src": "fireSpec"
+  },
+  {
+   "k": "Hmotnost paliva",
+   "v": "11.0 kg",
+   "src": ""
+  },
+  {
+   "k": "Doba hoření",
+   "v": "83 min",
+   "src": "m·ΔHc / Q"
+  },
+  {
+   "k": "Druh plamene",
+   "v": "turbulentní tryskový",
+   "src": "Lowesmith 2007 ★4"
+  },
+  {
+   "k": "Spotřeba",
+   "v": "2.2 g/s",
+   "src": "Q/ΔHc ★4"
+  },
+  {
+   "k": "Tepelný výkon Q",
+   "v": "101.2 kW",
+   "src": "model scénáře"
+  },
+  {
+   "k": "Výška plamene L",
+   "v": "1.23 m",
+   "src": "měřená hodnota"
+  },
+  {
+   "k": "Náklon plamene",
+   "v": "0°  (u* = 0.00)",
+   "src": "AGA ★4"
+  },
+  {
+   "k": "Teplota svítivé zóny",
+   "v": "1500 K",
+   "src": "pyrometrie sazí ★3"
+  },
+  {
+   "k": "Délka podle korelace",
+   "v": "1.23 m",
+   "src": "Lowesmith 2007 ★4"
+  },
+  {
+   "k": "Láhev 10 kg vydrží",
+   "v": "75.8 min",
+   "src": ""
+  },
+  {
+   "k": "Sálání ve 2 m od plamene",
+   "v": "0.6 kW/m² – —",
+   "src": "bodový zdroj ★3"
+  },
+  {
+   "k": "Plášť lahve",
+   "v": "21 °C",
+   "src": "plamen nesmí olizovat láhev: roztržení (viz Acetylenová láhev)"
+  },
+  {
+   "k": "Hašení",
+   "v": "plamen plynu nehasit – uzavřít ventil; uhašený únik = výbušný oblak",
+   "src": "třída C"
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "propane",
+   "pos": [
+    1.345,
+    0.73,
+    0
+   ],
+   "D": 0.16,
+   "Q_W": 101200,
+   "L_m": 1.23,
+   "T_K": 1500,
+   "puff_Hz": 3.75,
+   "smoke_tau": 0.197,
+   "smoke_rgb": [
+    0.403,
+    0.402,
+    0.402
+   ],
+   "light_cd": 2283.9
+  }
+ ]
+}

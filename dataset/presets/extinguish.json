@@ -1,0 +1,165 @@
+{
+ "format": "firelab-preset/1",
+ "id": "extinguish",
+ "name": "Hašení: hasivo × co hoří",
+ "group": "Hašení",
+ "desc": "Jedna tabulka pravidel: hasivo × třída požáru. Voda chladí (2,6 MJ na kilogram odpařené vody) a na hořící dřevo stačí ~0,4 l/s na megawatt; na benzín je k ničemu, protože ho rozstříkne, a hořčík nebo rozpálený olej s ní vybuchnou. Pěna odřízne páry od vzduchu, prášek zastaví reakci v plameni, ale nechladí – dřevo po něm znovu vzplane. Zvol, co hoří a čím hasíš; hasit se začíná v 10. sekundě.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 80,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    -1.2,
+    2.4,
+    6.5
+   ],
+   "target": [
+    -1.2,
+    0.9,
+    0
+   ]
+  },
+  {
+   "name": "hasič",
+   "pos": [
+    -5.2,
+    1.7,
+    1.2
+   ],
+   "target": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "name": "detail ohně",
+   "pos": [
+    1.8,
+    1.3,
+    2.6
+   ],
+   "target": [
+    0,
+    0.6,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: proud 60 kapek/s, pára 8 obláčků/s",
+  "T2–T3: 150–250 kapek/s, pára podle odpařené vody, pěnový koberec",
+  "T4–T5: + objemový kouř slábnoucího ohně"
+ ],
+ "controls": [
+  {
+   "id": "exFuel",
+   "label": "Co hoří",
+   "type": "select",
+   "value": "palety (A)",
+   "options": [
+    "palety (A)",
+    "nafta (B)",
+    "benzín (B)",
+    "hořčík (D)"
+   ]
+  },
+  {
+   "id": "exAgent",
+   "label": "Hasivo",
+   "type": "select",
+   "value": "waterJet",
+   "options": [
+    "waterJet",
+    "waterFog",
+    "hose",
+    "bucket",
+    "foam",
+    "powder",
+    "co2",
+    "sand"
+   ]
+  }
+ ],
+ "physics": [
+  {
+   "k": "Co hoří",
+   "v": "palety (A)",
+   "src": "třída A"
+  },
+  {
+   "k": "Výkon bez hašení",
+   "v": "762.7 kW",
+   "src": ""
+  },
+  {
+   "k": "Výkon teď",
+   "v": "494.7 kW",
+   "src": ""
+  },
+  {
+   "k": "Hasivo",
+   "v": "Voda – plný proud, 198 l/min",
+   "src": ""
+  },
+  {
+   "k": "Účinek na třídu A",
+   "v": "hasí (×1)",
+   "src": "chladí povrch a vsákne se"
+  },
+  {
+   "k": "Chladicí výkon",
+   "v": "2.57 MW",
+   "src": "η = 0.3, 2,6 MJ/kg ★3"
+  },
+  {
+   "k": "Pára",
+   "v": "0.67 m³/s",
+   "src": "1 kg → 1,7 m³ ★5"
+  },
+  {
+   "k": "Potřeba hasiva",
+   "v": "29 l/min",
+   "src": "F = 0,5·Q / (η·2,6 MJ/kg) ★3"
+  },
+  {
+   "k": "Dodáno",
+   "v": "13.3 kg",
+   "src": ""
+  },
+  {
+   "k": "Stav",
+   "v": "hasí se",
+   "src": "potlačení 35 %, voda na povrchu 0.7 kg/m²"
+  },
+  {
+   "k": "Pravidlo",
+   "v": "chladí povrch a vsákne se",
+   "src": "physics/suppress.js"
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "woodDry",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "D": 1.106,
+   "Q_W": 492900,
+   "L_m": 1.679,
+   "T_K": 1250,
+   "puff_Hz": 1.43,
+   "smoke_tau": 0.755,
+   "smoke_rgb": [
+    0.471,
+    0.468,
+    0.466
+   ],
+   "light_cd": 5364.6
+  }
+ ]
+}

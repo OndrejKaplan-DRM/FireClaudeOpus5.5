@@ -1,0 +1,121 @@
+{
+ "format": "firelab-preset/1",
+ "id": "aftermath",
+ "name": "Následky: saze na zdi, sklo, hliník",
+ "group": "Následky",
+ "desc": "Tři palety hoří u omítnuté zdi (~1,3 MW). Saze stoupají s kouřem a usazují se na chladné stěně do tvaru V; u ohniska je zeď tak horká (nad ~430 °C), že saze shoří – světlý „čistý výpal“ s černým lemem, podle kterého vyšetřovatelé hledají ohnisko. Okenní tabule opodál praskne, když se střed ohřeje o ~70 °C víc než okraj v rámu, a vypadne při toku nad 20 kW/m². Litý disk v plamenech se při 660 °C roztaví a steče do louže; ocel jen ztratí lak.",
+ "time": "den",
+ "timeScale": 12,
+ "duration": 1500,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    1.2,
+    2,
+    6.4
+   ],
+   "target": [
+    0.6,
+    1.3,
+    -0.3
+   ]
+  },
+  {
+   "name": "zeď po požáru",
+   "pos": [
+    0,
+    1.7,
+    4.2
+   ],
+   "target": [
+    0,
+    1.5,
+    -0.6
+   ]
+  },
+  {
+   "name": "okno a disk",
+   "pos": [
+    3.6,
+    1.2,
+    2.6
+   ],
+   "target": [
+    1.2,
+    0.6,
+    0.2
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: stopy na zdi jedním průchodem, střepy 12 kusů",
+  "T2–T3: + objemový plamen, střepy 60 kusů, žhnoucí louže",
+  "T4–T5: + objemový kouř, plné rozlišení šumu stop"
+ ],
+ "controls": [],
+ "physics": [
+  {
+   "k": "Ohnisko",
+   "v": "1.32 MW",
+   "src": "3 palety, 66 kg"
+  },
+  {
+   "k": "zeď u ohniska (0,8 m)",
+   "v": "100 kW/m² · 737 °C (max 737 °C)",
+   "src": "čistý výpal (saze shořely)"
+  },
+  {
+   "k": "zeď nahoře (2,6 m)",
+   "v": "102 kW/m² · 715 °C",
+   "src": "v plameni: saze tu shoří"
+  },
+  {
+   "k": "Saze na zdi kolem plamene",
+   "v": "100 %",
+   "src": "čas × výkon, kalibrace na fotky ★2"
+  },
+  {
+   "k": "okno (2.2 m)",
+   "v": "8.3 kW/m² · sklo 185 °C · popraskané",
+   "src": "prasknutí ΔT 70 K ★4, vypadnutí 20 kW/m² ★2"
+  },
+  {
+   "k": "litý disk (hliník)",
+   "v": "690 °C · roztaveno 100 %",
+   "src": "tání 660 °C ★5"
+  },
+  {
+   "k": "ocelový sud (1,9 m)",
+   "v": "236 °C (max 236 °C) – lak puchýřuje",
+   "src": "ocel taje až při 1 500 °C"
+  },
+  {
+   "k": "Co čte vyšetřovatel",
+   "v": "V ukazuje k ohnisku; čistý výpal = nejdelší a nejhorkější hoření; roztavený hliník = přes 660 °C",
+   "src": "NFPA 921 ★4"
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "woodDry",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "D": 1.106,
+   "Q_W": 1320250,
+   "L_m": 3.035,
+   "T_K": 1250,
+   "puff_Hz": 1.43,
+   "smoke_tau": 1.114,
+   "smoke_rgb": [
+    0.471,
+    0.468,
+    0.466
+   ],
+   "light_cd": 14369.2
+  }
+ ]
+}

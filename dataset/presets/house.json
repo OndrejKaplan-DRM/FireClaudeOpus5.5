@@ -48,6 +48,8 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [],
  "physics": [
   {
    "k": "Celkový výkon",

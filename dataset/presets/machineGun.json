@@ -1,0 +1,143 @@
+{
+ "format": "firelab-preset/1",
+ "id": "machineGun",
+ "name": "Kulomet: dávky a žhnoucí hlaveň",
+ "group": "Zbraně",
+ "desc": "Kulomet 7,62 mm, 650 ran/min. Každá rána ohřeje hlaveň o ~1,6 K; chlazení vzduchem stačí jen na zlomek. Po ~250 ranách v kuse je hlaveň přes 500 °C a začíná žhnout tmavě rudě, po 500 oranžově a je zničená. Každá pátá střela je svítící (stroncium, hoří 1,3 s). Kouř z prachu se při střelbě hromadí před zbraní.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 70,
+ "cams": [
+  {
+   "name": "střelec",
+   "pos": [
+    -1.5,
+    0.9,
+    0.9
+   ],
+   "target": [
+    1.2,
+    0.45,
+    0
+   ]
+  },
+  {
+   "name": "z boku",
+   "pos": [
+    0.5,
+    0.7,
+    2.6
+   ],
+   "target": [
+    0.6,
+    0.45,
+    0
+   ]
+  },
+  {
+   "name": "před hlavní (pozor)",
+   "pos": [
+    5,
+    1.1,
+    2.2
+   ],
+   "target": [
+    0.6,
+    0.45,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: záblesk 2 obláčky, bez jisker, svítící střely",
+  "T2–T3: + zrna prachu, kouř, nábojnice, zvířený prach",
+  "T4–T5: + tetelení nad hlavní, plný počet částic"
+ ],
+ "controls": [
+  {
+   "id": "mgMode",
+   "label": "Režim střelby",
+   "type": "select",
+   "value": "dávky",
+   "options": [
+    "dávky",
+    "dlouhá dávka",
+    "nepřetržitě"
+   ]
+  },
+  {
+   "id": "mgGun",
+   "label": "Zbraň",
+   "type": "select",
+   "value": "mg762",
+   "options": [
+    "mg762",
+    "rifle556",
+    "hmg127"
+   ]
+  }
+ ],
+ "physics": [
+  {
+   "k": "Zbraň",
+   "v": "Kulomet 7,62×51 mm",
+   "src": "tabulky nábojů ★4"
+  },
+  {
+   "k": "Prachová náplň",
+   "v": "2.90 g",
+   "src": ""
+  },
+  {
+   "k": "Energie náplně",
+   "v": "11.6 kJ",
+   "src": "4,0 MJ/kg ★3"
+  },
+  {
+   "k": "Střela",
+   "v": "9.5 g, 840 m/s → 3.4 kJ",
+   "src": "účinnost 29 %"
+  },
+  {
+   "k": "Záblesk u ústí",
+   "v": "11 cm / 2.9 ms",
+   "src": "vlastní proložení ★2"
+  },
+  {
+   "k": "Rána v 1 m / 10 m",
+   "v": "166 dB / 145 dB",
+   "src": "Kinney–Graham, 3 % energie ★2"
+  },
+  {
+   "k": "Kadence",
+   "v": "650 ran/min",
+   "src": ""
+  },
+  {
+   "k": "Vystřeleno",
+   "v": "7",
+   "src": ""
+  },
+  {
+   "k": "Teplota hlavně",
+   "v": "31 °C (max 31 °C)",
+   "src": "v pořádku"
+  },
+  {
+   "k": "Ohřev jednou ranou",
+   "v": "1.63 K",
+   "src": "20 % energie náplně ★3"
+  },
+  {
+   "k": "Výměna hlavně podle předpisu",
+   "v": "po ~200 ranách rychlé střelby",
+   "src": "M240: 2 min při 200 ran/min ★4"
+  },
+  {
+   "k": "Svítící střela",
+   "v": "každá 5., hoří 1,3 s",
+   "src": "stroncium + hořčík ★3"
+  }
+ ],
+ "sources": []
+}

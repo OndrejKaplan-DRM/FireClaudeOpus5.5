@@ -490,5 +490,369 @@
     "zóna 200 m (HSE) ★4"
    ]
   ]
+ },
+ "acetyleneCylinder50l_film": {
+  "W": 1.7791,
+  "flash": 16000000,
+  "scorch": 8,
+  "dust": true,
+  "dustAlbedo": [
+   0.3,
+   0.27,
+   0.22
+  ],
+  "fireball": {
+   "D": 20.114,
+   "t": 1.7116,
+   "T": 1700,
+   "rise": 11.679,
+   "soot": 0.55
+  },
+  "smoke": {
+   "n": 760,
+   "life": 22,
+   "albedo": [
+    0.045,
+    0.042,
+    0.04
+   ],
+   "tau": 3,
+   "buoy": 7,
+   "buoyAcc": 1.8
+  },
+  "debris": {
+   "n": 130,
+   "speed": 48.08,
+   "size": 0.09,
+   "hot": 0.6,
+   "up": 0.5,
+   "T": 1200
+  },
+  "sparks": {
+   "n": 1500,
+   "speed": 34
+  },
+  "ring": true,
+  "rows": [
+   [
+    "Náplň",
+    "7 kg C₂H₂ v 14 kg acetonu",
+    "láhev 50 l ★4"
+   ],
+   [
+    "Energie roztržení",
+    "0.70 MJ",
+    "Brode ★2"
+   ],
+   [
+    "TNT ekvivalent",
+    "1.8 kg (rozsah 0,2–4)",
+    "roztržení + deflagrace ★2"
+   ],
+   [
+    "Ohnivá koule",
+    "13.0 m / 1.01 s",
+    "CCPS ★4; pokusy ~10 m"
+   ],
+   [
+    "Úlomky pláště",
+    "80 m/s, dolet stovky m",
+    "zóna 200 m (HSE) ★4"
+   ],
+   [
+    "Filmová varianta",
+    "koule 20 m / 1.7 s, + benzín",
+    "umělecké ★1"
+   ]
+  ]
+ },
+ "dust_0.1kg": {
+  "W": 0.0018523,
+  "flash": 172350,
+  "scorch": 0.51057,
+  "dust": false,
+  "dustAlbedo": [
+   0.5,
+   0.46,
+   0.38
+  ],
+  "fireball": {
+   "D": 1.3786,
+   "t": 0.43208,
+   "T": 1500,
+   "rise": 0.965,
+   "soot": 0.35
+  },
+  "smoke": {
+   "n": 80,
+   "life": 8.3925,
+   "albedo": [
+    0.3,
+    0.27,
+    0.23
+   ],
+   "tau": 1.1,
+   "buoy": 2.9642,
+   "buoyAcc": 0.8
+  },
+  "debris": {
+   "n": 0,
+   "speed": 1,
+   "size": 0.01,
+   "hot": 0,
+   "up": 0.5
+  },
+  "sparks": {
+   "n": 74,
+   "speed": 7
+  }
+ },
+ "dust_1kg": {
+  "W": 0.018523,
+  "flash": 800000,
+  "scorch": 1.1,
+  "dust": false,
+  "dustAlbedo": [
+   0.5,
+   0.46,
+   0.38
+  ],
+  "fireball": {
+   "D": 2.9701,
+   "t": 0.7,
+   "T": 1500,
+   "rise": 2.079,
+   "soot": 0.35
+  },
+  "smoke": {
+   "n": 160,
+   "life": 10,
+   "albedo": [
+    0.3,
+    0.27,
+    0.23
+   ],
+   "tau": 1.1,
+   "buoy": 3.5,
+   "buoyAcc": 0.8
+  },
+  "debris": {
+   "n": 0,
+   "speed": 1,
+   "size": 0.01,
+   "hot": 0,
+   "up": 0.5
+  },
+  "sparks": {
+   "n": 160,
+   "speed": 7
+  }
+ },
+ "dust_10kg": {
+  "W": 0.18523,
+  "flash": 3713300,
+  "scorch": 2.3699,
+  "dust": false,
+  "dustAlbedo": [
+   0.5,
+   0.46,
+   0.38
+  ],
+  "fireball": {
+   "D": 6.3988,
+   "t": 1.2772,
+   "T": 1500,
+   "rise": 4.4791,
+   "soot": 0.35
+  },
+  "smoke": {
+   "n": 319,
+   "life": 13.463,
+   "albedo": [
+    0.3,
+    0.27,
+    0.23
+   ],
+   "tau": 1.1,
+   "buoy": 4.6544,
+   "buoyAcc": 0.8
+  },
+  "debris": {
+   "n": 0,
+   "speed": 1,
+   "size": 0.01,
+   "hot": 0,
+   "up": 0.5
+  },
+  "sparks": {
+   "n": 345,
+   "speed": 7
+  }
+ },
+ "dust_5kg_silo": {
+  "W": 1.8523,
+  "flash": 2339200,
+  "scorch": 1.881,
+  "dust": true,
+  "dustAlbedo": [
+   0.5,
+   0.46,
+   0.38
+  ],
+  "fireball": {
+   "D": 5.0787,
+   "t": 1.055,
+   "T": 1500,
+   "rise": 3.5551,
+   "soot": 0.35
+  },
+  "smoke": {
+   "n": 259,
+   "life": 12.13,
+   "albedo": [
+    0.3,
+    0.27,
+    0.23
+   ],
+   "tau": 1.1,
+   "buoy": 4.21,
+   "buoyAcc": 0.8
+  },
+  "debris": {
+   "n": 70,
+   "speed": 22,
+   "size": 0.12,
+   "hot": 0.15,
+   "up": 0.55,
+   "T": 900
+  },
+  "sparks": {
+   "n": 274,
+   "speed": 7
+  }
+ },
+ "gasolineVapour_1kg": {
+  "W": 0.31334,
+  "flash": 2500000,
+  "scorch": 2.2,
+  "dust": true,
+  "dustAlbedo": [
+   0.33,
+   0.29,
+   0.22
+  ],
+  "fireball": {
+   "D": 4.93,
+   "t": 0.315,
+   "T": 1750,
+   "rise": 2.61,
+   "soot": 0.6
+  },
+  "smoke": {
+   "n": 260,
+   "life": 13,
+   "albedo": [
+    0.1,
+    0.095,
+    0.09
+   ],
+   "tau": 1.8,
+   "buoy": 5,
+   "buoyAcc": 1.4
+  },
+  "debris": {
+   "n": 20,
+   "speed": 15,
+   "size": 0.08,
+   "hot": 0.3,
+   "up": 0.5,
+   "T": 1000
+  },
+  "sparks": {
+   "n": 200,
+   "speed": 14
+  }
+ },
+ "gasolineVapour_10kg": {
+  "W": 3.1334,
+  "flash": 11604000,
+  "scorch": 4.7398,
+  "dust": true,
+  "dustAlbedo": [
+   0.33,
+   0.29,
+   0.22
+  ],
+  "fireball": {
+   "D": 10.621,
+   "t": 0.67865,
+   "T": 1750,
+   "rise": 5.6231,
+   "soot": 0.6
+  },
+  "smoke": {
+   "n": 495,
+   "life": 16.463,
+   "albedo": [
+    0.1,
+    0.095,
+    0.09
+   ],
+   "tau": 1.8,
+   "buoy": 6.1544,
+   "buoyAcc": 1.4
+  },
+  "debris": {
+   "n": 20,
+   "speed": 15,
+   "size": 0.08,
+   "hot": 0.3,
+   "up": 0.5,
+   "T": 1000
+  },
+  "sparks": {
+   "n": 431,
+   "speed": 14
+  }
+ },
+ "shell_75mm": {
+  "W": 0.018633,
+  "H": 90,
+  "R": 20.25,
+  "tLift": 3.8552,
+  "burn": 2.5053,
+  "stars": 39,
+  "starV": 17.962,
+  "mass": 0.46406
+ },
+ "shell_100mm": {
+  "W": 0.044168,
+  "H": 120,
+  "R": 27,
+  "tLift": 4.4516,
+  "burn": 2.8,
+  "stars": 70,
+  "starV": 21.429,
+  "mass": 1.1
+ },
+ "shell_150mm": {
+  "W": 0.14907,
+  "H": 180,
+  "R": 40.5,
+  "tLift": 5.452,
+  "burn": 3.2944,
+  "stars": 158,
+  "starV": 27.319,
+  "mass": 3.7125
+ },
+ "shell_200mm": {
+  "W": 0.35335,
+  "H": 240,
+  "R": 54,
+  "tLift": 6.2955,
+  "burn": 3.7113,
+  "stars": 280,
+  "starV": 32.334,
+  "mass": 8.8
  }
 }

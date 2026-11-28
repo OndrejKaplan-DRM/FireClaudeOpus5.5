@@ -2,7 +2,7 @@
  "res": 128,
  "frames": 64,
  "layout": "16x8: 0-7 flame, 8-15 smoke",
- "bakeMs": 28.90000000037253,
+ "bakeMs": 36.09999999962747,
  "grid": [
   16,
   8

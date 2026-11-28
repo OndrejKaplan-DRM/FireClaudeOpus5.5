@@ -1,0 +1,191 @@
+{
+ "format": "firelab-preset/1",
+ "id": "flashover",
+ "name": "Místnost: celkové vzplanutí a plameny z okna",
+ "group": "Následky",
+ "desc": "Pokoj 4 × 3,5 m s jedním oknem. Oheň roste s druhou mocninou času, horká vrstva pod stropem sílí. Kolem 100–150 °C praská okno, při ~360 °C vypadne. Jakmile vrstva dosáhne ~500–600 °C (tady při 1,3 MW, po necelých 3 minutách), vzplane naráz všechno v místnosti. Dál už rozhoduje vzduch: oknem ho projde jen na 3 MW, zbytek hořlavých plynů hoří venku – plameny šlehají 2,5 m nad okno a zapalují patro nad ním.",
+ "time": "soumrak",
+ "timeScale": 6,
+ "duration": 700,
+ "cams": [
+  {
+   "name": "před domem",
+   "pos": [
+    4.5,
+    2.2,
+    8.5
+   ],
+   "target": [
+    0,
+    2.2,
+    1.5
+   ]
+  },
+  {
+   "name": "z boku",
+   "pos": [
+    7.5,
+    3,
+    3.5
+   ],
+   "target": [
+    0,
+    2.4,
+    2
+   ]
+  },
+  {
+   "name": "detail okna",
+   "pos": [
+    1.6,
+    1.7,
+    5
+   ],
+   "target": [
+    0,
+    1.8,
+    2
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: jeden plošný plamen uvnitř a jeden v okně, stopy na fasádě",
+  "T2–T3: objemové plameny, kouř valící se pod nadpražím, střepy",
+  "T4–T5: + objemový kouř, žhnoucí interiér"
+ ],
+ "controls": [],
+ "physics": [
+  {
+   "k": "Druh ohně",
+   "v": "místnost s otvorem",
+   "src": "fireSpec"
+  },
+  {
+   "k": "Hmotnost paliva",
+   "v": "350.0 kg",
+   "src": ""
+  },
+  {
+   "k": "Doba hoření",
+   "v": "49 min",
+   "src": "m·ΔHc / Q"
+  },
+  {
+   "k": "Celkové vzplanutí při",
+   "v": "1.26 MW, za 2.7 min",
+   "src": "Thomas ★4"
+  },
+  {
+   "k": "Strop větráním",
+   "v": "2.98 MW",
+   "src": "1 500·A√H ★4"
+  },
+  {
+   "k": "Hoří venku před oknem",
+   "v": "0.52 MW",
+   "src": "přebytek paliva ★3"
+  },
+  {
+   "k": "Plamen nad oknem",
+   "v": "2.5 m",
+   "src": "Law ★3"
+  },
+  {
+   "k": "Výkon teď",
+   "v": "3.50 MW",
+   "src": "růst t² „fast“ ★3"
+  },
+  {
+   "k": "Horká vrstva pod stropem",
+   "v": "922 °C",
+   "src": "MQH 1981 ★4"
+  },
+  {
+   "k": "Okno",
+   "v": "vypadlé",
+   "src": "sklo 90 °C"
+  },
+  {
+   "k": "Uvnitř hoří nejvýš",
+   "v": "2.98 MW",
+   "src": "kolik vzduchu projde oknem"
+  },
+  {
+   "k": "Plamen z okna",
+   "v": "1.26 MW, 2.5 m nad nadpraží",
+   "src": "Law 1978 ★3"
+  },
+  {
+   "k": "Sálání na fasádu naproti (6 m)",
+   "v": "2.5 kW/m²",
+   "src": "letní slunce"
+  },
+  {
+   "k": "Přežití v místnosti",
+   "v": "nemožné (vrstva nad 150 °C)",
+   "src": ""
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "houseContents",
+   "pos": [
+    -0.9,
+    0.78,
+    -1.1
+   ],
+   "D": 0.9,
+   "Q_W": 0,
+   "L_m": 0.08,
+   "T_K": 1150,
+   "puff_Hz": 1.58,
+   "smoke_tau": 0,
+   "smoke_rgb": [
+    0.257,
+    0.25,
+    0.243
+   ],
+   "light_cd": 0
+  },
+  {
+   "fuel": "houseContents",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "D": 3.656,
+   "Q_W": 2981704,
+   "L_m": 2.35,
+   "T_K": 1150,
+   "puff_Hz": 0.78,
+   "smoke_tau": 4.843,
+   "smoke_rgb": [
+    0.257,
+    0.25,
+    0.243
+   ],
+   "light_cd": 23248.4
+  },
+  {
+   "fuel": "houseContents",
+   "pos": [
+    0,
+    1.45,
+    2.22
+   ],
+   "D": 0.684,
+   "Q_W": 1263722,
+   "L_m": 3.317,
+   "T_K": 1150,
+   "puff_Hz": 1.81,
+   "smoke_tau": 3.348,
+   "smoke_rgb": [
+    0.257,
+    0.25,
+    0.243
+   ],
+   "light_cd": 9853.3
+  }
+ ]
+}

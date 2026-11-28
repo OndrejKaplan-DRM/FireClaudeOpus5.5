@@ -35,6 +35,8 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [],
  "physics": [
   {
    "k": "Palivo",

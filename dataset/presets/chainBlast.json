@@ -1,0 +1,150 @@
+{
+ "format": "firelab-preset/1",
+ "id": "chainBlast",
+ "name": "Řetězová exploze: sklad munice",
+ "group": "Exploze",
+ "desc": "Šest palet po čtyřech granátech 155 mm (26 kg TNT na paletu). Fyzikálně: první výbuch odpálí sousedy rázem do 0,5·W^⅓ (1,5 m) a střepinami s klesající pravděpodobností do 2,4·W^⅓ (7 m) – celý řetěz proběhne za setiny sekundy a oko vidí jeden výbuch. Filmově: rozestup 0,35 s a benzín pro oranžové koule. Požár: hranice pod první paletou, granát se uvaří za minuty a pak už to jde rázem.",
+ "time": "den",
+ "timeScale": 1,
+ "duration": 40,
+ "cams": [
+  {
+   "name": "celek (60 m)",
+   "pos": [
+    10,
+    6,
+    60
+   ],
+   "target": [
+    5,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "podél řady",
+   "pos": [
+    -22,
+    3,
+    14
+   ],
+   "target": [
+    5,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "z dálky (200 m)",
+   "pos": [
+    60,
+    14,
+    190
+   ],
+   "target": [
+    5,
+    14,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: výbuchy z plošných obláčků, společný rozpočet částic se dělí mezi všechny",
+  "T2–T3: objemová koule u nejbližších dvou, trosky, prach",
+  "T4–T5: objemový kouř, hřib nad součtem náloží"
+ ],
+ "controls": [
+  {
+   "id": "chMode",
+   "label": "Průběh",
+   "type": "select",
+   "value": "fyzikální",
+   "options": [
+    "fyzikální",
+    "filmový",
+    "požár"
+   ]
+  },
+  {
+   "id": "chGap",
+   "label": "Rozestup palet [m]",
+   "type": "range",
+   "value": 1.6,
+   "min": 0.8,
+   "max": 10
+  }
+ ],
+ "physics": [
+  {
+   "k": "Průběh",
+   "v": "fyzikální",
+   "src": "pravidlo vzdálenosti ★2"
+  },
+  {
+   "k": "Nálož jedné palety",
+   "v": "26.4 kg TNT",
+   "src": "4 × 6,6 kg"
+  },
+  {
+   "k": "Ráz odpálí souseda do",
+   "v": "1.5 m",
+   "src": "0,5·W^⅓ ★2"
+  },
+  {
+   "k": "Střepiny odpálí do",
+   "v": "7.1 m",
+   "src": "2,4·W^⅓ (NATO, sklady bez valu) ★3"
+  },
+  {
+   "k": "Při rozestupu 1.6 m",
+   "v": "pravděpodobnost 83 % (střepiny), zpoždění 11 ms",
+   "src": ""
+  },
+  {
+   "k": "paleta 1",
+   "v": "výbuch v 2.000 s (rozbuška)",
+   "src": ""
+  },
+  {
+   "k": "paleta 2",
+   "v": "výbuch v 2.033 s (střepiny)",
+   "src": ""
+  },
+  {
+   "k": "paleta 3",
+   "v": "výbuch v 2.067 s (střepiny)",
+   "src": ""
+  },
+  {
+   "k": "paleta 4",
+   "v": "výbuch v 2.033 s (střepiny)",
+   "src": ""
+  },
+  {
+   "k": "paleta 5",
+   "v": "výbuch v 2.067 s (střepiny)",
+   "src": ""
+  },
+  {
+   "k": "paleta 6",
+   "v": "výbuch v 2.067 s (střepiny)",
+   "src": ""
+  },
+  {
+   "k": "Součet",
+   "v": "158 kg TNT",
+   "src": ""
+  },
+  {
+   "k": "  přetlak v 50 m (vše naráz)",
+   "v": "14.7 kPa",
+   "src": "okna rozbitá, lehké poškození střech"
+  },
+  {
+   "k": "  přetlak v 200 m (vše naráz)",
+   "v": "2.8 kPa",
+   "src": "rozbitá okna (část)"
+  }
+ ],
+ "sources": []
+}

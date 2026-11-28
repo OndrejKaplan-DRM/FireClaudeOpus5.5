@@ -1,0 +1,120 @@
+{
+ "format": "firelab-preset/1",
+ "id": "dust",
+ "name": "Výbuch prachu (mouka)",
+ "group": "Exploze",
+ "desc": "Mouka v pytli nehoří. Rozvířená do oblaku (~0,5 kg/m³) má obrovský povrch a hoří jako plyn: plamen proběhne oblakem za zlomek sekundy a spaliny se roztáhnou sedmkrát. Venku je to valivá oranžová koule skoro bez tlaku; v uzavřeném silu stejné množství vytvoří 7–9 barů a budovu roztrhne. Posuň hmotnost a přepni „uzavřený prostor“.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 14,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    3,
+    2.2,
+    7.5
+   ],
+   "target": [
+    0,
+    1.6,
+    0
+   ]
+  },
+  {
+   "name": "hráč",
+   "pos": [
+    5.5,
+    1.7,
+    5
+   ],
+   "target": [
+    0,
+    1.5,
+    0
+   ]
+  },
+  {
+   "name": "z dálky",
+   "pos": [
+    14,
+    4,
+    22
+   ],
+   "target": [
+    0,
+    3,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: oblak 30 částic, koule z plošných obláčků",
+  "T2–T3: oblak 120 částic, objemová koule, kouř",
+  "T4–T5: + objemový kouř, trosky u uzavřené varianty"
+ ],
+ "controls": [
+  {
+   "id": "duMass",
+   "label": "Rozvířený prach [kg]",
+   "type": "range",
+   "value": 1,
+   "min": 0.05,
+   "max": 25
+  },
+  {
+   "id": "duConf",
+   "label": "Uzavřený prostor (silo)",
+   "type": "check",
+   "value": false
+  }
+ ],
+ "physics": [
+  {
+   "k": "Rozvířený prach",
+   "v": "1 kg Organický prach (mouka)",
+   "src": "oblak ~0,5 kg/m³ ★3"
+  },
+  {
+   "k": "Ohnivá koule",
+   "v": "3.0 m / 0.7 s",
+   "src": "rozpínání spalin ×7 ★2"
+  },
+  {
+   "k": "TNT ekvivalent",
+   "v": "19 g",
+   "src": "volný oblak, 0,5 % ★2"
+  },
+  {
+   "k": "V uzavřeném silu",
+   "v": "až 7–9 bar, K_St 100–200 bar·m/s",
+   "src": "třída St 1 ★4"
+  },
+  {
+   "k": "Proč pytel nehoří",
+   "v": "malý povrch; oblak má ~100 m² povrchu zrnek na kilogram a všude kolem vzduch",
+   "src": ""
+  },
+  {
+   "k": "Dolní mez výbušnosti",
+   "v": "~60 g/m³ (mouka), cukr 30, uhelný prach 60",
+   "src": "★4"
+  },
+  {
+   "k": "  přetlak v 3 m",
+   "v": "11.0 kPa",
+   "src": "okna rozbitá, lehké poškození střech"
+  },
+  {
+   "k": "  přetlak v 10 m",
+   "v": "2.8 kPa",
+   "src": "rozbitá okna (část)"
+  },
+  {
+   "k": "Druhotný výbuch",
+   "v": "první rána zvíří usazený prach v celé hale → druhá bývá ničivější",
+   "src": "★4"
+  }
+ ],
+ "sources": []
+}

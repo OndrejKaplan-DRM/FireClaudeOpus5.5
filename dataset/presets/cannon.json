@@ -1,0 +1,163 @@
+{
+ "format": "firelab-preset/1",
+ "id": "cannon",
+ "name": "Výstřel z děla a dopad granátu",
+ "group": "Zbraně",
+ "desc": "Tankový kanón 125 mm: 5 kg prachu, střela 23 kg, 850 m/s. Záblesk ~7 m a 35 ms, tlaková vlna zvedne prach do 13 m od ústí (pěchota nesmí stát před tankem). Granát doletí na 150 m za 0,18 s a 3,4 kg trhaviny v ocelovém plášti vybuchne; ránu od děla slyšíš hned, výbuch u cíle se zpožděním podle vzdálenosti. Stejná funkce spočítá i velkorážný kulomet nebo houfnici.",
+ "time": "den",
+ "timeScale": 1,
+ "duration": 16,
+ "cams": [
+  {
+   "name": "u děla (10 m)",
+   "pos": [
+    -3,
+    2.2,
+    10
+   ],
+   "target": [
+    4,
+    1.3,
+    0
+   ]
+  },
+  {
+   "name": "z boku (45 m)",
+   "pos": [
+    20,
+    4,
+    45
+   ],
+   "target": [
+    20,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "u cíle (50 m)",
+   "pos": [
+    120,
+    3,
+    42
+   ],
+   "target": [
+    150,
+    2,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: záblesk 5 obláčků, prach 30 částic, výbuch z plošných obláčků",
+  "T2–T3: + boční plameny brzdy, jiskry, objemová koule výbuchu",
+  "T4–T5: + objemový kouř, plný prachový prstenec, trosky"
+ ],
+ "controls": [
+  {
+   "id": "cGun",
+   "label": "Zbraň",
+   "type": "select",
+   "value": "tank125",
+   "options": [
+    "tank125",
+    "how155",
+    "auto30",
+    "hmg127"
+   ]
+  }
+ ],
+ "physics": [
+  {
+   "k": "Zbraň",
+   "v": "Tankový kanón 125 mm (tříštivotrhavý)",
+   "src": "tabulky nábojů ★3"
+  },
+  {
+   "k": "Prachová náplň",
+   "v": "5.0 kg",
+   "src": ""
+  },
+  {
+   "k": "Energie náplně",
+   "v": "20.0 MJ",
+   "src": "4,0 MJ/kg ★3"
+  },
+  {
+   "k": "Střela",
+   "v": "23.0 kg, 850 m/s → 8.3 MJ",
+   "src": "účinnost 42 %"
+  },
+  {
+   "k": "Záblesk u ústí",
+   "v": "6.9 m / 34.8 ms",
+   "src": "vlastní proložení ★2"
+  },
+  {
+   "k": "Rána v 1 m / 10 m",
+   "v": "201 dB / 167 dB",
+   "src": "Kinney–Graham, 3 % energie ★2"
+  },
+  {
+   "k": "Ohřev hlavně jednou ranou",
+   "v": "7.1 K",
+   "src": "20 % energie ★3"
+  },
+  {
+   "k": "Zpětný ráz",
+   "v": "30050 N·s",
+   "src": "střela + plyny ★3"
+  },
+  {
+   "k": "Zvířený prach do",
+   "v": "13.1 m od ústí",
+   "src": "★2"
+  },
+  {
+   "k": "Přetlak 2 m vedle ústí",
+   "v": "49.2 kPa",
+   "src": "ušní bubínek praská od ~35 kPa ★3"
+  },
+  {
+   "k": "Let na 150 m",
+   "v": "176 ms",
+   "src": ""
+  },
+  {
+   "k": "Nálož",
+   "v": "3.4 kg Composition B (granát M67)",
+   "src": ""
+  },
+  {
+   "k": "TNT ekvivalent",
+   "v": "4.52 kg",
+   "src": "★4"
+  },
+  {
+   "k": "Ohnivá koule",
+   "v": "4.1 m / 103 ms",
+   "src": "objem zplodin ★2"
+  },
+  {
+   "k": "Kráter",
+   "v": "0.66 m",
+   "src": "TM 5-855 ★3"
+  },
+  {
+   "k": "  přetlak v 10 m",
+   "v": "29.5 kPa",
+   "src": "poškození lehkých konstrukcí, prasklé ušní bubínky ~1 %"
+  },
+  {
+   "k": "  přetlak v 50 m",
+   "v": "3.5 kPa",
+   "src": "rozbitá okna (část)"
+  },
+  {
+   "k": "Zvuk dopadu u děla za",
+   "v": "0.44 s",
+   "src": "rychlost zvuku"
+  }
+ ],
+ "sources": []
+}

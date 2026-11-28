@@ -1,0 +1,181 @@
+{
+ "format": "firelab-preset/1",
+ "id": "flamethrower",
+ "name": "Plamenomet",
+ "group": "Kapaliny",
+ "desc": "Tryska vrhá 1,5 l/s zahuštěného benzínu rychlostí 30 m/s na 16 m. Ve vzduchu shoří asi třetina (hořící povrch proudu), zbytek dopadne a hoří na zemi a na cíli – proto je plamenomet zbraň proti úkrytům, ne proti prostoru. Potenciální výkon 50 MW; po třech sekundách zbude hořící pás a hustý černý kouř.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 34,
+ "cams": [
+  {
+   "name": "z boku",
+   "pos": [
+    8,
+    3,
+    17
+   ],
+   "target": [
+    8,
+    1.6,
+    0
+   ]
+  },
+  {
+   "name": "obsluha",
+   "pos": [
+    -2.2,
+    1.7,
+    1.3
+   ],
+   "target": [
+    10,
+    1.2,
+    0
+   ]
+  },
+  {
+   "name": "u cíle",
+   "pos": [
+    20,
+    1.8,
+    6
+   ],
+   "target": [
+    15,
+    1,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: 90 větších obláčků/s v oblouku, jeden zdroj na zemi",
+  "T2–T3: 200 obláčků, tři zdroje na zemi, černý kouř, tetelení",
+  "T4–T5: + objemové plameny dopadu, objemový kouř, jiskry"
+ ],
+ "controls": [],
+ "physics": [
+  {
+   "k": "Palivo",
+   "v": "Zahuštěný benzín",
+   "src": "ΔHc 43 MJ/kg"
+  },
+  {
+   "k": "Průtok",
+   "v": "1.5 l/s, 30 m/s",
+   "src": "přenosný plamenomet ~1,9 l/s ★3"
+  },
+  {
+   "k": "Dolet",
+   "v": "19.1 m za 1.08 s",
+   "src": "balistika s odporem ★2"
+  },
+  {
+   "k": "Potenciální výkon",
+   "v": "50.31 MW",
+   "src": "kdyby shořelo vše naráz"
+  },
+  {
+   "k": "Hoří ve vzduchu / dopadne",
+   "v": "~35 % / ~65 %",
+   "src": "★2"
+  },
+  {
+   "k": "Na zemi teď",
+   "v": "1.57 kg, 4.84 MW",
+   "src": ""
+  },
+  {
+   "k": "balík slámy",
+   "v": "195 kW/m² · HOŘÍ",
+   "src": "práh slámy 8 kW/m²"
+  },
+  {
+   "k": "Sálání u obsluhy",
+   "v": "0.4 kW/m² – —",
+   "src": ""
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "napalm",
+   "pos": [
+    17.826,
+    0.01,
+    -0.15
+   ],
+   "D": 1.3,
+   "Q_W": 1611815,
+   "L_m": 3.182,
+   "T_K": 1200,
+   "puff_Hz": 1.32,
+   "smoke_tau": 1.826,
+   "smoke_rgb": [
+    0.072,
+    0.068,
+    0.066
+   ],
+   "light_cd": 14899.7
+  },
+  {
+   "fuel": "napalm",
+   "pos": [
+    19.126,
+    0.01,
+    0.15
+   ],
+   "D": 1.3,
+   "Q_W": 1611815,
+   "L_m": 3.182,
+   "T_K": 1200,
+   "puff_Hz": 1.32,
+   "smoke_tau": 1.826,
+   "smoke_rgb": [
+    0.072,
+    0.068,
+    0.066
+   ],
+   "light_cd": 14899.7
+  },
+  {
+   "fuel": "napalm",
+   "pos": [
+    20.426,
+    0.01,
+    -0.15
+   ],
+   "D": 1.3,
+   "Q_W": 1611815,
+   "L_m": 3.182,
+   "T_K": 1200,
+   "puff_Hz": 1.32,
+   "smoke_tau": 1.826,
+   "smoke_rgb": [
+    0.072,
+    0.068,
+    0.066
+   ],
+   "light_cd": 14899.7
+  },
+  {
+   "fuel": "straw",
+   "pos": [
+    20.726,
+    0.5,
+    -0.6
+   ],
+   "D": 1.596,
+   "Q_W": 92593,
+   "L_m": 0.09,
+   "T_K": 1200,
+   "puff_Hz": 1.19,
+   "smoke_tau": 0.278,
+   "smoke_rgb": [
+    0.567,
+    0.565,
+    0.565
+   ],
+   "light_cd": 855.9
+  }
+ ]
+}

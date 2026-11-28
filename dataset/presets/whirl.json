@@ -1,0 +1,196 @@
+{
+ "format": "firelab-preset/1",
+ "id": "whirl",
+ "name": "Ohnivý vír",
+ "group": "Ohně",
+ "desc": "Když se k ohni přidá rotace vzduchu (vítr za překážkou, střih větru u lesního požáru), plamen se stáhne do úzkého sloupu: rotace brzdí mísení se vzduchem po stranách, plamen se prodlouží 3–10× a palivo odhořívá 2–7× rychleji (Emmons & Ying 1967). Louže 1,5 m: bez víru plamen 4 m, s vírem přes 10 m. Přepni vír a porovnej.",
+ "time": "soumrak",
+ "timeScale": 1,
+ "duration": 120,
+ "cams": [
+  {
+   "name": "celek",
+   "pos": [
+    7,
+    3,
+    15
+   ],
+   "target": [
+    0,
+    5.5,
+    0
+   ]
+  },
+  {
+   "name": "hráč",
+   "pos": [
+    5,
+    1.7,
+    6
+   ],
+   "target": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "z dálky",
+   "pos": [
+    25,
+    6,
+    40
+   ],
+   "target": [
+    0,
+    8,
+    0
+   ]
+  }
+ ],
+ "tiers": [
+  "T0–T1: jeden úzký plošný plamen, 20 jisker/s ve šroubovici",
+  "T2–T3: tři obíhající objemová jádra, 120 jisker/s, kouř",
+  "T4–T5: + objemový kouř stočený do šroubovice"
+ ],
+ "controls": [
+  {
+   "id": "whOn",
+   "label": "Rotace vzduchu (vír)",
+   "type": "check",
+   "value": true
+  },
+  {
+   "id": "whK",
+   "label": "Síla víru (násobek odhořívání)",
+   "type": "range",
+   "value": 3,
+   "min": 1.5,
+   "max": 7
+  }
+ ],
+ "physics": [
+  {
+   "k": "Druh ohně",
+   "v": "louže v nádobě",
+   "src": "fireSpec"
+  },
+  {
+   "k": "Hmotnost paliva",
+   "v": "74.2 kg",
+   "src": ""
+  },
+  {
+   "k": "Doba hoření",
+   "v": "16 min",
+   "src": "m·ΔHc / Q"
+  },
+  {
+   "k": "Odhořívání",
+   "v": "43.1 g/m²s",
+   "src": "Babrauskas ★4"
+  },
+  {
+   "k": "Pokles hladiny",
+   "v": "3.1 mm/min",
+   "src": "m″/ρ ★4"
+  },
+  {
+   "k": "Vír",
+   "v": "ANO, odhořívání ×3.0",
+   "src": "Emmons & Ying ★3"
+  },
+  {
+   "k": "Výkon",
+   "v": "10.14 MW",
+   "src": ""
+  },
+  {
+   "k": "Výška plamene",
+   "v": "10.0 m",
+   "src": "prodloužení rotací ★2"
+  },
+  {
+   "k": "Bez víru by bylo",
+   "v": "4.5 m při 3.38 MW",
+   "src": "Heskestad ★5"
+  },
+  {
+   "k": "Doba hoření",
+   "v": "5.4 min",
+   "src": "palivo ubývá rychleji"
+  },
+  {
+   "k": "Sálání u postavy (3,5 m)",
+   "v": "14 kW/m² – vzplane dřevo s pilotním plamenem; taví se plasty",
+   "src": ""
+  },
+  {
+   "k": "Kde vzniká",
+   "v": "lesní požáry (střih větru), za rohem budovy, hořící sklad v údolí",
+   "src": ""
+  }
+ ],
+ "sources": [
+  {
+   "fuel": "diesel",
+   "pos": [
+    -0.019,
+    0.01,
+    -0.179
+   ],
+   "D": 0.779,
+   "Q_W": 3379457,
+   "L_m": 9.97,
+   "T_K": 1150,
+   "puff_Hz": 1.7,
+   "smoke_tau": 2.106,
+   "smoke_rgb": [
+    0.067,
+    0.064,
+    0.062
+   ],
+   "light_cd": 26349.7
+  },
+  {
+   "fuel": "diesel",
+   "pos": [
+    0.165,
+    0.01,
+    0.073
+   ],
+   "D": 0.779,
+   "Q_W": 3379457,
+   "L_m": 9.97,
+   "T_K": 1150,
+   "puff_Hz": 1.7,
+   "smoke_tau": 2.106,
+   "smoke_rgb": [
+    0.067,
+    0.064,
+    0.062
+   ],
+   "light_cd": 26349.7
+  },
+  {
+   "fuel": "diesel",
+   "pos": [
+    -0.145,
+    0.01,
+    0.106
+   ],
+   "D": 0.779,
+   "Q_W": 3379457,
+   "L_m": 9.97,
+   "T_K": 1150,
+   "puff_Hz": 1.7,
+   "smoke_tau": 2.106,
+   "smoke_rgb": [
+    0.067,
+    0.064,
+    0.062
+   ],
+   "light_cd": 26349.7
+  }
+ ]
+}

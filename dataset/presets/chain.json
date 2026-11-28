@@ -48,6 +48,8 @@
    ]
   }
  ],
+ "tiers": null,
+ "controls": [],
  "physics": [
   {
    "k": "Celkový výkon",
@@ -71,22 +73,22 @@
   },
   {
    "k": "pneumatika (1,1 m)",
-   "v": "33 kW/m² · dávka 76 %",
-   "src": "při tomto toku za 4.7 min"
+   "v": "33 kW/m² · dávka 75 %",
+   "src": "při tomto toku za 4.8 min"
   },
   {
    "k": "paleta daleko (4,5 m)",
-   "v": "3.0 kW/m² · dávka 0 %",
+   "v": "2.8 kW/m² · dávka 0 %",
    "src": "pod prahem 12 kW/m²"
   },
   {
    "k": "sud – plech (0,9 m)",
-   "v": "51 kW/m² · 478 °C (max 478 °C) – lak shořel",
+   "v": "51 kW/m² · 477 °C (max 477 °C) – lak shořel",
    "src": ""
   },
   {
    "k": "Sálání ve 3 m (hráč)",
-   "v": "9.9 kW/m² – vzplane sláma a suchá tráva",
+   "v": "9.8 kW/m² – vzplane sláma a suchá tráva",
    "src": "Modak ★4"
   },
   {
