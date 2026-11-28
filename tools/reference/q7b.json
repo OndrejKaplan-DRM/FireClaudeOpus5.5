@@ -1,0 +1,23 @@
+{
+ "fWild": "cat:Wildfires",
+ "fForest": "forest fire night flames",
+ "fCarFire": "cat:Vehicle fires",
+ "fTank": "tank firing muzzle flash",
+ "fMG": "cat:Muzzle flashes",
+ "fMGn": "machine gun firing night",
+ "fArty": "howitzer firing muzzle blast",
+ "fExpl": "controlled detonation fireball",
+ "fDemo": "explosive ordnance disposal explosion",
+ "fMolotov": "Molotov cocktail fire",
+ "fFlame": "flamethrower",
+ "fHose": "firefighters hose fire",
+ "fFoam": "firefighting foam fire",
+ "fFirework": "fireworks burst night",
+ "fMg": "magnesium burning",
+ "fSoot": "fire damage soot window",
+ "fBurned": "burned house interior",
+ "fPyro": "pyrotechnics stunt explosion",
+ "fThermite": "thermite reaction",
+ "fAir": "airstrike explosion smoke",
+ "fRocket": "rocket launcher firing backblast"
+}
