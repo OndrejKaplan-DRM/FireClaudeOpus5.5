@@ -13,6 +13,7 @@
 
 ## Stav po iteraci 7 (2026-11-28 v noci)
 - `main` obsahuje iteraci 7: 39 scénářů, 36 modelů, jádro bez grafiky (`physics/sim.js`), zbraně, hašení, následky, UI.
+  Commity: `400d72a` (rozložení D-047), `768e17c` (start bez WebGL D-048), `7cef94c` (iterace 7), `d5c4d18` (dataset).
 - **Artefakt je sdílený veřejně** a obsahuje jen verzi `1795893249-6463` (oprava rozložení D-047). Novou verzi smím zapsat
   až po Ondřejově výslovném souhlasu; do té doby dostává `dist/index.html` jako soubor.
 - Ondřej hlásil, že se artefakt nespustil („Error creating WebGL context“): hypotéza zablokovaného WebGL v Chrome, čeká se
