@@ -1,6 +1,6 @@
 # TODO — co se právě dělá
 
-Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Souhlas s vydáním do veřejného artefaktu dal Ondřej 29. 11. (odpověď 1a). Iterace 1 viz git historie.
+Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Vydáno do veřejného artefaktu 29. 11. 02:29 (verze `1795915774-5653`, souhlas Ondřeje – odpověď 1a). Iterace 1 viz git historie.
 
 ## Bílé plátno na Intel HD 520 (hlášení 28. 11. 23:26, data 29. 11. 01:58) – opraveno, čeká na ověření
 - [x] Příčina: bake atlasu jedním kreslením (~140× snímek T0) → TDR ve Windows → ztráta kontextu; po obnově prázdný atlas

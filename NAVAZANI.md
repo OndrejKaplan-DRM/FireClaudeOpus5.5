@@ -15,6 +15,7 @@
 - Bílé plátno na HD 520 vyřešené v kódu: bake atlasu po buňkách (příčina: jedno obří kreslení → reset grafiky Windows),
   obnova kontextu bez načítání, `?diag=1`, `?safe=1`, hlídač pomalé grafiky. Rozbor: `HLASENI_2026-11-28_HD520.md`
   (rozuzlení na konci), D-057. **Čeká na ověření u Ondřeje.**
+- **Artefakt vydán 2026-11-29 02:29 jako verze `1795915774-5653`** (iterace 7 + D-057; `main` 950fe52) s Ondřejovým souhlasem.
 - Ondřej 29. 11.: vydávat do veřejného artefaktu ano (1a); iterace 8 = a + b + c (`AUDIT.md` nahoře); staré scénáře do
   jedné skupiny, všechny zachovat; denní jas zatím neposoudil (plameny neviděl).
 - Předávka sešny 28. 11.: projekt `claude/FireLab_predavka_2026-11-28_cast1.md` … `_cast3.md`.
