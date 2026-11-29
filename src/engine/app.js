@@ -1,7 +1,8 @@
 // Jádro prohlížeče: renderer, scéna, kamera, načítání scénářů a assetů, smyčka, měření, testovací API.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { TIERS, guessTier } from './tiers.js';
+import { TIERS, SAFE_TIER, guessTier } from './tiers.js';
+import { DIAG, dlog, dsync } from './diag.js';
 import { Pipeline } from './pipeline.js';
 import { Environment } from './env.js';
 import { FXWorld, FLAME_LUM } from '../fx/world.js';
@@ -23,15 +24,23 @@ export class App {
       try { this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: !!q.preserve, ...t }); this.glTry = t.powerPreference; break; } catch (e) { err = e; }
     }
     if (!this.renderer) throw Object.assign(new Error('WEBGL_UNAVAILABLE'), { cause: err });
+    const gl = (DIAG.gl = this.renderer.getContext());
     this.renderer.info.autoReset = false;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     const g = guessTier(this.renderer);
     this.gpu = g.gpu; this.autoTier = g.tier;
-    this.tierId = q.tier != null ? +q.tier : g.tier;
-    this.tier = TIERS[this.tierId];
+    this.noLoop = q.noloop === '1';
+    this.software = /swiftshader|llvmpipe|software/i.test(g.gpu);
+    this.safe = q.safe === '1';
+    this.tierId = this.safe ? 0 : q.tier != null ? +q.tier : g.tier;
+    this.tier = this.safe ? SAFE_TIER : TIERS[this.tierId];
+    this.governor = q.gov !== '0' && !this.software; // hlídač pomalých snímků: snížit kvalitu dřív, než grafika zamrzne
+    dlog(`kontext WebGL 2 (${this.glTry}): ${g.gpu || '?'}; stupeň ${this.tier.name}${this.safe ? '' : ` (auto T${g.tier})`}; max. textura ${gl.getParameter(gl.MAX_TEXTURE_SIZE)}; `
+      + `paralelní překlad ${gl.getExtension('KHR_parallel_shader_compile') ? 'ano' : 'ne'}; okno ${innerWidth}×${innerHeight} @ dpr ${devicePixelRatio}`);
     this.renderer.shadowMap.enabled = this.tier.shadows;
     setTextureSize(this.tier.id >= 4 ? 1024 : this.tier.id >= 2 ? 512 : 256);
     noiseTexture();
+    dlog('šum 3D a textury připraveny');
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.01, 4000);
     this.camera.position.set(3, 2, 4);
@@ -40,6 +49,7 @@ export class App {
     this.pipeline = new Pipeline(this.renderer, this.tier);
     this.env = new Environment(this.scene);
     this.fx = new FXWorld(this.renderer, this.scene, this.tier, this.pipeline);
+    dsync('potrubí a efekty vytvořeny');
     this.audio = new FireAudio();
     this.fx.env = this.env;
     this.objects = []; this.disposables = []; this.flora = [];
@@ -66,16 +76,44 @@ export class App {
     this.pipeline.resize(w, h);
   }
 
-  setTier(id) {
-    this.tierId = id; this.tier = TIERS[id];
+  setTier(id) { this.applyTier(TIERS[id], id); }
+  /** Šetrný režim zapnout/vypnout bez načtení stránky. */
+  setSafe(on = true) { this.safe = on; this.applyTier(on ? SAFE_TIER : TIERS[0], 0); }
+
+  applyTier(tier, id) {
+    this.tierId = id; this.tier = tier; this.safe = !!tier.safe;
+    dlog(`stupeň → ${tier.name}`);
     this.renderer.shadowMap.enabled = this.tier.shadows;
     setTextureSize(this.tier.id >= 4 ? 1024 : this.tier.id >= 2 ? 512 : 256);
     this.pipeline.setTier(this.tier);
     this.resize();
     this.fx.pipeline = this.pipeline;
     this.fx.setTier(this.tier);
-    this.renderer.compile(this.scene, this.camera);
     if (this.mode === 'asset') this.loadAsset(this.assetId); else this.loadScenario(this.scnId, { keepCamera: true });
+    this.compileScene(); // shadery nového stupně na pozadí; do té doby se kreslí poslední snímek (žádné zamrznutí)
+  }
+
+  /**
+   * Překlad shaderů scény bez blokování (KHR_parallel_shader_compile). Smyčka mezitím nekreslí. V testech bez smyčky
+   * se překládá při prvním kreslení jako dřív. Pojistka: po 20 s se kreslí tak jako tak.
+   */
+  compileScene() {
+    const r = this.renderer;
+    if (!r.compileAsync || this.noLoop) { if (!this.noLoop) r.compile(this.scene, this.camera); return Promise.resolve(); }
+    const t0 = performance.now(), job = (this._compileJob = (this._compileJob || 0) + 1);
+    this.compiling = true;
+    const end = (why) => { if (this._compileJob !== job) return; this.compiling = false; dlog(`shadery scény ${why} za ${(performance.now() - t0).toFixed(0)} ms (programů ${r.info.programs?.length})`); };
+    const timer = setTimeout(() => end('NEDOKONČENY, kreslím'), 20000);
+    return r.compileAsync(this.scene, this.camera).then(() => end('přeloženy'), (e) => end('chyba ' + (e?.message || e))).finally(() => clearTimeout(timer));
+  }
+
+  /** Po obnovení grafického kontextu: three.js prostředky obnoví samo, obsah render targetů (atlas, historie) ne. */
+  onContextRestored() {
+    this.contextLost = false; this.compiling = false;
+    this.fx.rebakeAtlas();
+    this.pipeline.resetHistory();
+    this.renderer.shadowMap.needsUpdate = true;
+    this._slow = 0;
   }
 
   clearScene() {
@@ -208,18 +246,41 @@ export class App {
   }
 
   loop() {
+    let frames = 0;
     const tick = () => {
       requestAnimationFrame(tick);
       if (this.contextLost) return; // grafický kontext je pryč – nekreslit, čeká se na obnovení (main.js)
-      const dt = Math.min(this.clock.getDelta(), 0.1);
+      const raw = this.clock.getDelta(), dt = Math.min(raw, 0.1);
       const t0 = performance.now();
-      if (!this.paused) this.step(dt);
+      if (!this.paused) this.step(dt); else this.fx.pumpAtlas();
       this.updateExposure();
-      this.renderFrame(dt);
+      if (!this.compiling) { this.renderFrame(dt); frames++; if (frames === 1 || frames === 30) dsync(`snímek ${frames}`); }
+      this.watchSlow(raw);
       this.cpuMs = this.cpuMs * 0.9 + (performance.now() - t0) * 0.1;
       this.frameMs = this.frameMs * 0.92 + dt * 1000 * 0.08;
     };
     tick();
+  }
+
+  /**
+   * Hlídač pomalé grafiky: 4 snímky po sobě delší než 250 ms (viditelná karta, žádný překlad ani bake) → o stupeň níž.
+   * Chrání slabé GPU před přepnutím na příliš vysoký stupeň (HD 520 na T1+). Na softwarovém kreslení vypnuto.
+   */
+  watchSlow(raw) {
+    if (!this.governor || document.visibilityState !== 'visible' || this.compiling || !this.fx.atlasJob?.done || this.paused) { this._slow = 0; return; }
+    this._slow = raw > 0.25 ? (this._slow || 0) + 1 : 0;
+    if (this._slow < 4) return;
+    this._slow = 0;
+    if (this.tierId > 0) {
+      const from = this.tier.name.split(' ·')[0];
+      this.setTier(this.tierId - 1);
+      const m = `Grafika nestíhá (snímky přes 250 ms) – kvalita snížena z ${from} na T${this.tierId}.`;
+      dlog(m); this.onMessage(m);
+    } else if (!this.safe && !this._safeHinted) {
+      this._safeHinted = true;
+      const m = 'Grafika nestíhá ani na T0. Zkus šetrný režim (Ovládání → Šetrný režim, nebo #safe na konci adresy).';
+      dlog(m); this.onMessage(m);
+    }
   }
 
   stats() {

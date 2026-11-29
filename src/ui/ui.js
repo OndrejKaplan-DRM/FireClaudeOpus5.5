@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { TIERS } from '../engine/tiers.js';
+import { copyDiag } from '../engine/diag.js';
 import { WIND_CLASSES } from '../physics/wind.js';
 import { SCENARIOS } from '../scenarios/index.js';
 import { ASSETS, assetById } from '../assets/index.js';
@@ -171,7 +172,7 @@ export class UI {
 
   tick() {
     const a = this.app, st = a.stats();
-    $('#hud').textContent = `${fmt(st.fps, 0)} fps  ${fmt(st.frameMs, 1)} ms  CPU ${fmt(st.cpuMs, 1)} ms\n${TIERS[a.tierId].name}\ndraw ${st.calls}  △ ${(st.gpuTris / 1000).toFixed(0)}k  částice ${st.flameSmoke + st.sparks}  objemy ${st.volumes}`;
+    $('#hud').textContent = `${fmt(st.fps, 0)} fps  ${fmt(st.frameMs, 1)} ms  CPU ${fmt(st.cpuMs, 1)} ms\n${a.tier.name}\ndraw ${st.calls}  △ ${(st.gpuTris / 1000).toFixed(0)}k  částice ${st.flameSmoke + st.sparks}  objemy ${st.volumes}`;
     if (this.tab === 'fyzika' || this.tab === 'technika') this.renderPane(false);
     this.drawTimeline();
     $('#corner').innerHTML = `GPU: ${(a.gpu || '?').slice(0, 60)}<br>auto stupeň: T${a.autoTier}`;
@@ -204,7 +205,7 @@ export class UI {
       if (a.fx.heatOn) p.append(h('h5', {}, 'Tepelná mapa (sálání v 1 m nad zemí, kW/m²)'), h('div', { class: 'legend' }, ...HEAT_LEGEND.map(([r, t, c]) => h('div', {}, h('i', { style: 'background:' + c }), h('b', {}, r), ' ' + t))));
       p.append(h('p', { class: 'note' }, '★ = míra jistoty vzorce/čísla (1–5). Zdroje a rozhodnutí: DECISIONS.md v repozitáři.'));
     } else if (this.tab === 'technika') {
-      const st = a.stats(), t = TIERS[a.tierId];
+      const st = a.stats(), t = a.tier;
       p.innerHTML = '';
       p.append(this.rowsTable([
         ['Stupeň', t.name, t.hw], ['Rozlišení vnitřní', st.res + ` (×${t.renderScale})`, ''],
@@ -215,10 +216,11 @@ export class UI {
         ['Objemové plameny', `${st.volumes} / ${t.volumes + Math.min(3, t.volumes)}`, `${t.volumeSteps} kroků`], ['Světla ohně', `${st.lights} / ${t.lights}`, t.shadows ? 'stíny 1×' : 'bez stínů'],
         ['Trosky', `${st.debris} / ${t.debris}`, ''], ['Průchody', st.passes, `bloom ${t.bloom} úrovní`],
         ['Expozice', st.exposure.toExponential(2), 'auto (oko)'], ['Jas plamene po adaptaci', st.flameLum.toFixed(0) + ' cd/m²', ''],
-        ['Paměť RT', fmt(st.rtMB, 1) + ' MB', ''], ['Atlas flipbooku', fmt(st.atlasMB, 1) + ' MB', `bake ${fmt(st.bakeMs, 0)} ms`],
+        ['Paměť RT', fmt(st.rtMB, 1) + ' MB', ''], ['Atlas flipbooku', fmt(st.atlasMB, 1) + ' MB', a.fx.atlasJob?.done ? `bake ${fmt(st.bakeMs, 0)} ms po buňkách` : `peče se ${Math.round((a.fx.atlasJob?.progress || 0) * 100)} %`],
         ['Textur / geometrií / programů', `${st.textures} / ${st.geometries} / ${st.programs}`, ''],
         ['Zahozené částice (limit)', st.dropped, ''],
       ]));
+      p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: (e) => copyDiag(e.target) }, 'Kopírovat protokol grafiky'), ' ', h('span', { class: 'note' }, `GPU: ${a.gpu || '?'}`)));
       if (a.scn?.tiers && a.mode !== 'asset') p.append(h('h5', {}, 'Tři cesty tohoto scénáře'), this.rowsTable(a.scn.tiers.map((x, i) => [['Levná', 'Střední', 'Drahá'][i] + (Math.floor(a.tierId / 2) === i ? ' ◀ teď' : ''), x.replace(/^T\d–T\d: /, ''), x.slice(0, 5)])));
     } else if (this.tab === 'ovládání') {
       if (!full) return;
@@ -235,6 +237,8 @@ export class UI {
       p.append(range('Korekce expozice (EV)', -4, 4, 0.25, Math.log2(a.expBias || 1), (v) => (a.expBias = 2 ** v), (v) => (v > 0 ? '+' : '') + v));
       p.append(range('Bloom', 0, 2, 0.05, a.pipeline.bloomStrength, (v) => (a.pipeline.bloomStrength = v)));
       p.append(range('Denní jas plamene (strop adaptace)', 0, 16, 0.5, a.dayFlameK, (v) => (a.dayFlameK = v), (v) => '×' + (1 + v).toFixed(1)));
+      p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { a.setSafe(!a.safe); this.refresh(); this.renderPane(true); } }, a.safe ? 'Vypnout šetrný režim' : 'Šetrný režim (slabá grafika)'),
+        ' ', h('span', { class: 'note' }, 'T0 s polovičním rozlišením a menším atlasem flipbooků. Zapne se sám, když se grafika dvakrát po sobě resetuje.')));
       if (a.scn?.controls) {
         p.append(h('h4', {}, 'Parametry scénáře'));
         for (const c of a.scn.controls) {
@@ -305,9 +309,9 @@ export class UI {
     const a = this.app, w = $('#atlasWrap');
     if (w.classList.contains('show')) { w.classList.remove('show'); cancelAnimationFrame(this._af); return; }
     w.innerHTML = '';
-    const raw = atlasToCanvas(a.renderer, a.fx.atlasRT), pv = atlasPreviewCanvas(raw);
+    a.fx.finishAtlas(); const raw = atlasToCanvas(a.renderer, a.fx.atlasRT), pv = atlasPreviewCanvas(raw);
     const res = a.fx.atlasRT.texture.userData.res;
-    w.append(h('div', { style: 'display:flex;justify-content:space-between;align-items:center' }, h('b', {}, `Flipbook atlas ${raw.width}×${raw.height} (buňka ${res} px, 2 × 64 snímků) · vypečeno za ${a.fx.atlasRT.texture.userData.bakeMs.toFixed(0)} ms`), h('button', { class: 'btn', onclick: () => this.showAtlas() }, 'Zavřít')));
+    w.append(h('div', { style: 'display:flex;justify-content:space-between;align-items:center' }, h('b', {}, `Flipbook atlas ${raw.width}×${raw.height} (buňka ${res} px, 2 × 64 snímků) · vypečeno za ${(a.fx.atlasRT.texture.userData.bakeMs ?? 0).toFixed(0)} ms po buňkách`), h('button', { class: 'btn', onclick: () => this.showAtlas() }, 'Zavřít')));
     w.append(h('p', { class: 'note' }, 'Vlevo plamenný jazyk (R intenzita, G teplota, B saze, A pokrytí), vpravo kouřový chuchvalec (R hustota, G světlo shora, B okraj). Zobrazeno v náhledovém obarvení; surová data exportuj v záložce Export.'));
     w.append(pv);
     const f1 = h('canvas', { width: 256, height: 256 }), f2 = h('canvas', { width: 256, height: 256 });
@@ -326,7 +330,7 @@ export class UI {
     anim();
   }
 
-  exportAtlas() { const a = this.app; const raw = atlasToCanvas(a.renderer, a.fx.atlasRT); raw.toBlob((b) => download(`flipbook_atlas_${a.fx.atlasRT.texture.userData.res}.png`, b)); }
+  exportAtlas() { const a = this.app; a.fx.finishAtlas(); const raw = atlasToCanvas(a.renderer, a.fx.atlasRT); raw.toBlob((b) => download(`flipbook_atlas_${a.fx.atlasRT.texture.userData.res}.png`, b)); }
 
   exportGLB() {
     const a = this.app, ex = new GLTFExporter();
@@ -339,7 +343,7 @@ export class UI {
     const a = this.app, s = a.scn; if (!s) return;
     const preset = {
       format: 'firelab-preset/1', id: s.id, name: s.name, desc: s.desc, wind: WIND_CLASSES[a.wind], o2: a.o2, time: a.env.time, timeScale: a.timeScale,
-      tier: TIERS[a.tierId], physics: (a.run?.info?.() || []).map(([k, v, src]) => ({ k, v, src })),
+      tier: a.tier, physics: (a.run?.info?.() || []).map(([k, v, src]) => ({ k, v, src })),
       sources: a.fx.sources.filter((x) => x.ph).map((x) => ({ fuel: x.o.fuel, pos: x.pos.toArray(), D: x.D, Q: x.ph.Q, L: x.ph.L, T: x.ph.T, tiltDeg: (x.ph.tilt.theta * 180) / Math.PI, puffHz: x.ph.fp, smokeTau: x.ph.tau, smokeRGB: x.ph.smoke.rgb, lightCd: x.ph.I })),
     };
     download(`preset_${s.id}.json`, new Blob([JSON.stringify(preset, null, 2)], { type: 'application/json' }));

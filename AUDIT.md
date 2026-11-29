@@ -16,6 +16,11 @@ Hodnocení „dnes“ je **můj odhad** (Kristína, 2026-11-27, po iteraci 5) re
 4. **Ověření:** nový render vedle reference; testy (viz STRATEGIE §5); T0 nesmí ztratit cestu.
 5. **Zápis:** tento soubor (Stav), DECISIONS, TODO.
 
+## Rozhodnutí 2026-11-29 (Ondřej)
+- Iterace 8 = body **1 + 2 + 3** níže (ověření a pět hrdinských scénářů, stavebnice scény a export, vzhled podle rešerše).
+- Staré scénáře (auto, dům, stoh, les): převést na jeden popis a dát do jedné skupiny; **všechny zachovat**.
+- Vydávat do veřejného artefaktu: ano (odpověď 1a). Před iterací 8 nejdřív ověřit opravu D-057 na HD 520.
+
 ## Stav po iteraci 7 (2026-11-28 v noci) a návrh iterace 8
 Iterace 7 přidala 15 scénářů a jádro bez grafiky; nic z ní nebylo viděno na skutečné grafické kartě. Návrh iterace 8
 (rozhoduje Ondřej, otázky jsou v odpovědi z 28. 11.):

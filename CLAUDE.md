@@ -11,8 +11,12 @@ Cizí data se nepoužívají (povolené by byly jen CC0 šablony – zatím žá
 ## Navázání a plán
 - Postup a zásady: `STRATEGIE.md`. Plán další iterace (projít každý objekt, texturu, fyziku i průběh): `AUDIT.md`.
   Jak začít novou sešnu (repo, GitHub, artefakt, startovní prompt): `NAVAZANI.md`. Reference: `REFERENCE.md`.
-- **První úkol:** `HLASENI_2026-11-28_HD520.md` (bílé plátno na Intel HD 520, ztráta kontextu v prvním snímku).
-- Stav k 2026-11-28 v noci: iterace 1–7 hotové. Iterace 7 = jádro bez grafiky, zbraně, hašení, následky; 39 scénářů, 36 assetů.
+- Bílé plátno na Intel HD 520 (`HLASENI_2026-11-28_HD520.md`): příčina nalezena a opravena 2026-11-29 (D-057, bake po
+  buňkách); **čeká na ověření na Ondřejově notebooku**. Kdyby to nestačilo: `?diag=1` → protokol od Ondřeje.
+- Stav k 2026-11-29: iterace 1–7 hotové + D-057. Iterace 7 = jádro bez grafiky, zbraně, hašení, následky; 39 scénářů, 36 assetů.
+  Iterace 8 podle Ondřeje (29. 11.): (a) ověření na hardwaru a dotažení pěti scénářů + (b) stavebnice scény a export
+  + (c) vzhled (vektory pohybu, osvětlení kouře); staré scénáře (auto, dům, stoh, les) převést na jeden popis a dát do jedné
+  skupiny, všechny zachovat. Plán: `AUDIT.md`, `TODO.md`.
   Artefakt je **veřejný**: novou verzi publikovat jen po výslovném souhlasu Ondřeje v dané sešně (D-055).
 - Obecný model (jeden popis ohně a výbuchu, přestup tepla, vznícení, následky): **`MODEL.md`**. Analýza tématu: `ANALYZA_2026-11-27.md`.
   Kritika iterace 6, zobecnění a plán: `ANALYZA_2026-11-28.md`. Co řešily hry a enginy: `RESERSE_HRY.md`.
@@ -30,7 +34,8 @@ npm run bake           # dataset/: flipbooky PNG, GLB modely, náhledy, presety 
 npm run test:xengine   # integrace s xEngine (jádro + vykreslení z klonu, systém fx.fire)
 npm run test:audio     # zvuk bez reproduktoru (OfflineAudioContext): hlasy ohně, zpoždění rány, útlum výšek
 npm run test:layout   # rozložení při zvětšení stránky (dpr 1–3) a úzkých oknech; nic nesmí přetéct ani růst
-npm run test:nogl     # start bez WebGL a ztráta kontextu za běhu: hlášení místo nekonečného načítání (D-048)
+npm run test:nogl     # start bez WebGL, ztráta kontextu při startu i za běhu, opakovaná ztráta, ?diag=1, ?safe=1, shoda bake (D-048, D-057)
+node tools/diag-gpucost.mjs [scn]                         # cena bake atlasu vs. snímku T0/T1 se synchronizací (swiftshader)
 node tools/audio-demo.mjs [outdir]                        # ukázky zvuku do WAV
 node tools/tri.mjs <scn> <tier> <seek s> <sim s>          # volání kreslení a △ jednoho snímku
 node tools/look.mjs <scn> <tier> <s> "x,y,z" "tx,ty,tz" out.png "<js>"   # snímek s úpravou stavu
@@ -40,7 +45,8 @@ node tools/subcases.mjs <scn> <tier> out.png               # vítr 0–3 a kysl�
 node tools/probe.mjs <scn> <tier> <s> [cam] [out] [query]   # jeden snímek + statistiky
 ```
 Prohlížeč: otevři `dist/index.html` dvojklikem (funguje z `file://`).
-Parametry URL: `?scn=<id>&tier=0..5&wind=0..3&o2=0..1&t=<s>&ui=0`.
+Parametry URL: `?scn=<id>&tier=0..5&wind=0..3&o2=0..1&t=<s>&ui=0`; diagnostika `&diag=1`, šetrný režim `&safe=1`,
+bez hlídače pomalé grafiky `&gov=0`.
 
 ## Mapa kódu (detail v ARCHITECTURE.md)
 - `src/physics/` – čisté funkce bez Three.js (palivo, plamen, kouř, vítr, výbuch, šíření; od iterace 6 materiály, přestup
@@ -111,6 +117,16 @@ Parametry URL: `?scn=<id>&tier=0..5&wind=0..3&o2=0..1&t=<s>&ui=0`.
   shaderu; hlášení Chrome o ztrátě na řádku za koncem souboru = přišla zvenčí (proces GPU, ovladač), ne z našeho kódu.
 - Úvodní obrazovka nesmí viset: výjimka při startu končí hlášením (`fatal` v `main.js`, D-048). Testy hlídají i prostředí
   uživatele: zvětšení stránky (`test:layout`), start bez WebGL a ztrátu kontextu (`test:nogl`).
+- **Žádné jednotlivé kreslení nesmí stát víc než zlomek snímku T0.** Jedno kreslení se nedá přerušit; Windows dává grafice
+  2 s, pak ji resetuje (TDR, `0x887A0006` v `chrome://gpu`, bliknutí celé obrazovky). Bake atlasu jedním trojúhelníkem
+  přes 2048 × 1024 px to na HD 520 překročil (D-057). Předvýpočty na GPU dělit na dlaždice (`AtlasBake`), rozkládat do
+  snímků podle fence. Swiftshader v testech hlídač nemá – délku jednoho kreslení měřit `tools/diag-gpucost.mjs`.
+- Po obnovení kontextu three.js obnoví textury, geometrie i programy, **ne obsah render targetů** (atlas, historie). Co se
+  do render targetu kreslí jednou, se musí po `webglcontextrestored` nakreslit znovu (`App.onContextRestored`).
+  Stránku po ztrátě nikdy nenačítat sama (smyčka, když ztrátu způsobí start).
+- Fence (`getSyncParameter`) se v prohlížeči aktualizuje až po návratu do smyčky událostí: v synchronní smyčce (testy,
+  `__fire.ff`, simulace hostitele) se nesplní nikdy. `FXWorld.pumpAtlas` to pozná (30 volání pod 2 ms) a dopeče hned.
+- Neinicializovaná globální proměnná v GLSL (`float uTime;`) na Direct3D varuje X4000 – inicializovat (`= 0.0`).
 - Hledání na Commons: názvy kategorií neodhadovat (většina neexistuje) – krátké textové dotazy o 2–3 slovech fungují líp.
 - Commons API omezuje rychlost i při jednom dotazu za pár sekund (sdílená adresa): skript musí čekat a opakovat (6–60 s),
   stažení 120 kandidátů trvá přes hodinu; hledání podle kategorie (`generator=categorymembers`) je přesnější než text.

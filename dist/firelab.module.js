@@ -2125,10 +2125,9 @@ void main(){
 var FS_FULL = FS2.replace(VOLUME_FIELDS, VOLUME_FIELDS + `
 vec3 fieldFlameAt(vec3 p, float t){ return fieldFlame(p); }
 `);
-function bakeAtlas(renderer, { res = 128, seed = 3, steps = 48 } = {}) {
+function makeBakeScene(renderer, res, seed, steps) {
   const W = res * 16, H = res * 8;
-  const rt = new THREE7.WebGLRenderTarget(W, H, { type: THREE7.UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: THREE7.LinearMipmapLinearFilter, magFilter: THREE7.LinearFilter });
-  const src = FS_FULL.replace("uniform float uTime, uSeed, uSteps;", "uniform float uSeed, uSteps; float uTime;").replace("vec3 fieldFlameAt(vec3 p, float t){ return fieldFlame(p); }", "vec3 fieldFlameAt(vec3 p, float t){ uTime = t; return fieldFlame(p); }");
+  const src = FS_FULL.replace("uniform float uTime, uSeed, uSteps;", "uniform float uSeed, uSteps; float uTime = 0.0;").replace("vec3 fieldFlameAt(vec3 p, float t){ return fieldFlame(p); }", "vec3 fieldFlameAt(vec3 p, float t){ uTime = t; return fieldFlame(p); }");
   const u = {
     ...sharedUniforms(),
     uCell: { value: new THREE7.Vector2(res, res) },
@@ -2166,18 +2165,137 @@ function bakeAtlas(renderer, { res = 128, seed = 3, steps = 48 } = {}) {
   mesh2.frustumCulled = false;
   const sc = new THREE7.Scene();
   sc.add(mesh2);
-  const cam = new THREE7.OrthographicCamera();
-  const t0 = performance.now();
-  const prev = renderer.getRenderTarget();
-  renderer.setRenderTarget(rt);
-  renderer.render(sc, cam);
-  renderer.setRenderTarget(prev);
-  const ms = performance.now() - t0;
-  m.dispose();
-  g2.dispose();
-  rt.texture.userData = { res, frames: 64, layout: "16x8: 0-7 flame, 8-15 smoke", bakeMs: ms };
-  rt.texture.colorSpace = THREE7.NoColorSpace;
-  return rt;
+  return { W, H, m, g: g2, sc, cam: new THREE7.OrthographicCamera() };
+}
+var AtlasBake = class {
+  constructor(renderer, { res = 128, seed = 3, steps = 48, maxBatch = 16, log = null, verbose = false } = {}) {
+    this.renderer = renderer;
+    this.res = res;
+    this.steps = steps;
+    this.maxBatch = maxBatch;
+    this.log = log;
+    this.verbose = verbose;
+    const s = this.s = makeBakeScene(renderer, res, seed, steps);
+    this.rt = new THREE7.WebGLRenderTarget(s.W, s.H, { type: THREE7.UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: THREE7.LinearMipmapLinearFilter, magFilter: THREE7.LinearFilter });
+    this.rt.texture.colorSpace = THREE7.NoColorSpace;
+    renderer.initRenderTarget?.(this.rt);
+    this.rt.texture.generateMipmaps = false;
+    this.tiles = [];
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 16; x++) this.tiles.push([x, y]);
+    this.i = 0;
+    this.batch = 1;
+    this.fence = null;
+    this.polls = 0;
+    this.done = false;
+    this.disposed = false;
+    this.t0 = performance.now();
+    this.batches = 0;
+    this.maxWaitMs = 0;
+    this.tSubmit = 0;
+    this.ready = true;
+    this.rt.texture.userData = { res, frames: 64, layout: "16x8: 0-7 flame, 8-15 smoke", bakeMs: null, tiles: this.tiles.length };
+  }
+  get progress() {
+    return this.i / this.tiles.length;
+  }
+  /** Předem přeložit shader bez blokování (KHR_parallel_shader_compile); do té doby pump() nic nekreslí. */
+  precompile() {
+    if (!this.renderer.compileAsync) return Promise.resolve();
+    this.ready = false;
+    return this.renderer.compileAsync(this.s.sc, this.s.cam).catch(() => {
+    }).finally(() => {
+      this.ready = true;
+    });
+  }
+  _draw(n) {
+    const r = this.renderer, prev = r.getRenderTarget(), rt = this.rt, res = this.res;
+    const prevAuto = r.autoClear;
+    r.autoClear = false;
+    for (let k = 0; k < n && this.i < this.tiles.length; k++, this.i++) {
+      const [x, y] = this.tiles[this.i];
+      rt.viewport.set(x * res, y * res, res, res);
+      rt.scissor.set(x * res, y * res, res, res);
+      rt.scissorTest = true;
+      rt.texture.generateMipmaps = this.i === this.tiles.length - 1;
+      r.setRenderTarget(rt);
+      r.render(this.s.sc, this.s.cam);
+    }
+    rt.viewport.set(0, 0, rt.width, rt.height);
+    rt.scissor.set(0, 0, rt.width, rt.height);
+    rt.scissorTest = false;
+    r.setRenderTarget(prev);
+    r.autoClear = prevAuto;
+  }
+  _fenceDone() {
+    if (!this.fence) return true;
+    const gl = this.renderer.getContext();
+    if (gl.isContextLost()) return true;
+    const st = gl.getSyncParameter(this.fence, gl.SYNC_STATUS);
+    if (st !== gl.SIGNALED) return false;
+    gl.deleteSync(this.fence);
+    this.fence = null;
+    return true;
+  }
+  pump() {
+    if (this.done || this.disposed || !this.ready) return this.done;
+    this.polls++;
+    if (!this._fenceDone()) return false;
+    if (this.batches) {
+      const w = performance.now() - this.tSubmit;
+      this.maxWaitMs = Math.max(this.maxWaitMs, w);
+      if (this.verbose) this.log?.(`atlas: d\xE1vka ${this.batches} (${this._lastN} bun\u011Bk) hotov\xE1 na GPU do ${w.toFixed(0)} ms, ${this.i}/${this.tiles.length}`);
+      if (w < 24 && this.polls <= 1) this.batch = Math.min(this.maxBatch, this.batch * 2);
+      else if (w > 60) this.batch = Math.max(1, this.batch >> 1);
+    }
+    if (this.i >= this.tiles.length) return this._finalize();
+    this._lastN = Math.min(this.batch, this.tiles.length - this.i);
+    this._draw(this.batch);
+    this.batches++;
+    const gl = this.renderer.getContext();
+    this.fence = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    this.tSubmit = performance.now();
+    this.polls = 0;
+    return false;
+  }
+  finish() {
+    if (this.done || this.disposed) return this.done;
+    this._fenceDone();
+    while (this.i < this.tiles.length) {
+      this._draw(8);
+      this.batches++;
+      this.renderer.getContext().flush();
+    }
+    return this._finalize();
+  }
+  _finalize() {
+    if (this.fence) {
+      const gl = this.renderer.getContext();
+      if (!gl.isContextLost()) gl.deleteSync(this.fence);
+      this.fence = null;
+    }
+    this.done = true;
+    this.rt.texture.userData.bakeMs = Math.round(performance.now() - this.t0);
+    this.rt.texture.userData.batches = this.batches;
+    this.rt.texture.userData.maxWaitMs = Math.round(this.maxWaitMs);
+    this.s.m.dispose();
+    this.s.g.dispose();
+    this.log?.(`atlas ${this.res}px hotov: ${this.tiles.length} bun\u011Bk v ${this.batches} d\xE1vk\xE1ch, ${this.rt.texture.userData.bakeMs} ms, nejdel\u0161\xED \u010Dek\xE1n\xED na GPU ${this.rt.texture.userData.maxWaitMs} ms`);
+    return true;
+  }
+  dispose() {
+    this.disposed = true;
+    if (!this.done) {
+      this.s.m.dispose();
+      this.s.g.dispose();
+    }
+    this.rt.dispose();
+  }
+};
+function bakeAtlas(renderer, { res = 128, seed = 3, steps = 48 } = {}) {
+  const b = new AtlasBake(renderer, { res, seed, steps });
+  b.finish();
+  return b.rt;
 }
 function atlasToCanvas(renderer, rt) {
   const { width: W, height: H } = rt;
@@ -3126,6 +3244,17 @@ function blastSummary(W, distances = [1, 2, 5, 10, 20, 50, 100, 200]) {
     const Ps = overpressure(R, W);
     return { R, Ps, kPa: Ps / 1e3, td: positivePhase(R, W), effect: damageAt(Ps) };
   });
+}
+
+// src/engine/diag.js
+var DIAG = { on: false, t0: performance.now(), lines: [], max: 600, onLine: null, gl: null };
+function dlog(msg) {
+  const line = `${((performance.now() - DIAG.t0) / 1e3).toFixed(2).padStart(6)} s  ${msg}`;
+  DIAG.lines.push(line);
+  if (DIAG.lines.length > DIAG.max) DIAG.lines.splice(0, DIAG.lines.length - DIAG.max);
+  if (DIAG.on) console.log("[FireLab] " + line);
+  DIAG.onLine?.(line);
+  return line;
 }
 
 // src/fx/burnable.js
@@ -4633,6 +4762,7 @@ var FXWorld = class {
     this.flameLum = FLAME_LUM;
     this.lumRef = 12e3;
     this.layers = { flame: true, smoke: true, sparks: true, haze: true, light: true, volume: true };
+    this.log = dlog;
     this.setTier(tier);
   }
   setTier(tier) {
@@ -4650,8 +4780,7 @@ var FXWorld = class {
       this.scene.remove(v.mesh);
       v.mat.dispose();
     });
-    if (this.atlasRT) this.atlasRT.dispose();
-    this.atlasRT = bakeAtlas(this.renderer, { res: tier.flipbookRes, steps: tier.id >= 2 ? 64 : 40 });
+    this.startAtlas(tier);
     const depth = this.pipeline.depthTexture;
     this.bb = new BillboardSystem(tier.particles.flame + tier.particles.smoke, this.atlasRT.texture, { depth, sort: tier.sortSmoke });
     this.sp = new SparkSystem(tier.particles.spark);
@@ -4703,6 +4832,56 @@ var FXWorld = class {
   setOxygen(o2) {
     this.o2 = o2;
     this.vent = ventilation(o2);
+  }
+  /** Atlas flipbooků pro stupeň: znovu jen při změně rozlišení nebo počtu kroků. */
+  startAtlas(tier, force = false) {
+    const res = tier.flipbookRes, steps = tier.bakeSteps ?? (tier.id >= 2 ? 64 : 40), key = res + ":" + steps;
+    if (!force && this.atlasKey === key) return;
+    const old = this.atlasJob;
+    let shownGone = force;
+    if (old && !old.done) {
+      if (old.rt === this.atlasRT) shownGone = true;
+      old.dispose();
+    } else if (force && this.atlasRT) this.atlasRT.dispose();
+    this.atlasKey = key;
+    this.atlasJob = new AtlasBake(this.renderer, { res, steps, log: this.log, verbose: DIAG.on });
+    if (!this.atlasRT || shownGone) this.atlasRT = this.atlasJob.rt;
+    if (this.bb) this.bb.mat.uniforms.tAtlas.value = this.atlasRT.texture;
+    this.log?.(`atlas ${res}px / ${steps} krok\u016F: bake po bu\u0148k\xE1ch za\u010D\xEDn\xE1`);
+  }
+  /** Jeden krok průběžného bake (volá update i smyčka prohlížeče). Po dokončení vymění atlas v částicích. */
+  pumpAtlas() {
+    const j = this.atlasJob;
+    if (!j || j.done) return true;
+    const now = performance.now();
+    this._tight = now - (this._lastPump ?? -1e9) < 2 ? (this._tight || 0) + 1 : 0;
+    this._lastPump = now;
+    if (this._tight > 30) {
+      this.finishAtlas();
+      return true;
+    }
+    if (j.pump()) this._swapAtlas();
+    return j.done;
+  }
+  finishAtlas() {
+    const j = this.atlasJob;
+    if (j && !j.done) {
+      j.finish();
+      this._swapAtlas();
+    }
+  }
+  _swapAtlas() {
+    const j = this.atlasJob;
+    if (this.atlasRT !== j.rt) {
+      const old = this.atlasRT;
+      this.atlasRT = j.rt;
+      old?.dispose();
+    }
+    if (this.bb) this.bb.mat.uniforms.tAtlas.value = this.atlasRT.texture;
+  }
+  /** Po obnovení grafického kontextu: obsah render targetů je pryč → atlas znovu (po buňkách). */
+  rebakeAtlas() {
+    this.startAtlas(this.tier, true);
   }
   clear() {
     for (const s of this.sources) s.dispose?.();
@@ -4826,6 +5005,7 @@ var FXWorld = class {
     return k;
   }
   update(dt, camera) {
+    this.pumpAtlas();
     this.time += dt;
     GTIME.value = this.time;
     const a = this.air;
@@ -6129,6 +6309,7 @@ var TIERS = [
     lod: 1,
     treeMax: 400,
     flipbookRes: 128,
+    bakeSteps: 40,
     flameLight: "cheap",
     grain: false,
     frameBudgetMs: 33
@@ -6159,6 +6340,7 @@ var TIERS = [
     lod: 2,
     treeMax: 1200,
     flipbookRes: 128,
+    bakeSteps: 40,
     flameLight: "normal",
     grain: false,
     frameBudgetMs: 22
@@ -6190,6 +6372,7 @@ var TIERS = [
     lod: 2,
     treeMax: 3e3,
     flipbookRes: 160,
+    bakeSteps: 64,
     flameLight: "normal",
     grain: true,
     frameBudgetMs: 16.7
@@ -6221,6 +6404,7 @@ var TIERS = [
     lod: 3,
     treeMax: 8e3,
     flipbookRes: 192,
+    bakeSteps: 64,
     flameLight: "shadow",
     grain: true,
     frameBudgetMs: 16.7
@@ -6254,6 +6438,7 @@ var TIERS = [
     lod: 3,
     treeMax: 12e3,
     flipbookRes: 256,
+    bakeSteps: 64,
     flameLight: "shadow",
     grain: true,
     frameBudgetMs: 16.7
@@ -6287,11 +6472,24 @@ var TIERS = [
     lod: 4,
     treeMax: 16e3,
     flipbookRes: 256,
+    bakeSteps: 64,
     flameLight: "shadow",
     grain: true,
     frameBudgetMs: 33
   }
 ];
+var SAFE_TIER = {
+  ...TIERS[0],
+  name: "T0 \xB7 \u0161etrn\xFD re\u017Eim",
+  safe: true,
+  renderScale: 0.5,
+  particles: { flame: 600, smoke: 450, spark: 250, haze: 0 },
+  lights: 1,
+  debris: 40,
+  flipbookRes: 64,
+  bakeSteps: 24,
+  treeMax: 250
+};
 function guessTier(renderer) {
   const gl = renderer.getContext();
   let name = "";

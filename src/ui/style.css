@@ -84,3 +84,9 @@ body.noui #app{grid-template-columns:0 1fr 0;grid-template-rows:0 1fr 0}
 #loader.fatal button{background:var(--ac);color:#111;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
 #loader.fatal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px var(--mono);color:var(--mut);margin:12px 0 0}
 #loader.fatal code{font-family:var(--mono);background:var(--pn2);padding:1px 4px;border-radius:3px}
+/* diagnostický panel (?diag=1, D-057) */
+#diag{position:fixed;left:8px;bottom:8px;width:min(720px,calc(100vw - 16px));max-height:42vh;display:flex;flex-direction:column;background:rgba(14,12,10,.94);border:1px solid var(--ln);border-radius:8px;z-index:30;font:11px var(--mono);color:var(--tx)}
+#diag .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--ln)}
+#diag button{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:3px 8px;cursor:pointer;font:11px var(--sans,inherit)}
+#diag pre{margin:0;padding:6px 8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0}
+#diag.min pre{display:none}

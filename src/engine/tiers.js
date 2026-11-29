@@ -7,7 +7,7 @@ export const TIERS = [
     particles: { flame: 900, smoke: 700, spark: 400, haze: 0 }, smokeMul: 1, emberMul: 0.5, sortSmoke: false, softParticles: false,
     volumes: 0, volumeSteps: 0, volumeScale: 0.5,
     bloom: 0, haze: false, shadows: false, lights: 2, debris: 60,
-    lod: 1, treeMax: 400, flipbookRes: 128, flameLight: 'cheap', grain: false,
+    lod: 1, treeMax: 400, flipbookRes: 128, bakeSteps: 40, flameLight: 'cheap', grain: false,
     frameBudgetMs: 33,
   },
   {
@@ -16,7 +16,7 @@ export const TIERS = [
     particles: { flame: 2200, smoke: 1800, spark: 1200, haze: 0 }, smokeMul: 1.5, emberMul: 1, sortSmoke: true, softParticles: false,
     volumes: 2, volumeSteps: 32, volumeScale: 0.5, volumeDetail: 0, flameEdge: 0.2, flameEdgeM: 0.08,
     bloom: 3, haze: false, shadows: false, lights: 4, debris: 150,
-    lod: 2, treeMax: 1200, flipbookRes: 128, flameLight: 'normal', grain: false,
+    lod: 2, treeMax: 1200, flipbookRes: 128, bakeSteps: 40, flameLight: 'normal', grain: false,
     frameBudgetMs: 22,
   },
   {
@@ -25,7 +25,7 @@ export const TIERS = [
     particles: { flame: 5000, smoke: 5000, spark: 3000, haze: 600 }, smokeMul: 2.5, emberMul: 1.5, sortSmoke: true, softParticles: true,
     volumes: 6, volumeSteps: 64, volumeScale: 0.75, volumeDetail: 1, flameEdge: 0.14, flameEdgeM: 0.05, volumeTAA: true,
     bloom: 5, haze: true, shadows: false, lights: 6, debris: 400,
-    lod: 2, treeMax: 3000, flipbookRes: 160, flameLight: 'normal', grain: true,
+    lod: 2, treeMax: 3000, flipbookRes: 160, bakeSteps: 64, flameLight: 'normal', grain: true,
     frameBudgetMs: 16.7,
   },
   {
@@ -34,7 +34,7 @@ export const TIERS = [
     particles: { flame: 14000, smoke: 14000, spark: 9000, haze: 1500 }, smokeMul: 4, emberMul: 2.5, sortSmoke: true, softParticles: true,
     volumes: 16, volumeSteps: 112, volumeScale: 1.0, volumeDetail: 2, flameEdge: 0.1, flameEdgeM: 0.035, volumeTAA: true,
     bloom: 6, haze: true, shadows: true, lights: 8, debris: 1200,
-    lod: 3, treeMax: 8000, flipbookRes: 192, flameLight: 'shadow', grain: true,
+    lod: 3, treeMax: 8000, flipbookRes: 192, bakeSteps: 64, flameLight: 'shadow', grain: true,
     frameBudgetMs: 16.7,
   },
   {
@@ -43,7 +43,7 @@ export const TIERS = [
     particles: { flame: 22000, smoke: 26000, spark: 16000, haze: 2500 }, smokeMul: 6, emberMul: 3.5, sortSmoke: true, softParticles: true,
     volumes: 24, volumeSteps: 160, volumeScale: 1.0, volumeDetail: 2, flameEdge: 0.08, flameEdgeM: 0.03, volumeTAA: true, smokeVolumes: 4, smokeSteps: 48,
     bloom: 6, haze: true, shadows: true, lights: 10, debris: 2000,
-    lod: 3, treeMax: 12000, flipbookRes: 256, flameLight: 'shadow', grain: true,
+    lod: 3, treeMax: 12000, flipbookRes: 256, bakeSteps: 64, flameLight: 'shadow', grain: true,
     frameBudgetMs: 16.7,
   },
   {
@@ -52,10 +52,21 @@ export const TIERS = [
     particles: { flame: 32000, smoke: 40000, spark: 24000, haze: 4000 }, smokeMul: 8, emberMul: 5, sortSmoke: true, softParticles: true,
     volumes: 32, volumeSteps: 192, volumeScale: 1.0, volumeDetail: 2, flameEdge: 0.07, flameEdgeM: 0.025, volumeTAA: true, smokeVolumes: 8, smokeSteps: 72,
     bloom: 6, haze: true, shadows: true, lights: 12, debris: 3000,
-    lod: 4, treeMax: 16000, flipbookRes: 256, flameLight: 'shadow', grain: true,
+    lod: 4, treeMax: 16000, flipbookRes: 256, bakeSteps: 64, flameLight: 'shadow', grain: true,
     frameBudgetMs: 33,
   },
 ];
+
+/**
+ * Šetrný režim (?safe=1, nebo sám po opakované ztrátě grafického kontextu, D-057): T0 s polovičním rozlišením,
+ * menším atlasem flipbooků (64 px, 24 kroků = ~1/7 práce bake), bez objemů a s méně částicemi a světly.
+ * Index `id` zůstává 0 – scénáře s poli podle stupně berou hodnoty T0.
+ */
+export const SAFE_TIER = {
+  ...TIERS[0], name: 'T0 · šetrný režim', safe: true,
+  renderScale: 0.5, particles: { flame: 600, smoke: 450, spark: 250, haze: 0 }, lights: 1, debris: 40,
+  flipbookRes: 64, bakeSteps: 24, treeMax: 250,
+};
 
 /** Odhad stupně z názvu GPU (WEBGL_debug_renderer_info). Konzervativní: neznámé → T2. */
 export function guessTier(renderer) {

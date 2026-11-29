@@ -402,3 +402,22 @@ hořlavé materiály. Oheň, který se šíří podle hořlavosti materiálu …
   prochází uniformy decalů, stav zdrojů a hořlavých předmětů a NaN hlásí jako chybu.
 - `FXWorld.scnDt` má výchozí hodnotu 0 (před prvním snímkem byla `undefined`).
 - Stopy na zdi (`WallSoot`) se násobí osvětlením (obloha, slunce, oheň); bez toho ve tmě svítily.
+
+### D-057 · 2026-11-29 · Bílé plátno na Intel HD 520: bake po buňkách, obnova bez načítání, diagnostika, šetrný režim
+- Příčina (★4, `HLASENI_2026-11-28_HD520.md`, rozuzlení): bake atlasu flipbooků byl jedno kreslení přes 2048 × 1024 px
+  (~140× snímek T0, jedna buňka ~1×). Na HD 520 přesáhlo 2 s hlídače Windows → reset grafiky (DXGI_ERROR_DEVICE_HUNG), ztráta kontextu.
+  Po první obnově chyběl atlas (render target three.js neobnoví) → žádné plameny ani kouř; po přepnutí kvality znovu bake
+  → druhý reset → bílé plátno.
+- Pravidlo: **žádné jednotlivé kreslení nesmí stát víc než zlomek snímku na T0.** Předvýpočty na GPU (bake, generování
+  textur) se dělí na dlaždice a rozkládají do snímků podle fence; synchronní cesta (`finish`, testy) kreslí taky po dlaždicích.
+- `AtlasBake` (po buňkách, adaptivní dávka 1–16 buněk), `bakeAtlas` = totéž synchronně, `bakeAtlasSingleDraw` jen pro test
+  shody (0 rozdílných bajtů). Atlas se peče znovu jen při změně `flipbookRes`/`bakeSteps` (nové pole stupňů).
+- Ztráta kontextu: nic se nenačítá samo. Po obnově `App.onContextRestored` (nový bake, vynulovaná historie, stíny).
+  Ztráty se počítají v `sessionStorage`; druhá do 2 min → `SAFE_TIER` a hlášení s protokolem.
+- `engine/diag.js`: protokol vždy; `?diag=1` panel, synchronizace po krocích, dávky bake s časem GPU, zachycené
+  `console.error/warn` (rozhoduje první chyba). Tlačítko Kopírovat i v hlášení a v záložce Technika.
+- `SAFE_TIER` (`?safe=1`): T0, renderScale 0,5, atlas 64 px / 24 kroků, méně částic a světel, bez objemů.
+- Start a přepnutí kvality: shadery přes `compileAsync`, smyčka do té doby nekreslí (pojistka 20 s). Hlídač pomalých
+  snímků (4 × > 250 ms → o stupeň níž; na softwarovém kreslení vypnutý, `?gov=0`).
+- Nezkoušeno: osmibitová plocha bez hloubkové textury a Lambert místo Standard (původní návrh nouzové cesty) – podle
+  příčiny nejsou potřeba; vrátit se k nim, kdyby šetrný režim na HD 520 nestačil.

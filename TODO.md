@@ -1,13 +1,24 @@
 # TODO — co se právě dělá
 
-Stav k 2026-11-28 v noci: **iterace 7 hotová v `main`**; do artefaktu se čeká na Ondřejův souhlas (artefakt je veřejný). Iterace 1 viz git historie.
+Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Souhlas s vydáním do veřejného artefaktu dal Ondřej 29. 11. (odpověď 1a). Iterace 1 viz git historie.
 
-## PRVNÍ ÚKOL (hlášení 2026-11-28 23:26): bílé plátno na Intel HD 520
-- [ ] Ondřejův notebook: artefakt se načte, ale pohled je bílý (`draw 0`); grafický kontext se ztratí v prvním snímku.
-      Rozbor, hypotézy, co rozhodne a plán opravy (návrh D-057): **`HLASENI_2026-11-28_HD520.md`**.
-- [ ] Pojistka proti smyčce znovunačítání po ztrátě kontextu (`main.js`), diagnostický start `?diag=1`, šetrný první snímek,
-      nouzová cesta `?safe=1`, rozšíření `test:nogl`.
-- [ ] Sondy: `node tools/diag-programs.mjs [tier]` (programy prvního snímku), `node tools/diag-resize.mjs [dist.html]`.
+## Bílé plátno na Intel HD 520 (hlášení 28. 11. 23:26, data 29. 11. 01:58) – opraveno, čeká na ověření
+- [x] Příčina: bake atlasu jedním kreslením (~140× snímek T0) → TDR ve Windows → ztráta kontextu; po obnově prázdný atlas
+      (žádné plameny), po přepnutí kvality druhý bake → bílé plátno. `HLASENI_2026-11-28_HD520.md` (rozuzlení), D-057.
+- [x] Bake po buňkách s fence (`AtlasBake`), atlas se nepeče znovu při stejném rozlišení, obnova kontextu bez načítání,
+      `?diag=1`, `?safe=1` + tlačítko v Ovládání, shadery na pozadí, hlídač pomalé grafiky. `test:nogl` rozšířený (7 kontrol).
+- [ ] **Ondřej ověří na HD 520:** plameny a kouř na T0, přepnutí na T1 bez bliknutí obrazovky. Když ne → `?diag=1` a protokol.
+- Sondy: `tools/diag-gpucost.mjs` (cena bake vs. snímek), `tools/diag-programs.mjs`, `tools/diag-resize.mjs`.
+
+## Iterace 8 (odpovědi Ondřeje 29. 11.: 2 → a + b + c, 3 → ano, jedna skupina, zachovat vše)
+- [ ] (a) Ověření na hardwaru: po potvrzení D-057 projít všech 39 scénářů na T0 u Ondřeje (seznam co vidí / nevidí),
+      změřit snímek; pak dotáhnout pět hrdinských scénářů z `AUDIT.md` (sud s naftou, výstřel z děla, místnost s oknem,
+      hašení, řetěz vznícení).
+- [ ] Staré scénáře auto, dům, stoh, les → jeden popis (`fireSpec` + `Burnable`/`ThermalBody`) a jedna skupina v seznamu;
+      všechny zachovat (žádný nemazat ani neslučovat do jednoho).
+- [ ] (b) Stavebnice scény v UI (palivo, množství, okolí, předměty) + export/import JSON pro `FireSim` a hostitele.
+- [ ] (c) Vzhled: vektory pohybu ve flipboocích (plynulé prolínání snímků), směrové (šestisměrné) osvětlení kouře.
+- Pravidlo z D-057 platí i pro (c): nové předvýpočty na GPU jen po dlaždicích.
 
 ## Hotovo (iterace 7 – jádro bez grafiky, zbraně, hašení, následky; Ondřej 2026-11-28 19:46)
 - [x] Nezávislá kritika iterace 6 (15 nálezů, 11 opraveno) a dvakrát aliasy: `ANALYZA_2026-11-28.md`.
@@ -22,12 +33,8 @@ Stav k 2026-11-28 v noci: **iterace 7 hotová v `main`**; do artefaktu se čeká
 - [x] Start bez WebGL a ztráta kontextu (D-048), test `test:nogl`; 116 fyzikálních kontrol.
 
 ## Otevřené po iteraci 7
-- [ ] **Vydat do artefaktu** – čeká na souhlas (artefakt je veřejný).
 - [ ] Ověřit na skutečné grafické kartě (T2–T5) a poslechnout zvuk výstřelů – z mé strany nejde.
 - [ ] Jeden model ocelového pláště s obsahem (láhev, sud, granát) místo vyladěných konstant.
-- [ ] Staré scénáře (auto, dům, stoh, les) převést na `fireSpec` + `Burnable` (bod 2a, zatím nevybrán).
-- [ ] Vektory pohybu ve flipboocích a směrové osvětlení kouře (poučení z rešerše).
-- [ ] Stavebnice scény v UI + export/import JSON pro `FireSim`.
 - [ ] Vzhled: kapalinové ohně na T0 (řada koulí), záblesk tvarovaný úsťovou brzdou, vír se skutečným stočením plamene.
 
 ## Hotovo (oprava 2026-11-28)

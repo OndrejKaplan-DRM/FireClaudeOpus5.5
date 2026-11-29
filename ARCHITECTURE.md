@@ -84,6 +84,14 @@ Spark kreslí i hořící oharky (typ 2); jejich plamínek a kouřová stopa jdo
 | D, t koule | `blast.bleveFireball / heFireball` | ohnivá koule |
 | R, LB, I, I0 | `spread` | mapa časů příchodu, přízemní/korunový požár |
 
+## Start, bake a ztráta kontextu (D-057)
+- `fx/bake.js` `AtlasBake`: atlas flipbooků po buňkách (128 kreslení), průběžně podle fence; `FXWorld.startAtlas/pumpAtlas/
+  finishAtlas/rebakeAtlas`. Znovu se peče jen při změně `flipbookRes`/`bakeSteps`.
+- `main.js` `warmup()`: shader bake na pozadí → bake s ukazatelem → `App.compileScene()` (`compileAsync`) → smyčka.
+- `engine/diag.js`: protokol (vždy), `?diag=1`/`#diag` panel a synchronizace, počítání ztrát kontextu v `sessionStorage`.
+- Ztráta kontextu: hlášení, nic se nenačítá; obnova → `App.onContextRestored()`; druhá ztráta do 2 min → `SAFE_TIER`.
+- `App.watchSlow`: 4 snímky > 250 ms → o stupeň níž (vypnuto na softwarovém kreslení a s `?gov=0`).
+
 ## Stupně kvality (src/engine/tiers.js)
 Jediné místo s rozpočty. T0 = sprity z vypečeného atlasu bez post-procesu; T1 = + 2 levné objemy (32 kroků), bloom;
 T2 = 6 objemů × 64 kroků, měkké částice, heat haze; T3 = 16 × 112 kroků, stín od ohně, LOD 3;

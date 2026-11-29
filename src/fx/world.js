@@ -4,7 +4,7 @@ import { BillboardSystem, SparkSystem, HazeSystem, AirField } from './particles.
 import { SmokeVolume } from './smokeVolume.js';
 import { FlameVolume } from './volume.js';
 import { FireLights } from './lights.js';
-import { bakeAtlas } from './bake.js';
+import { AtlasBake } from './bake.js';
 import { Debris } from './debris.js';
 import { Scorch } from './decal.js';
 import { HeatMap } from './heatmap.js';
@@ -16,6 +16,7 @@ import { mulberry32, fbm1 } from '../engine/rng.js';
 import { bbRGB } from './lights.js';
 import { FLAMEK, PRE, GTIME, sharedUniforms, GLSL_COMMON } from './shared.js';
 import { LAYER_FX } from '../engine/pipeline.js';
+import { dlog, DIAG } from '../engine/diag.js';
 
 /** Normální rozdělení N(0,1) z generátoru r (Box–Muller). */
 const gauss = (r) => Math.sqrt(-2 * Math.log(Math.max(r(), 1e-9))) * Math.cos(6.2831853 * r());
@@ -40,6 +41,7 @@ export class FXWorld {
     this.gustNoise = fbm1(77); this.o2 = 1; this.vent = C.ventilation(1);
     this.shake = 0; this.flameLum = FLAME_LUM; this.lumRef = 12000; // lumRef: původní klíč 16/expozice (výbuchy, jiskry, žhnutí) – vzhled sudu beze změny
     this.layers = { flame: true, smoke: true, sparks: true, haze: true, light: true, volume: true };
+    this.log = dlog; // protokol (engine/diag.js); hostitel ho může přesměrovat
     this.setTier(tier);
   }
 
@@ -48,8 +50,9 @@ export class FXWorld {
     for (const k of ['bb', 'sp', 'hz']) if (this[k]) { this.scene.remove(this[k].mesh); this[k].geo.dispose(); this[k].mat.dispose(); }
     if (this.vols) this.vols.forEach((v) => { this.scene.remove(v.mesh); v.mat.dispose(); });
     if (this.balls) this.balls.forEach((v) => { this.scene.remove(v.mesh); v.mat.dispose(); });
-    if (this.atlasRT) this.atlasRT.dispose();
-    this.atlasRT = bakeAtlas(this.renderer, { res: tier.flipbookRes, steps: tier.id >= 2 ? 64 : 40 });
+    // atlas flipbooků: stejné rozlišení a kroky → beze změny (T0↔T1 dřív bakovaly znovu totéž); jinak průběžný bake
+    // po buňkách a do hotového stavu se kreslí starý atlas (D-057)
+    this.startAtlas(tier);
     const depth = this.pipeline.depthTexture;
     this.bb = new BillboardSystem(tier.particles.flame + tier.particles.smoke, this.atlasRT.texture, { depth, sort: tier.sortSmoke });
     this.sp = new SparkSystem(tier.particles.spark);
@@ -77,6 +80,41 @@ export class FXWorld {
     this.air.U10 = w.U10; this.air.dir = dirRad; this.air.gust = w.gust; this.air.turb = w.turb;
   }
   setOxygen(o2) { this.o2 = o2; this.vent = C.ventilation(o2); }
+
+  /** Atlas flipbooků pro stupeň: znovu jen při změně rozlišení nebo počtu kroků. */
+  startAtlas(tier, force = false) {
+    const res = tier.flipbookRes, steps = tier.bakeSteps ?? (tier.id >= 2 ? 64 : 40), key = res + ':' + steps;
+    if (!force && this.atlasKey === key) return;
+    const old = this.atlasJob;
+    let shownGone = force;
+    if (old && !old.done) { if (old.rt === this.atlasRT) shownGone = true; old.dispose(); } // nedokončený atlas nemá cenu držet
+    else if (force && this.atlasRT) this.atlasRT.dispose();
+    this.atlasKey = key;
+    this.atlasJob = new AtlasBake(this.renderer, { res, steps, log: this.log, verbose: DIAG.on });
+    if (!this.atlasRT || shownGone) this.atlasRT = this.atlasJob.rt; // jinak se do dokončení kreslí starý hotový atlas
+    if (this.bb) this.bb.mat.uniforms.tAtlas.value = this.atlasRT.texture;
+    this.log?.(`atlas ${res}px / ${steps} kroků: bake po buňkách začíná`);
+  }
+  /** Jeden krok průběžného bake (volá update i smyčka prohlížeče). Po dokončení vymění atlas v částicích. */
+  pumpAtlas() {
+    const j = this.atlasJob;
+    if (!j || j.done) return true;
+    // řízení synchronní smyčkou bez návratu do prohlížeče (testy, simulace hostitele): fence se tam nikdy nesplní →
+    // 30 volání za sebou s rozestupem pod 2 ms = dopéct hned (pořád po buňkách)
+    const now = performance.now();
+    this._tight = now - (this._lastPump ?? -1e9) < 2 ? (this._tight || 0) + 1 : 0; this._lastPump = now;
+    if (this._tight > 30) { this.finishAtlas(); return true; }
+    if (j.pump()) this._swapAtlas();
+    return j.done;
+  }
+  finishAtlas() { const j = this.atlasJob; if (j && !j.done) { j.finish(); this._swapAtlas(); } }
+  _swapAtlas() {
+    const j = this.atlasJob;
+    if (this.atlasRT !== j.rt) { const old = this.atlasRT; this.atlasRT = j.rt; old?.dispose(); }
+    if (this.bb) this.bb.mat.uniforms.tAtlas.value = this.atlasRT.texture;
+  }
+  /** Po obnovení grafického kontextu: obsah render targetů je pryč → atlas znovu (po buňkách). */
+  rebakeAtlas() { this.startAtlas(this.tier, true); }
 
   clear() {
     for (const s of this.sources) s.dispose?.();
@@ -139,6 +177,7 @@ export class FXWorld {
   }
 
   update(dt, camera) {
+    this.pumpAtlas();
     this.time += dt; GTIME.value = this.time;
     const a = this.air; a.time = this.time;
     a.gustNow = a.gust * this.gustNoise(this.time * 0.35);
