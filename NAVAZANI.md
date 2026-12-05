@@ -11,6 +11,14 @@
 - xEngine (jen ke čtení, kvůli testu integrace): `OndrejKaplan-DRM/xEngine`, klon do `/home/claude/ondrejkaplan-drm/xengine`,
   `XENGINE=<cesta> npm run test:xengine`. **Do xEngine se nezapisuje.**
 
+## Stav 2026-12-05 večer
+- D-057 ověřená Ondřejem na HD 520 (plameny a kouř na T0, T1 bez bliknutí). D-059: skupiny scénářů (`scenarios/groups.js`),
+  denní jas 10,5, HUD čekání. Na `main` (c1bf945), **do artefaktu nevydáno** (souhlas pro tuto sešnu nebyl).
+- Větev `standardy`: proutek sw-standardy 1.2, jen úsilí 1 (D3 Ukončit, D5 zvuk ve skryté kartě, H2/I5 údaje o sestavení
+  a `dist/BUILD.json`, C4 jeden globál `__fire`, B5 úklid). Křivka S2 64/72/82 → 77/82/90 %. Do `main` až se souhlasem.
+- Další: iterace 8 v pořadí (c) vzhled – vektory pohybu ve flipboocích, směrové osvětlení kouře (bake jen po dlaždicích,
+  D-057) + (a) ověření na hardwaru a pět hrdinských scénářů; pak (b) stavebnice scény a export.
+
 ## Stav po opravě D-057 (2026-11-29 v noci)
 - Bílé plátno na HD 520 vyřešené v kódu: bake atlasu po buňkách (příčina: jedno obří kreslení → reset grafiky Windows),
   obnova kontextu bez načítání, `?diag=1`, `?safe=1`, hlídač pomalé grafiky. Rozbor: `docs/HLASENI_2026-11-28_HD520.md`
