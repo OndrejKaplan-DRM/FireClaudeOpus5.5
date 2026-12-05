@@ -1,6 +1,6 @@
 # Changelog
 
-Formát podle Keep a Changelog. Podrobná rozhodnutí jsou v `DECISIONS.md` (D-001 až D-058), průběh iterací v `TODO.md`.
+Formát podle Keep a Changelog. Podrobná rozhodnutí jsou v `DECISIONS.md` (D-001 až D-059), průběh iterací v `TODO.md`.
 
 ## [Nevydáno]
 
@@ -8,6 +8,10 @@ Formát podle Keep a Changelog. Podrobná rozhodnutí jsou v `DECISIONS.md` (D-0
 - Standardy STANDARDS (sw-standardy 1.0, etapa S2): `project.json`, deník `.std/`, `CREDITS.md`, tento changelog. D-058.
 
 ### Změněno
+- Skupiny scénářů v levém seznamu přeuspořádány (11 skupin od zážehu po zbraně, „Velké požáry: auto, dům, stoh, les“
+  + křoví); jediný zdroj `src/scenarios/groups.js`, presety v `dataset/presets` mají novou skupinu. D-059.
+- Denní jas plamene: strop adaptace 9 → 10,5 (+15 %), podle Ondřejova hodnocení na HD 520.
+- HUD při přepnutí kvality ukazuje, co běží na pozadí (překlad shaderů, pečení flipbooků).
 - Datované analýzy a hlášení (`ANALYZA_2026-11-27.md`, `ANALYZA_2026-11-28.md`, `HLASENI_2026-11-28_HD520.md`) přesunuty z kořene do `docs/`; odkazy upraveny.
 - `fireRows` a `fmtW` vytaženy do `src/scenarios/rows.js`: konec cyklu importů `index.js` ↔ `iter6.js` ↔ `iter7.js`. Chování beze změny (`npm test`, `test:ui`, `test:physics` zelené).
 

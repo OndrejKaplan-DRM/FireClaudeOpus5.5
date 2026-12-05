@@ -172,7 +172,7 @@ export class UI {
 
   tick() {
     const a = this.app, st = a.stats();
-    $('#hud').textContent = `${fmt(st.fps, 0)} fps  ${fmt(st.frameMs, 1)} ms  CPU ${fmt(st.cpuMs, 1)} ms\n${a.tier.name}\ndraw ${st.calls}  △ ${(st.gpuTris / 1000).toFixed(0)}k  částice ${st.flameSmoke + st.sparks}  objemy ${st.volumes}`;
+    $('#hud').textContent = `${fmt(st.fps, 0)} fps  ${fmt(st.frameMs, 1)} ms  CPU ${fmt(st.cpuMs, 1)} ms\n${a.tier.name}\ndraw ${st.calls}  △ ${(st.gpuTris / 1000).toFixed(0)}k  částice ${st.flameSmoke + st.sparks}  objemy ${st.volumes}${a.busyText() ? '\n⏳ ' + a.busyText() : ''}`;
     if (this.tab === 'fyzika' || this.tab === 'technika') this.renderPane(false);
     this.drawTimeline();
     $('#corner').innerHTML = `GPU: ${(a.gpu || '?').slice(0, 60)}<br>auto stupeň: T${a.autoTier}`;

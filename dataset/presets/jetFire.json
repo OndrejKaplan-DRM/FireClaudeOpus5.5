@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "jetFire",
  "name": "Tryskový plamen: hořák → utržený ventil",
- "group": "Zážeh",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Plyn pod tlakem hoří jinak než louže: hybnost proudu převládá nad vztlakem, plamen je dlouhý, úzký, hlučný a u trysky modrý. Jedna korelace (Lowesmith: L = 2,89·Q^0,37) platí od opalovacího hořáku (2 g/s, 100 kW, 1,2 m) po utržený ventil lahve (200 g/s, 9 MW, 6,6 m). Posuň průtok a sleduj délku, výkon a sálání.",
  "time": "noc",
  "timeScale": 1,

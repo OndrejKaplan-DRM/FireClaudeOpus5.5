@@ -32,7 +32,7 @@ const wdir = (obj, v) => v.clone().applyQuaternion(obj.quaternion).normalize();
 // =============================================================================================== ZBRANĚ
 export const ITER7_GUNS = [
   {
-    id: 'pistol', group: 'Zbraně', name: 'Výstřel z pistole 9 mm', ground: 'concrete', time: 'soumrak', duration: 9, loop: true,
+    id: 'pistol', name: 'Výstřel z pistole 9 mm', ground: 'concrete', time: 'soumrak', duration: 9, loop: true,
     desc: 'Náplň 0,4 g bezdýmného prachu: třetina energie jde do střely, pětina ohřeje hlaveň, zbytek odchází ústím jako horké plyny bohaté na CO a vodík. Ty se smísí se vzduchem a dohoří – to je záblesk: ~12 cm, 1,5 ms (kratší než jeden snímek, proto ho kreslíme 1/30 s). Rána 160 dB u střelce.',
     tiers: ['T0–T1: 2 ohnivé obláčky + světlo na jeden snímek', 'T2–T3: + zrna prachu, obláček kouře, vyhozená nábojnice', 'T4–T5: + tetelení, víc částic, stíny od záblesku'],
     cams: [{ name: 'detail', pos: [0.34, 0.31, 0.5], target: [0.14, 0.215, 0] }, { name: 'střelec', pos: [-0.55, 0.42, 0.22], target: [0.6, 0.2, 0] }, { name: 'z boku 3 m', pos: [0.3, 1.1, 3], target: [0.3, 0.3, 0] }],
@@ -55,7 +55,7 @@ export const ITER7_GUNS = [
     },
   },
   {
-    id: 'machineGun', group: 'Zbraně', name: 'Kulomet: dávky a žhnoucí hlaveň', ground: 'dirt', time: 'soumrak', duration: 70,
+    id: 'machineGun', name: 'Kulomet: dávky a žhnoucí hlaveň', ground: 'dirt', time: 'soumrak', duration: 70,
     desc: 'Kulomet 7,62 mm, 650 ran/min. Každá rána ohřeje hlaveň o ~1,6 K; chlazení vzduchem stačí jen na zlomek. Po ~250 ranách v kuse je hlaveň přes 500 °C a začíná žhnout tmavě rudě, po 500 oranžově a je zničená. Každá pátá střela je svítící (stroncium, hoří 1,3 s). Kouř z prachu se při střelbě hromadí před zbraní.',
     tiers: ['T0–T1: záblesk 2 obláčky, bez jisker, svítící střely', 'T2–T3: + zrna prachu, kouř, nábojnice, zvířený prach', 'T4–T5: + tetelení nad hlavní, plný počet částic'],
     cams: [{ name: 'střelec', pos: [-1.5, 0.9, 0.9], target: [1.2, 0.45, 0] }, { name: 'z boku', pos: [0.5, 0.7, 2.6], target: [0.6, 0.45, 0] }, { name: 'před hlavní (pozor)', pos: [5, 1.1, 2.2], target: [0.6, 0.45, 0] }],
@@ -90,7 +90,7 @@ export const ITER7_GUNS = [
     },
   },
   {
-    id: 'cannon', group: 'Zbraně', name: 'Výstřel z děla a dopad granátu', ground: 'dryGrass', time: 'den', duration: 16, loop: true,
+    id: 'cannon', name: 'Výstřel z děla a dopad granátu', ground: 'dryGrass', time: 'den', duration: 16, loop: true,
     desc: 'Tankový kanón 125 mm: 5 kg prachu, střela 23 kg, 850 m/s. Záblesk ~7 m a 35 ms, tlaková vlna zvedne prach do 13 m od ústí (pěchota nesmí stát před tankem). Granát doletí na 150 m za 0,18 s a 3,4 kg trhaviny v ocelovém plášti vybuchne; ránu od děla slyšíš hned, výbuch u cíle se zpožděním podle vzdálenosti. Stejná funkce spočítá i velkorážný kulomet nebo houfnici.',
     tiers: ['T0–T1: záblesk 5 obláčků, prach 30 částic, výbuch z plošných obláčků', 'T2–T3: + boční plameny brzdy, jiskry, objemová koule výbuchu', 'T4–T5: + objemový kouř, plný prachový prstenec, trosky'],
     cams: [{ name: 'u děla (10 m)', pos: [-3, 2.2, 10], target: [4, 1.3, 0] }, { name: 'z boku (45 m)', pos: [20, 4, 45], target: [20, 2, 0] }, { name: 'u cíle (50 m)', pos: [120, 3, 42], target: [150, 2, 0] }],
@@ -124,7 +124,7 @@ export const ITER7_GUNS = [
 // =============================================================================================== ŘETĚZOVÁ EXPLOZE
 export const ITER7_CHAIN = [
   {
-    id: 'chainBlast', group: 'Exploze', name: 'Řetězová exploze: sklad munice', ground: 'dirt', time: 'den', duration: 40,
+    id: 'chainBlast', name: 'Řetězová exploze: sklad munice', ground: 'dirt', time: 'den', duration: 40,
     desc: 'Šest palet po čtyřech granátech 155 mm (26 kg TNT na paletu). Fyzikálně: první výbuch odpálí sousedy rázem do 0,5·W^⅓ (1,5 m) a střepinami s klesající pravděpodobností do 2,4·W^⅓ (7 m) – celý řetěz proběhne za setiny sekundy a oko vidí jeden výbuch. Filmově: rozestup 0,35 s a benzín pro oranžové koule. Požár: hranice pod první paletou, granát se uvaří za minuty a pak už to jde rázem.',
     tiers: ['T0–T1: výbuchy z plošných obláčků, společný rozpočet částic se dělí mezi všechny', 'T2–T3: objemová koule u nejbližších dvou, trosky, prach', 'T4–T5: objemový kouř, hřib nad součtem náloží'],
     cams: [{ name: 'celek (60 m)', pos: [10, 6, 60], target: [5, 5, 0] }, { name: 'podél řady', pos: [-22, 3, 14], target: [5, 2, 0] }, { name: 'z dálky (200 m)', pos: [60, 14, 190], target: [5, 14, 0] }],
@@ -175,7 +175,7 @@ export const ITER7_CHAIN = [
 // =============================================================================================== ZÁPALNÉ A PLYN
 export const ITER7_INCEND = [
   {
-    id: 'molotov', group: 'Kapaliny', name: 'Zápalná láhev', ground: 'concrete', time: 'soumrak', duration: 50, loop: true,
+    id: 'molotov', name: 'Zápalná láhev', ground: 'concrete', time: 'soumrak', duration: 50, loop: true,
     desc: 'Láhev 0,7 l benzínu s hořícím hadrem letí 10 m. Po rozbití se část benzínu rozpráší a vzplane v kouli ~2 m (0,15 s), zbytek se rozlije na ~1 m² a hoří čtvrt minuty: ~2 MW na metr čtvereční hladiny. Bedna vedle chytne od sálání a plamenů, paleta dál jen zčerná.',
     tiers: ['T0–T1: koule z 20 obláčků, louže jako jeden plošný plamen', 'T2–T3: objemový plamen louže, střepy, černý kouř', 'T4–T5: objemový kouř, jiskry z hadru, tetelení'],
     cams: [{ name: 'celek', pos: [1.5, 2.4, 9], target: [3.2, 0.9, 0] }, { name: 'hráč (vrhač)', pos: [-7, 1.7, 1.2], target: [4, 0.6, 0] }, { name: 'u dopadu', pos: [7.5, 1.4, 3.2], target: [4.6, 0.5, 0] }],
@@ -212,7 +212,7 @@ export const ITER7_INCEND = [
     },
   },
   {
-    id: 'flamethrower', group: 'Kapaliny', name: 'Plamenomet', ground: 'dirt', time: 'soumrak', duration: 34, loop: true,
+    id: 'flamethrower', name: 'Plamenomet', ground: 'dirt', time: 'soumrak', duration: 34, loop: true,
     desc: 'Tryska vrhá 1,5 l/s zahuštěného benzínu rychlostí 30 m/s na 16 m. Ve vzduchu shoří asi třetina (hořící povrch proudu), zbytek dopadne a hoří na zemi a na cíli – proto je plamenomet zbraň proti úkrytům, ne proti prostoru. Potenciální výkon 50 MW; po třech sekundách zbude hořící pás a hustý černý kouř.',
     tiers: ['T0–T1: 90 větších obláčků/s v oblouku, jeden zdroj na zemi', 'T2–T3: 200 obláčků, tři zdroje na zemi, černý kouř, tetelení', 'T4–T5: + objemové plameny dopadu, objemový kouř, jiskry'],
     cams: [{ name: 'z boku', pos: [8, 3, 17], target: [8, 1.6, 0] }, { name: 'obsluha', pos: [-2.2, 1.7, 1.3], target: [10, 1.2, 0] }, { name: 'u cíle', pos: [20, 1.8, 6], target: [15, 1, 0] }],
@@ -252,7 +252,7 @@ export const ITER7_INCEND = [
     },
   },
   {
-    id: 'jetFire', group: 'Zážeh', name: 'Tryskový plamen: hořák → utržený ventil', ground: 'concrete', time: 'noc', duration: 3600,
+    id: 'jetFire', name: 'Tryskový plamen: hořák → utržený ventil', ground: 'concrete', time: 'noc', duration: 3600,
     desc: 'Plyn pod tlakem hoří jinak než louže: hybnost proudu převládá nad vztlakem, plamen je dlouhý, úzký, hlučný a u trysky modrý. Jedna korelace (Lowesmith: L = 2,89·Q^0,37) platí od opalovacího hořáku (2 g/s, 100 kW, 1,2 m) po utržený ventil lahve (200 g/s, 9 MW, 6,6 m). Posuň průtok a sleduj délku, výkon a sálání.',
     tiers: ['T0–T1: plošné jazyky bez modré paty', 'T2–T3: objemový plamen s modrou patou, tetelení', 'T4–T5: + jemná turbulence, objemový kouř u velkých průtoků'],
     cams: [{ name: 'celek', pos: [3.4, 1.6, 4.2], target: [1.3, 1.5, 0] }, { name: 'detail hořáku', pos: [2.1, 0.9, 1.1], target: [1.35, 1.0, 0] }, { name: 'z dálky', pos: [8, 3, 14], target: [1.3, 3.5, 0] }],
@@ -274,7 +274,7 @@ export const ITER7_INCEND = [
     },
   },
   {
-    id: 'trail', group: 'Kapaliny', name: 'Hořící stopa k sudu', ground: 'concrete', time: 'soumrak', duration: 60, loop: true,
+    id: 'trail', name: 'Hořící stopa k sudu', ground: 'concrete', time: 'soumrak', duration: 60, loop: true,
     desc: 'Stopa rozlitého paliva 12 m dlouhá vede k sudu. Benzín je nad bodem vzplanutí: plamen běží parami nad hladinou 1,7 m/s a je u sudu za 7 sekund. Nafta je pod bodem vzplanutí (55 °C): čelo plamene si musí kapalinu před sebou ohřát a leze 5 cm/s – čtyři minuty. Sud se zbytkem benzínu po ohřátí pláště vybuchne ohnivou koulí.',
     tiers: ['T0–T1: 4 úseky stopy, plošné plameny', 'T2–T3: 6 úseků s objemovým plamenem, černý kouř', 'T4–T5: + objemový kouř, plná ohnivá koule sudu'],
     cams: [{ name: 'celek', pos: [6, 3.5, 13], target: [6, 1, 0] }, { name: 'od zapálení', pos: [-2.5, 1.7, 2], target: [8, 0.5, 0] }, { name: 'u sudu', pos: [15, 1.8, 5], target: [12, 0.8, 0] }],
@@ -308,7 +308,7 @@ export const ITER7_INCEND = [
 const EX_FUELS = { 'palety (A)': 'A', 'nafta (B)': 'B', 'benzín (B)': 'B', 'hořčík (D)': 'D' };
 export const ITER7_AFTER = [
   {
-    id: 'extinguish', group: 'Hašení', name: 'Hašení: hasivo × co hoří', ground: 'concrete', time: 'soumrak', duration: 80,
+    id: 'extinguish', name: 'Hašení: hasivo × co hoří', ground: 'concrete', time: 'soumrak', duration: 80,
     desc: 'Jedna tabulka pravidel: hasivo × třída požáru. Voda chladí (2,6 MJ na kilogram odpařené vody) a na hořící dřevo stačí ~0,4 l/s na megawatt; na benzín je k ničemu, protože ho rozstříkne, a hořčík nebo rozpálený olej s ní vybuchnou. Pěna odřízne páry od vzduchu, prášek zastaví reakci v plameni, ale nechladí – dřevo po něm znovu vzplane. Zvol, co hoří a čím hasíš; hasit se začíná v 10. sekundě.',
     tiers: ['T0–T1: proud 60 kapek/s, pára 8 obláčků/s', 'T2–T3: 150–250 kapek/s, pára podle odpařené vody, pěnový koberec', 'T4–T5: + objemový kouř slábnoucího ohně'],
     cams: [{ name: 'celek', pos: [-1.2, 2.4, 6.5], target: [-1.2, 0.9, 0] }, { name: 'hasič', pos: [-5.2, 1.7, 1.2], target: [0, 0.6, 0] }, { name: 'detail ohně', pos: [1.8, 1.3, 2.6], target: [0, 0.6, 0] }],
@@ -353,7 +353,7 @@ export const ITER7_AFTER = [
     },
   },
   {
-    id: 'aftermath', group: 'Následky', name: 'Následky: saze na zdi, sklo, hliník', ground: 'concrete', time: 'den', timeScale: 12, duration: 1500,
+    id: 'aftermath', name: 'Následky: saze na zdi, sklo, hliník', ground: 'concrete', time: 'den', timeScale: 12, duration: 1500,
     desc: 'Tři palety hoří u omítnuté zdi (~1,3 MW). Saze stoupají s kouřem a usazují se na chladné stěně do tvaru V; u ohniska je zeď tak horká (nad ~430 °C), že saze shoří – světlý „čistý výpal“ s černým lemem, podle kterého vyšetřovatelé hledají ohnisko. Okenní tabule opodál praskne, když se střed ohřeje o ~70 °C víc než okraj v rámu, a vypadne při toku nad 20 kW/m². Litý disk v plamenech se při 660 °C roztaví a steče do louže; ocel jen ztratí lak.',
     tiers: ['T0–T1: stopy na zdi jedním průchodem, střepy 12 kusů', 'T2–T3: + objemový plamen, střepy 60 kusů, žhnoucí louže', 'T4–T5: + objemový kouř, plné rozlišení šumu stop'],
     cams: [{ name: 'celek', pos: [1.2, 2, 6.4], target: [0.6, 1.3, -0.3] }, { name: 'zeď po požáru', pos: [0, 1.7, 4.2], target: [0, 1.5, -0.6] }, { name: 'okno a disk', pos: [3.6, 1.2, 2.6], target: [1.2, 0.6, 0.2] }],
@@ -400,7 +400,7 @@ export const ITER7_AFTER = [
     },
   },
   {
-    id: 'flashover', group: 'Následky', name: 'Místnost: celkové vzplanutí a plameny z okna', ground: 'dirt', time: 'soumrak', timeScale: 6, duration: 700,
+    id: 'flashover', name: 'Místnost: celkové vzplanutí a plameny z okna', ground: 'dirt', time: 'soumrak', timeScale: 6, duration: 700,
     desc: 'Pokoj 4 × 3,5 m s jedním oknem. Oheň roste s druhou mocninou času, horká vrstva pod stropem sílí. Kolem 100–150 °C praská okno, při ~360 °C vypadne. Jakmile vrstva dosáhne ~500–600 °C (tady při 1,3 MW, po necelých 3 minutách), vzplane naráz všechno v místnosti. Dál už rozhoduje vzduch: oknem ho projde jen na 3 MW, zbytek hořlavých plynů hoří venku – plameny šlehají 2,5 m nad okno a zapalují patro nad ním.',
     tiers: ['T0–T1: jeden plošný plamen uvnitř a jeden v okně, stopy na fasádě', 'T2–T3: objemové plameny, kouř valící se pod nadpražím, střepy', 'T4–T5: + objemový kouř, žhnoucí interiér'],
     cams: [{ name: 'před domem', pos: [4.5, 2.2, 8.5], target: [0, 2.2, 1.5] }, { name: 'z boku', pos: [7.5, 3, 3.5], target: [0, 2.4, 2] }, { name: 'detail okna', pos: [1.6, 1.7, 5], target: [0, 1.8, 2] }],
@@ -452,7 +452,7 @@ export const ITER7_AFTER = [
 const STAR = { red: 1, green: 2, blue: 3, yellow: 4, purple: 5, white: 6 };
 export const ITER7_SPECIAL = [
   {
-    id: 'dust', group: 'Exploze', name: 'Výbuch prachu (mouka)', ground: 'concrete', time: 'soumrak', duration: 14, loop: true,
+    id: 'dust', name: 'Výbuch prachu (mouka)', ground: 'concrete', time: 'soumrak', duration: 14, loop: true,
     desc: 'Mouka v pytli nehoří. Rozvířená do oblaku (~0,5 kg/m³) má obrovský povrch a hoří jako plyn: plamen proběhne oblakem za zlomek sekundy a spaliny se roztáhnou sedmkrát. Venku je to valivá oranžová koule skoro bez tlaku; v uzavřeném silu stejné množství vytvoří 7–9 barů a budovu roztrhne. Posuň hmotnost a přepni „uzavřený prostor“.',
     tiers: ['T0–T1: oblak 30 částic, koule z plošných obláčků', 'T2–T3: oblak 120 částic, objemová koule, kouř', 'T4–T5: + objemový kouř, trosky u uzavřené varianty'],
     cams: [{ name: 'celek', pos: [3, 2.2, 7.5], target: [0, 1.6, 0] }, { name: 'hráč', pos: [5.5, 1.7, 5], target: [0, 1.5, 0] }, { name: 'z dálky', pos: [14, 4, 22], target: [0, 3, 0] }],
@@ -478,7 +478,7 @@ export const ITER7_SPECIAL = [
     },
   },
   {
-    id: 'fireworks', group: 'Exploze', name: 'Ohňostroj: kulová puma', ground: 'grass', time: 'noc', duration: 22, loop: true,
+    id: 'fireworks', name: 'Ohňostroj: kulová puma', ground: 'grass', time: 'noc', duration: 22, loop: true,
     desc: 'Barva hvězdic není teplota, ale čárové spektrum kovových solí: stroncium červená, baryum zelená, měď modrá, sodík žlutá. Výmetná náplň vystřelí pumu z trubky, zpožďovač hoří 3–6 s, trhací náplň ji ve výšce roztrhne a zapálí hvězdice. Pravidla pyrotechniků: výška 1,2 m a průměr květu 0,54 m na každý milimetr ráže.',
     tiers: ['T0–T1: 40 hvězdic na pumu, bez stopy', 'T2–T3: 70–160 hvězdic, zlatá stopa při výstupu, kouř rozprasku', 'T4–T5: plný počet, dohořívající jiskry, osvětlený kouř'],
     cams: [{ name: 'diváci (150 m)', pos: [0, 1.7, 150], target: [0, 70, 0] }, { name: 'u trubek', pos: [3, 1.2, 5], target: [0, 6, 0] }, { name: 'ze strany (300 m)', pos: [280, 20, 120], target: [0, 90, 0] }],
@@ -520,7 +520,7 @@ export const ITER7_SPECIAL = [
     },
   },
   {
-    id: 'thermite', group: 'Materiály', name: 'Kovy: termit a hořčík', ground: 'concrete', time: 'soumrak', duration: 60, loop: true,
+    id: 'thermite', name: 'Kovy: termit a hořčík', ground: 'concrete', time: 'soumrak', duration: 60, loop: true,
     desc: 'Termit (oxid železitý + hliník) nepotřebuje vzduch: 4 MJ/kg, ~2 500 °C, žádný plamen – jen oslnivá sprška jisker a tekuté železo, které proteče květináčem a propálí ocelovou desku. Zapaluje se hořčíkovou páskou. Hořčík hoří bíle při ~3 100 °C a voda ho neuhasí: rozloží se na vodík a požár vybuchne (ve 30. sekundě kbelík vody).',
     tiers: ['T0–T1: 150 jisker/s, plošné plameny', 'T2–T3: 600 jisker/s, bílý dým, žhnoucí deska, louže železa', 'T4–T5: 1 500 jisker/s, objemový dým, tetelení'],
     cams: [{ name: 'celek', pos: [1.3, 0.9, 2.3], target: [0.25, 0.4, 0] }, { name: 'detail', pos: [0.5, 0.75, 1.0], target: [0, 0.5, 0] }, { name: 'hořčík', pos: [1.6, 0.6, 1.4], target: [0.9, 0.15, 0] }],
@@ -559,7 +559,7 @@ export const ITER7_SPECIAL = [
     },
   },
   {
-    id: 'whirl', group: 'Ohně', name: 'Ohnivý vír', ground: 'dryGrass', time: 'soumrak', duration: 120, wind: 1,
+    id: 'whirl', name: 'Ohnivý vír', ground: 'dryGrass', time: 'soumrak', duration: 120, wind: 1,
     desc: 'Když se k ohni přidá rotace vzduchu (vítr za překážkou, střih větru u lesního požáru), plamen se stáhne do úzkého sloupu: rotace brzdí mísení se vzduchem po stranách, plamen se prodlouží 3–10× a palivo odhořívá 2–7× rychleji (Emmons & Ying 1967). Louže 1,5 m: bez víru plamen 4 m, s vírem přes 10 m. Přepni vír a porovnej.',
     tiers: ['T0–T1: jeden úzký plošný plamen, 20 jisker/s ve šroubovici', 'T2–T3: tři obíhající objemová jádra, 120 jisker/s, kouř', 'T4–T5: + objemový kouř stočený do šroubovice'],
     cams: [{ name: 'celek', pos: [7, 3, 15], target: [0, 5.5, 0] }, { name: 'hráč', pos: [5, 1.7, 6], target: [0, 4, 0] }, { name: 'z dálky', pos: [25, 6, 40], target: [0, 8, 0] }],

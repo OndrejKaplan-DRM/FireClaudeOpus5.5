@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "grenade",
  "name": "Výbuch granátu",
- "group": "Exploze",
+ "group": "Trhaviny a pyrotechnika",
  "desc": "Ruční granát typu M67: 180 g Composition B (≈ 0,24 kg TNT). Krátký záblesk, černý kouř (výbušnina s nedostatkem kyslíku), prach a střepiny ~2 km/s.",
  "time": "den",
  "timeScale": 1,

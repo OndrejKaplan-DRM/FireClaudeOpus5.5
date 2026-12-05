@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "whirl",
  "name": "Ohnivý vír",
- "group": "Ohně",
+ "group": "Ohně ze dřeva",
  "desc": "Když se k ohni přidá rotace vzduchu (vítr za překážkou, střih větru u lesního požáru), plamen se stáhne do úzkého sloupu: rotace brzdí mísení se vzduchem po stranách, plamen se prodlouží 3–10× a palivo odhořívá 2–7× rychleji (Emmons & Ying 1967). Louže 1,5 m: bez víru plamen 4 m, s vírem přes 10 m. Přepni vír a porovnej.",
  "time": "soumrak",
  "timeScale": 1,

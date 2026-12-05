@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "dust",
  "name": "Výbuch prachu (mouka)",
- "group": "Exploze",
+ "group": "Výbuchy plynů, par a prachu",
  "desc": "Mouka v pytli nehoří. Rozvířená do oblaku (~0,5 kg/m³) má obrovský povrch a hoří jako plyn: plamen proběhne oblakem za zlomek sekundy a spaliny se roztáhnou sedmkrát. Venku je to valivá oranžová koule skoro bez tlaku; v uzavřeném silu stejné množství vytvoří 7–9 barů a budovu roztrhne. Posuň hmotnost a přepni „uzavřený prostor“.",
  "time": "soumrak",
  "timeScale": 1,

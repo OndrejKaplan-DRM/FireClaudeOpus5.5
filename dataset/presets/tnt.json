@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "tnt",
  "name": "Exploze 1 t TNT",
- "group": "Exploze",
+ "group": "Trhaviny a pyrotechnika",
  "desc": "1 000 kg TNT v sudu na zemi. Ohnivá koule ~25 m (0,5 s), rázová vlna (kondenzace a prach), stoupající černý mrak (TNT má nedostatek kyslíku → saze), kráter.",
  "time": "den",
  "timeScale": 1,

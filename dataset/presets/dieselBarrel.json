@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "dieselBarrel",
  "name": "Hořící sud s naftou",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Sud 200 l bez víka, ~170 l nafty. Louže o průměru 0,56 m: ~350 kW, plamen ~1,9 m, pulzace 2 Hz, hustý černý kouř. Hoří skoro 6 hodin (hladina klesá 2,2 mm/min). Lak nad hladinou shoří, pod hladinou ho kapalina chladí.",
  "time": "den",
  "timeScale": 6,

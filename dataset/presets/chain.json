@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "chain",
  "name": "Přestup tepla: řetěz vznícení",
- "group": "Šíření",
+ "group": "Šíření a uzavřený prostor",
  "desc": "Hoří dvě palety (~0,9 MW). Okolní věci dostávají tepelný tok podle vzdálenosti a každá sčítá svou dávku do vznícení podle materiálu: sláma chytne od ~8 kW/m² za sekundy, dřevo až nad 12 kW/m² za minuty, pneumatika až nad 17 kW/m². Co chytne, přidá vlastní teplo a zapálí další. Paleta ve 4,5 m zůstane pod prahem; plech sudu nehoří, ale ztratí lak a zčerná.",
  "time": "den",
  "timeScale": 10,

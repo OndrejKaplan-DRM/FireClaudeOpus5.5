@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "bonfire",
  "name": "Požár (velká hranice)",
- "group": "Ohně",
+ "group": "Ohně ze dřeva",
  "desc": "Hranice ~3 MW, plamen ~3,3 m, silné stoupání uhlíků, výrazný horký vzduch.",
  "time": "noc",
  "timeScale": 1,

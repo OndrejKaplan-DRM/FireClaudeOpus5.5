@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "lighter",
  "name": "Zapalovač: jiskra → plamen",
- "group": "Zážeh",
+ "group": "Zážeh a malé plameny",
  "desc": "Křesací kolečko strhne z „kamínku“ (ferrocer) třísky, které na vzduchu samy vzplanou (~3 000 °C). První škrtnutí nechytne, druhé zapálí butan: laminární plamínek 25 mm, ~57 W, modrá pata a žlutá špička.",
  "time": "noc",
  "timeScale": 1,

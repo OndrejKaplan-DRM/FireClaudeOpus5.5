@@ -11,15 +11,16 @@ Etapa S2 splněna. Zbývá podle priority (`python3 STANDARDS/scripts/std.py che
 - [ ] H2 Verze a commit vložit do `dist/` při buildu (esbuild `define`), ukázat v UI.
 - [ ] E1 Standardní panel (celá obrazovka, o aplikaci, konec) – rozhodnout, jestli ho FireLab jako laboratoř potřebuje.
 
-## Bílé plátno na Intel HD 520 (hlášení 28. 11. 23:26, data 29. 11. 01:58) – opraveno, čeká na ověření
+## Bílé plátno na Intel HD 520 (hlášení 28. 11. 23:26, data 29. 11. 01:58) – opraveno a ověřeno 5. 12.
 - [x] Příčina: bake atlasu jedním kreslením (~140× snímek T0) → TDR ve Windows → ztráta kontextu; po obnově prázdný atlas
       (žádné plameny), po přepnutí kvality druhý bake → bílé plátno. `docs/HLASENI_2026-11-28_HD520.md` (rozuzlení), D-057.
 - [x] Bake po buňkách s fence (`AtlasBake`), atlas se nepeče znovu při stejném rozlišení, obnova kontextu bez načítání,
       `?diag=1`, `?safe=1` + tlačítko v Ovládání, shadery na pozadí, hlídač pomalé grafiky. `test:nogl` rozšířený (7 kontrol).
-- [ ] **Ondřej ověří na HD 520:** plameny a kouř na T0, přepnutí na T1 bez bliknutí obrazovky. Když ne → `?diag=1` a protokol.
+- [x] **Ondřej ověřil na HD 520 (5. 12.):** plameny a kouř na T0 vidí, přepnutí na T1 bez bliknutí (jen čekání → HUD ho teď ukazuje).
 - Sondy: `tools/diag-gpucost.mjs` (cena bake vs. snímek), `tools/diag-programs.mjs`, `tools/diag-resize.mjs`.
 
-## Iterace 8 (odpovědi Ondřeje 29. 11.: 2 → a + b + c, 3 → ano, jedna skupina, zachovat vše)
+## Iterace 8 (odpovědi Ondřeje 29. 11.: 2 → a + b + c, 3 → ano; 5. 12.: pořadí c + a, pak b)
+- [x] Skupiny scénářů (`scenarios/groups.js`, D-059), denní jas 10,5, HUD čekání.
 - [ ] (a) Ověření na hardwaru: po potvrzení D-057 projít všech 39 scénářů na T0 u Ondřeje (seznam co vidí / nevidí),
       změřit snímek; pak dotáhnout pět hrdinských scénářů z `AUDIT.md` (sud s naftou, výstřel z děla, místnost s oknem,
       hašení, řetěz vznícení).

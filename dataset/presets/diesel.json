@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "diesel",
  "name": "Rozlitá nafta 20 l",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Tenká vrstva 1,5 mm na betonu: D ≈ 4,1 m, Q ≈ 13 MW, plamen ~6 m, hoří ~1 min. Plamen se po zapálení šíří po hladině.",
  "time": "soumrak",
  "timeScale": 1,

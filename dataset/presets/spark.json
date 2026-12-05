@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "spark",
  "name": "Jiskra (broušení oceli)",
- "group": "Zážeh",
+ "group": "Zážeh a malé plameny",
  "desc": "Úhlová bruska na nosníku IPE 160. Ocelové jiskry ~1 800 K chladnou zářením za desetiny sekundy, odráží se od země a občas se rozprsknou (oxidace uhlíku).",
  "time": "noc",
  "timeScale": 1,

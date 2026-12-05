@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "fireworks",
  "name": "Ohňostroj: kulová puma",
- "group": "Exploze",
+ "group": "Trhaviny a pyrotechnika",
  "desc": "Barva hvězdic není teplota, ale čárové spektrum kovových solí: stroncium červená, baryum zelená, měď modrá, sodík žlutá. Výmetná náplň vystřelí pumu z trubky, zpožďovač hoří 3–6 s, trhací náplň ji ve výšce roztrhne a zapálí hvězdice. Pravidla pyrotechniků: výška 1,2 m a průměr květu 0,54 m na každý milimetr ráže.",
  "time": "noc",
  "timeScale": 1,

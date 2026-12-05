@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "tires",
  "name": "Hořící pneumatiky",
- "group": "Materiály",
+ "group": "Pevné materiály a kovy",
  "desc": "Hromada 5 pneumatik. Pryž (SBR) má výtěžek sazí ~0,13 kg/kg → neprůhledný černý sloup s hnědavým dehtovým okrajem; tavenina vytváří hořící louži.",
  "time": "den",
  "timeScale": 3,

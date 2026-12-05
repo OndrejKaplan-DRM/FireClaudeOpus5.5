@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "campfire",
  "name": "Oheň (táborák)",
- "group": "Ohně",
+ "group": "Ohně ze dřeva",
  "desc": "Týpí z polen ~200 kW. Plamen ~1,2 m, pulzace 1,7 Hz, jiskry a uhlíky stoupají v oblaku.",
  "time": "soumrak",
  "timeScale": 1,

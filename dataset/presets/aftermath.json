@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "aftermath",
  "name": "Následky: saze na zdi, sklo, hliník",
- "group": "Následky",
+ "group": "Hašení a následky",
  "desc": "Tři palety hoří u omítnuté zdi (~1,3 MW). Saze stoupají s kouřem a usazují se na chladné stěně do tvaru V; u ohniska je zeď tak horká (nad ~430 °C), že saze shoří – světlý „čistý výpal“ s černým lemem, podle kterého vyšetřovatelé hledají ohnisko. Okenní tabule opodál praskne, když se střed ohřeje o ~70 °C víc než okraj v rámu, a vypadne při toku nad 20 kW/m². Litý disk v plamenech se při 660 °C roztaví a steče do louže; ocel jen ztratí lak.",
  "time": "den",
  "timeScale": 12,

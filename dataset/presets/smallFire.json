@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "smallFire",
  "name": "Ohýnek",
- "group": "Ohně",
+ "group": "Ohně ze dřeva",
  "desc": "Malé ohniště z klestí ~15 kW. Plamen ~40 cm, slabý šedavý kouř.",
  "time": "soumrak",
  "timeScale": 1,

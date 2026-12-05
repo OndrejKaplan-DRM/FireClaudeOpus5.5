@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "acetyleneCyl",
  "name": "Výbuch acetylenové lahve (v požáru)",
- "group": "Exploze",
+ "group": "Výbuchy plynů, par a prachu",
  "desc": "Tlaková láhev 50 l (7 kg C₂H₂ v acetonu) v hořící hranici palet. Ocel při ~550 °C ztrácí polovinu pevnosti, acetylen se uvnitř rozkládá → plášť se roztrhne na kusy, plyn vzplane v ohnivou kouli ~13 m (1 s), oslnivě žlutou a plnou sazí. Tlaková vlna ≈ 1–2 kg TNT, úlomky letí ~80 m/s na stovky metrů (zóna hasičů 200 m).",
  "time": "soumrak",
  "timeScale": 20,

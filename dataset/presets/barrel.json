@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "barrel",
  "name": "Výbuch sudu s benzínem",
- "group": "Exploze",
+ "group": "Výbuchy plynů, par a prachu",
  "desc": "Zahřívaný sud praskne (~6 s) → ohnivá koule CCPS (25 kg zapojeného paliva: D ≈ 17 m, 1,3 s), sud odletí nahoru, hořící louže a cákance. Tlaková vlna je slabá – benzín ve volném sudu nedetonuje (D-008).",
  "time": "soumrak",
  "timeScale": 1,

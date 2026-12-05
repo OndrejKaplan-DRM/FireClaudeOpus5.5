@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "extinguish",
  "name": "Hašení: hasivo × co hoří",
- "group": "Hašení",
+ "group": "Hašení a následky",
  "desc": "Jedna tabulka pravidel: hasivo × třída požáru. Voda chladí (2,6 MJ na kilogram odpařené vody) a na hořící dřevo stačí ~0,4 l/s na megawatt; na benzín je k ničemu, protože ho rozstříkne, a hořčík nebo rozpálený olej s ní vybuchnou. Pěna odřízne páry od vzduchu, prášek zastaví reakci v plameni, ale nechladí – dřevo po něm znovu vzplane. Zvol, co hoří a čím hasíš; hasit se začíná v 10. sekundě.",
  "time": "soumrak",
  "timeScale": 1,

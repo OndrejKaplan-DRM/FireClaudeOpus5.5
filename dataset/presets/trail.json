@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "trail",
  "name": "Hořící stopa k sudu",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Stopa rozlitého paliva 12 m dlouhá vede k sudu. Benzín je nad bodem vzplanutí: plamen běží parami nad hladinou 1,7 m/s a je u sudu za 7 sekund. Nafta je pod bodem vzplanutí (55 °C): čelo plamene si musí kapalinu před sebou ohřát a leze 5 cm/s – čtyři minuty. Sud se zbytkem benzínu po ohřátí pláště vybuchne ohnivou koulí.",
  "time": "soumrak",
  "timeScale": 1,

@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "chainBlast",
  "name": "Řetězová exploze: sklad munice",
- "group": "Exploze",
+ "group": "Trhaviny a pyrotechnika",
  "desc": "Šest palet po čtyřech granátech 155 mm (26 kg TNT na paletu). Fyzikálně: první výbuch odpálí sousedy rázem do 0,5·W^⅓ (1,5 m) a střepinami s klesající pravděpodobností do 2,4·W^⅓ (7 m) – celý řetěz proběhne za setiny sekundy a oko vidí jeden výbuch. Filmově: rozestup 0,35 s a benzín pro oranžové koule. Požár: hranice pod první paletou, granát se uvaří za minuty a pak už to jde rázem.",
  "time": "den",
  "timeScale": 1,

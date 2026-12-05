@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "molotov",
  "name": "Zápalná láhev",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Láhev 0,7 l benzínu s hořícím hadrem letí 10 m. Po rozbití se část benzínu rozpráší a vzplane v kouli ~2 m (0,15 s), zbytek se rozlije na ~1 m² a hoří čtvrt minuty: ~2 MW na metr čtvereční hladiny. Bedna vedle chytne od sálání a plamenů, paleta dál jen zčerná.",
  "time": "soumrak",
  "timeScale": 1,

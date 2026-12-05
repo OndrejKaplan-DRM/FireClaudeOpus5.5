@@ -30,7 +30,7 @@ const sheetState = (b) => `${degC(b.Ts)} (max ${degC(b.Tmax)}) – ${b.state ===
 export const ITER6_FIRST = [
   // ---------------------------------------------------------------------------------------------- zapalovač
   {
-    id: 'lighter', group: 'Zážeh', name: 'Zapalovač: jiskra → plamen', ground: 'dirt', time: 'noc', duration: 9, loop: true,
+    id: 'lighter', name: 'Zapalovač: jiskra → plamen', ground: 'dirt', time: 'noc', duration: 9, loop: true,
     desc: 'Křesací kolečko strhne z „kamínku“ (ferrocer) třísky, které na vzduchu samy vzplanou (~3 000 °C). První škrtnutí nechytne, druhé zapálí butan: laminární plamínek 25 mm, ~57 W, modrá pata a žlutá špička.',
     cams: [{ name: 'detail', pos: [0.075, 0.105, 0.13], target: [0, 0.075, 0] }, { name: 'stůl', pos: [0.35, 0.28, 0.5], target: [0, 0.05, 0] }],
     build(ctx) {
@@ -74,7 +74,7 @@ export const ITER6_FIRST = [
 export const ITER6_LIQUIDS = [
   // ---------------------------------------------------------------------------------------------- hořící sud s naftou
   {
-    id: 'dieselBarrel', group: 'Kapaliny', name: 'Hořící sud s naftou', ground: 'concrete', time: 'den', timeScale: 6, duration: 900,
+    id: 'dieselBarrel', name: 'Hořící sud s naftou', ground: 'concrete', time: 'den', timeScale: 6, duration: 900,
     desc: 'Sud 200 l bez víka, ~170 l nafty. Louže o průměru 0,56 m: ~350 kW, plamen ~1,9 m, pulzace 2 Hz, hustý černý kouř. Hoří skoro 6 hodin (hladina klesá 2,2 mm/min). Lak nad hladinou shoří, pod hladinou ho kapalina chladí.',
     cams: [{ name: 'celek', pos: [3.6, 1.9, 4.4], target: [0, 1.5, 0] }, { name: 'hráč', pos: [2.4, 1.7, 2.2], target: [0, 1.1, 0] }, { name: 'sloup kouře', pos: [10, 2.5, 13], target: [0, 5, 0] }],
     build(ctx) {
@@ -96,7 +96,7 @@ export const ITER6_LIQUIDS = [
   },
   // ---------------------------------------------------------------------------------------------- prostřelený sud
   {
-    id: 'leak', group: 'Kapaliny', name: 'Prostřelený sud: hořící pramínek', ground: 'concrete', time: 'den', timeScale: 4, duration: 420,
+    id: 'leak', name: 'Prostřelený sud: hořící pramínek', ground: 'concrete', time: 'den', timeScale: 4, duration: 420,
     desc: 'Otvor 9 mm půl metru pod hladinou: vytéká 0,12 l/s (Torricelli). Vše, co vyteče, shoří → ~4,6 MW na pruhu ~8 × 0,6 m, plameny ~2,4 m, černý kouř. Benzín vzplane po celé délce za pár sekund, nafta se rozhořívá pomalu od zdroje zapálení.',
     cams: [{ name: 'celek', pos: [4.5, 3.2, 11], target: [4.2, 1.6, 0] }, { name: 'hráč', pos: [-2.2, 1.7, 4.5], target: [3, 1.2, 0] }, { name: 'od sudu', pos: [-1.6, 1.3, 1.2], target: [4, 0.9, 0] }],
     controls: [{ id: 'leakFuel', label: 'Palivo', type: 'select', value: 'diesel', options: ['diesel', 'gasoline'], restart: true }],
@@ -144,7 +144,7 @@ export const ITER6_LIQUIDS = [
 export const ITER6_BLAST = [
   // ---------------------------------------------------------------------------------------------- acetylenová láhev
   {
-    id: 'acetyleneCyl', group: 'Exploze', name: 'Výbuch acetylenové lahve (v požáru)', ground: 'dirt', time: 'soumrak', timeScale: 20, duration: 560,
+    id: 'acetyleneCyl', name: 'Výbuch acetylenové lahve (v požáru)', ground: 'dirt', time: 'soumrak', timeScale: 20, duration: 560,
     desc: 'Tlaková láhev 50 l (7 kg C₂H₂ v acetonu) v hořící hranici palet. Ocel při ~550 °C ztrácí polovinu pevnosti, acetylen se uvnitř rozkládá → plášť se roztrhne na kusy, plyn vzplane v ohnivou kouli ~13 m (1 s), oslnivě žlutou a plnou sazí. Tlaková vlna ≈ 1–2 kg TNT, úlomky letí ~80 m/s na stovky metrů (zóna hasičů 200 m).',
     cams: [{ name: 'celek', pos: [15, 4, 19], target: [0, 4.5, 0] }, { name: 'hráč (12 m)', pos: [9, 1.7, 8], target: [0, 2.5, 0] }, { name: 'z dálky (70 m)', pos: [55, 6, 45], target: [0, 7, 0] }],
     controls: [{ id: 'cylLook', label: 'Varianta výbuchu', type: 'select', value: 'fyzikální', options: ['fyzikální', 'filmová'], restart: true }],
@@ -199,7 +199,7 @@ export const ITER6_BLAST = [
   },
   // ---------------------------------------------------------------------------------------------- obecný výbuch
   {
-    id: 'blastLab', group: 'Laboratoř', name: 'Obecný výbuch (nálož → vše)', ground: 'dryGrass', time: 'den', duration: 26, loop: true,
+    id: 'blastLab', name: 'Obecný výbuch (nálož → vše)', ground: 'dryGrass', time: 'den', duration: 26, loop: true,
     desc: 'Jeden popis výbuchu: druh a hmotnost → přetlak, ohnivá koule, kouř, trosky, kráter, od 50 g po 5 t. Mocninné zákony procházejí ručně vyladěnými body (granát 0,24 kg, 1 t TNT), mezi nimi drží fyzikální exponenty (délky ∝ W^⅓, plochy ∝ W^⅔).',
     cams: [{ name: '25 m', pos: [18, 3, 17], target: [0, 3, 0] }, { name: '80 m', pos: [62, 6, 50], target: [0, 14, 0] }, { name: '300 m', pos: [240, 20, 180], target: [0, 50, 0] }],
     controls: [
@@ -224,7 +224,7 @@ export const ITER6_BLAST = [
 export const ITER6_SPREAD = [
   // ---------------------------------------------------------------------------------------------- řetěz vznícení
   {
-    id: 'chain', group: 'Šíření', name: 'Přestup tepla: řetěz vznícení', ground: 'dirt', time: 'den', timeScale: 10, duration: 1500,
+    id: 'chain', name: 'Přestup tepla: řetěz vznícení', ground: 'dirt', time: 'den', timeScale: 10, duration: 1500,
     desc: 'Hoří dvě palety (~0,9 MW). Okolní věci dostávají tepelný tok podle vzdálenosti a každá sčítá svou dávku do vznícení podle materiálu: sláma chytne od ~8 kW/m² za sekundy, dřevo až nad 12 kW/m² za minuty, pneumatika až nad 17 kW/m². Co chytne, přidá vlastní teplo a zapálí další. Paleta ve 4,5 m zůstane pod prahem; plech sudu nehoří, ale ztratí lak a zčerná.',
     cams: [{ name: 'celek', pos: [5.5, 3.6, 6.5], target: [0, 0.9, 0] }, { name: 'hráč', pos: [3.6, 1.7, 5.2], target: [0, 0.8, 0] }, { name: 'shora', pos: [0.5, 9, 2.5], target: [0, 0.3, 0] }],
     build(ctx) {

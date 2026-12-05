@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "haystack",
  "name": "Hořící stoh slámy",
- "group": "Materiály",
+ "group": "Velké požáry",
  "desc": "Stoh 36 velkých balíků (~4,8 × 3,6 × 2,7 m). Ultrarychlý růst t², vrchol ~12 MW. Hustý bílo-žlutý kouř (vlhkost), obrovské množství uhlíků.",
  "time": "soumrak",
  "timeScale": 4,

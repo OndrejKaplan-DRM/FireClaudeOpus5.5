@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "leak",
  "name": "Prostřelený sud: hořící pramínek",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Otvor 9 mm půl metru pod hladinou: vytéká 0,12 l/s (Torricelli). Vše, co vyteče, shoří → ~4,6 MW na pruhu ~8 × 0,6 m, plameny ~2,4 m, černý kouř. Benzín vzplane po celé délce za pár sekund, nafta se rozhořívá pomalu od zdroje zapálení.",
  "time": "den",
  "timeScale": 4,

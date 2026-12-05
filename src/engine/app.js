@@ -14,6 +14,9 @@ import { setTextureSize } from '../assets/textures.js';
 import { fbm1 } from './rng.js';
 import { FireAudio } from '../audio/fireAudio.js';
 
+/** Strop denní adaptace jasu plamene (D-039, D-054): 6,5 → 9 (28. 11.) → 10,5 (Ondřej 5. 12.: „nepatrně přidej“, +15 %). */
+const DAY_FLAME_K = 10.5;
+
 export class App {
   constructor(canvas, q = {}) {
     this.canvas = canvas;
@@ -53,7 +56,7 @@ export class App {
     this.audio = new FireAudio();
     this.fx.env = this.env;
     this.objects = []; this.disposables = []; this.flora = [];
-    this.timeScale = 1; this.dayFlameK = 9; this.paused = false; this.t = 0; this.wind = 0; this.windDir = 0; this.o2 = 1;
+    this.timeScale = 1; this.dayFlameK = DAY_FLAME_K; this.paused = false; this.t = 0; this.wind = 0; this.windDir = 0; this.o2 = 1;
     this.flameKey = 140; // γ 0,45 v plameni: chladnější místa tmavší, klíč vyrovná střed (iterace 4) this.lodOverride = null; this.wire = false;
     this.controlsVals = {};
     this.mode = 'scenario';
@@ -281,6 +284,14 @@ export class App {
       const m = 'Grafika nestíhá ani na T0. Zkus šetrný režim (Ovládání → Šetrný režim, nebo #safe na konci adresy).';
       dlog(m); this.onMessage(m);
     }
+  }
+
+  /** Co právě běží na pozadí (přepnutí kvality): text pro HUD, prázdný = nic. Uživatel vidí, proč obraz chvíli stojí. */
+  busyText() {
+    const j = this.fx.atlasJob;
+    if (this.compiling) return `překládám shadery pro ${this.tier.name.split(' ·')[0]}…`;
+    if (j && !j.done) return `peču flipbooky ${Math.round(j.progress * 100)} %`;
+    return '';
   }
 
   stats() {

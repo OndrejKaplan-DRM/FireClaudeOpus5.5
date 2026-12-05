@@ -14,6 +14,7 @@ import { fbm2 } from '../assets/textures.js';
 import { PRE, FLAMEK, sharedUniforms, GLSL_COMMON } from '../fx/shared.js';
 import { forestDetail } from './forestDetail.js';
 import { fmtW, fireRows } from './rows.js';
+import { applyGroups } from './groups.js';
 import { ITER6_FIRST, ITER6_LIQUIDS, ITER6_BLAST, ITER6_SPREAD } from './iter6.js';
 import { ITER7_GUNS, ITER7_CHAIN, ITER7_INCEND, ITER7_AFTER, ITER7_SPECIAL } from './iter7.js';
 
@@ -35,7 +36,7 @@ function table(ctx, w = 1.2, d = 0.7) {
 const BASE = [
   // ---------------------------------------------------------------------------------------------- jiskra
   {
-    id: 'spark', group: 'Zážeh', name: 'Jiskra (broušení oceli)', ground: 'concrete', time: 'noc',
+    id: 'spark', name: 'Jiskra (broušení oceli)', ground: 'concrete', time: 'noc',
     desc: 'Úhlová bruska na nosníku IPE 160. Ocelové jiskry ~1 800 K chladnou zářením za desetiny sekundy, odráží se od země a občas se rozprsknou (oxidace uhlíku).',
     cams: [{ name: 'detail', pos: [1.1, 1.05, 1.5], target: [-0.35, 0.5, 0.25] }, { name: 'z boku', pos: [-0.6, 0.8, 2.6], target: [-0.9, 0.35, 0.6] }],
     build(ctx) {
@@ -71,7 +72,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- svíčka
   {
-    id: 'candle', group: 'Zážeh', name: 'Plamen svíčky', ground: 'dirt', time: 'noc',
+    id: 'candle', name: 'Plamen svíčky', ground: 'dirt', time: 'noc',
     desc: 'Parafínová svíčka ~80 W. Modrá zóna u knotu, žlutý sazový plamen, pulzace ~14 Hz. Ve vichru zhasne a vypustí bílý dým parafínu.',
     cams: [{ name: 'detail', pos: [0.18, 0.16, 0.26], target: [0, 0.1, 0] }, { name: 'stůl', pos: [0.6, 0.45, 0.8], target: [0, 0.05, 0] }],
     build(ctx) {
@@ -98,7 +99,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- louč
   {
-    id: 'torch', group: 'Zážeh', name: 'Louč', ground: 'dirt', time: 'noc',
+    id: 'torch', name: 'Louč', ground: 'dirt', time: 'noc',
     desc: 'Smolná louč ~4 kW: oranžový plamen 30–40 cm, tmavší kouř z pryskyřice, odlétající uhlíky.',
     cams: [{ name: 'detail', pos: [0.9, 0.9, 1.2], target: [0, 0.65, 0] }, { name: 'hráč', pos: [1.6, 1.7, 2.2], target: [0, 0.7, 0] }],
     build(ctx) {
@@ -111,7 +112,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- ohýnek
   {
-    id: 'smallFire', group: 'Ohně', name: 'Ohýnek', ground: 'grass', time: 'soumrak',
+    id: 'smallFire', name: 'Ohýnek', ground: 'grass', time: 'soumrak',
     desc: 'Malé ohniště z klestí ~15 kW. Plamen ~40 cm, slabý šedavý kouř.',
     cams: [{ name: 'u ohně', pos: [1.1, 0.8, 1.3], target: [0, 0.2, 0] }, { name: 'hráč', pos: [2.4, 1.7, 2.6], target: [0, 0.2, 0] }],
     build(ctx) {
@@ -123,7 +124,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- táborák
   {
-    id: 'campfire', group: 'Ohně', name: 'Oheň (táborák)', ground: 'grass', time: 'soumrak',
+    id: 'campfire', name: 'Oheň (táborák)', ground: 'grass', time: 'soumrak',
     desc: 'Týpí z polen ~200 kW. Plamen ~1,2 m, pulzace 1,7 Hz, jiskry a uhlíky stoupají v oblaku.',
     cams: [{ name: 'u ohně', pos: [2.6, 1.6, 3.0], target: [0, 0.7, 0] }, { name: 'hráč', pos: [4, 1.7, 4.5], target: [0, 0.8, 0] }, { name: 'shora', pos: [0.5, 7, 1.5], target: [0, 0.5, 0] }],
     build(ctx) {
@@ -135,7 +136,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- velká hranice
   {
-    id: 'bonfire', group: 'Ohně', name: 'Požár (velká hranice)', ground: 'dirt', time: 'noc',
+    id: 'bonfire', name: 'Požár (velká hranice)', ground: 'dirt', time: 'noc',
     desc: 'Hranice ~3 MW, plamen ~3,3 m, silné stoupání uhlíků, výrazný horký vzduch.',
     cams: [{ name: 'celek', pos: [7, 3, 8], target: [0, 2, 0] }, { name: 'hráč', pos: [6, 1.7, 6], target: [0, 1.6, 0] }],
     build(ctx) {
@@ -147,7 +148,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- stoh slámy
   {
-    id: 'haystack', group: 'Materiály', name: 'Hořící stoh slámy', ground: 'dryGrass', time: 'soumrak', timeScale: 4, duration: 1500,
+    id: 'haystack', name: 'Hořící stoh slámy', ground: 'dryGrass', time: 'soumrak', timeScale: 4, duration: 1500,
     desc: 'Stoh 36 velkých balíků (~4,8 × 3,6 × 2,7 m). Ultrarychlý růst t², vrchol ~12 MW. Hustý bílo-žlutý kouř (vlhkost), obrovské množství uhlíků.',
     cams: [{ name: 'celek', pos: [16, 6, 18], target: [0, 3, 0] }, { name: 'hráč', pos: [12, 1.7, 9], target: [0, 2.5, 0] }],
     build(ctx) {
@@ -165,7 +166,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- pneumatiky
   {
-    id: 'tires', group: 'Materiály', name: 'Hořící pneumatiky', ground: 'dirt', time: 'den', timeScale: 3, duration: 1200,
+    id: 'tires', name: 'Hořící pneumatiky', ground: 'dirt', time: 'den', timeScale: 3, duration: 1200,
     desc: 'Hromada 5 pneumatik. Pryž (SBR) má výtěžek sazí ~0,13 kg/kg → neprůhledný černý sloup s hnědavým dehtovým okrajem; tavenina vytváří hořící louži.',
     cams: [{ name: 'celek', pos: [7, 3, 9], target: [0, 3, 0] }, { name: 'sloup', pos: [18, 6, 22], target: [0, 8, 0] }],
     build(ctx) {
@@ -179,7 +180,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- nafta
   {
-    id: 'diesel', group: 'Kapaliny', name: 'Rozlitá nafta 20 l', ground: 'concrete', time: 'soumrak', duration: 90,
+    id: 'diesel', name: 'Rozlitá nafta 20 l', ground: 'concrete', time: 'soumrak', duration: 90,
     desc: 'Tenká vrstva 1,5 mm na betonu: D ≈ 4,1 m, Q ≈ 13 MW, plamen ~6 m, hoří ~1 min. Plamen se po zapálení šíří po hladině.',
     cams: [{ name: 'celek', pos: [10, 3.5, 12], target: [0, 3, 0] }, { name: 'hráč', pos: [7, 1.7, 7], target: [0, 2.2, 0] }],
     build(ctx) {
@@ -198,7 +199,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- auto
   {
-    id: 'car', group: 'Velké požáry', name: 'Požár auta', ground: 'asphalt', time: 'soumrak', timeScale: 20, duration: 2400,
+    id: 'car', name: 'Požár auta', ground: 'asphalt', time: 'soumrak', timeScale: 20, duration: 2400,
     desc: 'Osobní auto: začíná v motorovém prostoru, po ~4 min praskají skla a hoří kabina, později pneumatiky a unikající palivo. Vrchol ~5 MW kolem 10. minuty.',
     cams: [{ name: 'celek', pos: [8, 3.5, 9], target: [0, 1.6, 0] }, { name: 'hráč', pos: [6, 1.7, 4], target: [0, 1.3, 0] }],
     build(ctx) {
@@ -223,7 +224,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- sud s benzínem
   {
-    id: 'barrel', group: 'Exploze', name: 'Výbuch sudu s benzínem', ground: 'dirt', time: 'soumrak', duration: 40, loop: true,
+    id: 'barrel', name: 'Výbuch sudu s benzínem', ground: 'dirt', time: 'soumrak', duration: 40, loop: true,
     desc: 'Zahřívaný sud praskne (~6 s) → ohnivá koule CCPS (25 kg zapojeného paliva: D ≈ 17 m, 1,3 s), sud odletí nahoru, hořící louže a cákance. Tlaková vlna je slabá – benzín ve volném sudu nedetonuje (D-008).',
     cams: [{ name: 'celek', pos: [24, 6, 28], target: [0, 6, 0] }, { name: 'hráč', pos: [16, 1.7, 14], target: [0, 4, 0] }],
     controls: [{ id: 'film', label: 'Filmový výbuch (umělecký)', type: 'check', value: false }],
@@ -261,7 +262,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- acetylen
   {
-    id: 'acetylene', group: 'Exploze', name: 'Výbuch směsi acetylen + kyslík (sáček)', ground: 'grass', time: 'soumrak', duration: 12, loop: true,
+    id: 'acetylene', name: 'Výbuch směsi acetylen + kyslík (sáček)', ground: 'grass', time: 'soumrak', duration: 12, loop: true,
     desc: '50 l PE sáček se stechiometrickou směsí C₂H₂ + O₂ (≈ 15 g C₂H₂). Detonace → modrobílý záblesk ~3 000 K, téměř bez sazí, ostrá tlaková vlna.',
     cams: [{ name: 'celek', pos: [5, 2, 6], target: [0, 0.6, 0] }, { name: 'hráč', pos: [9, 1.7, 9], target: [0, 0.6, 0] }],
     build(ctx) {
@@ -281,7 +282,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- granát
   {
-    id: 'grenade', group: 'Exploze', name: 'Výbuch granátu', ground: 'dirt', time: 'den', duration: 12, loop: true,
+    id: 'grenade', name: 'Výbuch granátu', ground: 'dirt', time: 'den', duration: 12, loop: true,
     desc: 'Ruční granát typu M67: 180 g Composition B (≈ 0,24 kg TNT). Krátký záblesk, černý kouř (výbušnina s nedostatkem kyslíku), prach a střepiny ~2 km/s.',
     cams: [{ name: 'celek', pos: [6, 2.2, 7], target: [0, 0.6, 0] }, { name: 'hráč', pos: [12, 1.7, 10], target: [0, 0.6, 0] }],
     build(ctx) {
@@ -302,7 +303,7 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- 1 t TNT
   {
-    id: 'tnt', group: 'Exploze', name: 'Exploze 1 t TNT', ground: 'dryGrass', time: 'den', duration: 60, loop: true,
+    id: 'tnt', name: 'Exploze 1 t TNT', ground: 'dryGrass', time: 'den', duration: 60, loop: true,
     desc: '1 000 kg TNT v sudu na zemi. Ohnivá koule ~25 m (0,5 s), rázová vlna (kondenzace a prach), stoupající černý mrak (TNT má nedostatek kyslíku → saze), kráter.',
     cams: [{ name: '160 m', pos: [130, 8, 95], target: [0, 50, 0] }, { name: '400 m', pos: [330, 25, 230], target: [0, 60, 0] }, { name: 'blízko (60 m)', pos: [50, 4, 35], target: [0, 12, 0] }],
     build(ctx) {
@@ -322,28 +323,28 @@ const BASE = [
   },
   // ---------------------------------------------------------------------------------------------- les
   {
-    id: 'forest', group: 'Velké požáry', name: 'Lesní požár', ground: 'forest', time: 'soumrak', timeScale: 30, wind: 2, startT: 900, duration: 3600,
+    id: 'forest', name: 'Lesní požár', ground: 'forest', time: 'soumrak', timeScale: 30, wind: 2, startT: 900, duration: 3600,
     desc: 'Borový les 260 × 260 m. Šíření po zemi (hrabanka) podle Andersonovy elipsy; kde Byramova intenzita překročí práh Van Wagnera, požár přechází do korun.',
     cams: [{ name: 'nad lesem', pos: [-95, 45, 95], target: [-45, 0, 0] }, { name: 'v lese', pos: [-12, 1.7, 22], target: [-45, 5, 0] }, { name: 'daleko', pos: [-200, 90, 260], target: [0, 10, 0] }],
     build(ctx) { return landscapeFire(ctx, { kind: 'pine', size: 260, cell: 5, fuel: 'forestLitter', crown: true, density: 1, seed: 71 }); },
   },
   // ---------------------------------------------------------------------------------------------- křoví
   {
-    id: 'brush', group: 'Velké požáry', name: 'Hoření suchého křoví', ground: 'dryGrass', time: 'den', timeScale: 6, wind: 2, startT: 150, duration: 1500,
+    id: 'brush', name: 'Hoření suchého křoví', ground: 'dryGrass', time: 'den', timeScale: 6, wind: 2, startT: 150, duration: 1500,
     desc: 'Suché křoví a tráva 160 × 160 m. Rychlé šíření (~10 m/min ve větru), plameny 2–4 m, šedobílý kouř.',
     cams: [{ name: 'nad plochou', pos: [-60, 22, 55], target: [-30, 0, 0] }, { name: 'hráč', pos: [-15, 1.7, 14], target: [-35, 2, 0] }],
     build(ctx) { return landscapeFire(ctx, { kind: 'bush', size: 160, cell: 3, fuel: 'brush', crown: false, density: 2.2, seed: 81 }); },
   },
   // ---------------------------------------------------------------------------------------------- dům
   {
-    id: 'house', group: 'Velké požáry', name: 'Požár domu', ground: 'grass', time: 'noc', timeScale: 15, duration: 2400,
+    id: 'house', name: 'Požár domu', ground: 'grass', time: 'noc', timeScale: 15, duration: 2400,
     desc: 'Požár začne v obýváku, flashover podle Thomase, pak ventilací řízené hoření (Kawagoe) s plameny z oken a černým kouřem; přeskok do kuchyně a prohoření střechy.',
     cams: [{ name: 'průčelí', pos: [12, 4, 16], target: [0, 3, 0] }, { name: 'hráč', pos: [8, 1.7, 11], target: [0, 2.5, 0] }, { name: 'celek', pos: [26, 12, 26], target: [0, 4, 0] }],
     build(ctx) { return houseFire(ctx); },
   },
   // ---------------------------------------------------------------------------------------------- laboratoř
   {
-    id: 'lab', group: 'Laboratoř', name: 'Parametrický plamen', ground: 'concrete', time: 'noc',
+    id: 'lab', name: 'Parametrický plamen', ground: 'concrete', time: 'noc',
     desc: 'Volný plamen pro ladění enginu: zvol palivo, výkon a průměr – výška, náklon, barva a kouř se spočítají.',
     cams: [{ name: 'celek', pos: [6, 3, 7], target: [0, 1.5, 0] }],
     controls: [
@@ -358,7 +359,7 @@ const BASE = [
   },
 ];
 
-// Iterace 6: nové use casy se vkládají na svá místa v seznamu (pořadí skupin = pořadí prvního výskytu).
+// Iterace 6–7 skládaly seznam vkládáním; skupiny a konečné pořadí určuje od 2026-12-05 scenarios/groups.js.
 const insertAfter = (arr, id, items) => { arr.splice(arr.findIndex((s) => s.id === id) + 1, 0, ...items); };
 export const SCENARIOS = [...ITER6_FIRST, ...BASE];
 insertAfter(SCENARIOS, 'tires', ITER6_SPREAD);
@@ -373,6 +374,7 @@ insertAfter(SCENARIOS, 'tires', [i7('thermite')]);
 insertAfter(SCENARIOS, 'leak', [i7('trail'), i7('molotov'), i7('flamethrower')]);
 insertAfter(SCENARIOS, 'acetyleneCyl', [i7('dust'), i7('fireworks'), ...ITER7_CHAIN]);
 insertAfter(SCENARIOS, 'tnt', [...ITER7_GUNS, ...ITER7_AFTER]);
+applyGroups(SCENARIOS); // skupiny a pořadí: scenarios/groups.js
 
 // =====================================================================================================
 /** Krajinný požár: porost, mapa paliva, časy příchodu (Dijkstra), bazén zdrojů pro hořící buňky. */

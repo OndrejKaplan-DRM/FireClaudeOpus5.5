@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "candle",
  "name": "Plamen svíčky",
- "group": "Zážeh",
+ "group": "Zážeh a malé plameny",
  "desc": "Parafínová svíčka ~80 W. Modrá zóna u knotu, žlutý sazový plamen, pulzace ~14 Hz. Ve vichru zhasne a vypustí bílý dým parafínu.",
  "time": "noc",
  "timeScale": 1,

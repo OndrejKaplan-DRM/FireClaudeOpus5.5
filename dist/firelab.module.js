@@ -8884,6 +8884,31 @@ function fireRows(src, label = "") {
   ];
 }
 
+// src/scenarios/groups.js
+var GROUPS = [
+  ["Z\xE1\u017Eeh a mal\xE9 plameny", ["lighter", "spark", "candle", "torch"]],
+  ["Ohn\u011B ze d\u0159eva", ["smallFire", "campfire", "bonfire", "whirl"]],
+  ["Ho\u0159lav\xE9 kapaliny a plyny", ["diesel", "dieselBarrel", "leak", "trail", "molotov", "flamethrower", "jetFire"]],
+  ["Pevn\xE9 materi\xE1ly a kovy", ["tires", "thermite"]],
+  ["Velk\xE9 po\u017E\xE1ry", ["car", "house", "haystack", "forest", "brush"]],
+  ["\u0160\xED\u0159en\xED a uzav\u0159en\xFD prostor", ["chain", "flashover"]],
+  ["Ha\u0161en\xED a n\xE1sledky", ["extinguish", "aftermath"]],
+  ["V\xFDbuchy plyn\u016F, par a prachu", ["barrel", "acetylene", "acetyleneCyl", "dust"]],
+  ["Trhaviny a pyrotechnika", ["grenade", "tnt", "chainBlast", "fireworks"]],
+  ["Zbran\u011B", ["pistol", "machineGun", "cannon"]],
+  ["Laborato\u0159", ["lab", "blastLab"]]
+];
+function applyGroups(list) {
+  const pos = /* @__PURE__ */ new Map();
+  GROUPS.forEach(([g2, ids], gi) => ids.forEach((id, i) => pos.set(id, { g: g2, k: gi * 100 + i })));
+  const missing = list.filter((s) => !pos.has(s.id)).map((s) => s.id);
+  const extra = [...pos.keys()].filter((id) => !list.some((s) => s.id === id));
+  if (missing.length || extra.length) throw new Error(`scenarios/groups.js: bez skupiny ${missing.join(", ") || "\u2013"}; neexistuje ${extra.join(", ") || "\u2013"}`);
+  for (const s of list) s.group = pos.get(s.id).g;
+  list.sort((a, b) => pos.get(a.id).k - pos.get(b.id).k);
+  return list;
+}
+
 // src/scenarios/iter6.js
 import * as THREE24 from "three";
 var V2 = (x, y, z) => new THREE24.Vector3(x, y, z);
@@ -8906,7 +8931,6 @@ var ITER6_FIRST = [
   // ---------------------------------------------------------------------------------------------- zapalovač
   {
     id: "lighter",
-    group: "Z\xE1\u017Eeh",
     name: "Zapalova\u010D: jiskra \u2192 plamen",
     ground: "dirt",
     time: "noc",
@@ -8961,7 +8985,6 @@ var ITER6_LIQUIDS = [
   // ---------------------------------------------------------------------------------------------- hořící sud s naftou
   {
     id: "dieselBarrel",
-    group: "Kapaliny",
     name: "Ho\u0159\xEDc\xED sud s naftou",
     ground: "concrete",
     time: "den",
@@ -9000,7 +9023,6 @@ var ITER6_LIQUIDS = [
   // ---------------------------------------------------------------------------------------------- prostřelený sud
   {
     id: "leak",
-    group: "Kapaliny",
     name: "Prost\u0159elen\xFD sud: ho\u0159\xEDc\xED pram\xEDnek",
     ground: "concrete",
     time: "den",
@@ -9082,7 +9104,6 @@ var ITER6_BLAST = [
   // ---------------------------------------------------------------------------------------------- acetylenová láhev
   {
     id: "acetyleneCyl",
-    group: "Exploze",
     name: "V\xFDbuch acetylenov\xE9 lahve (v po\u017E\xE1ru)",
     ground: "dirt",
     time: "soumrak",
@@ -9206,7 +9227,6 @@ var ITER6_BLAST = [
   // ---------------------------------------------------------------------------------------------- obecný výbuch
   {
     id: "blastLab",
-    group: "Laborato\u0159",
     name: "Obecn\xFD v\xFDbuch (n\xE1lo\u017E \u2192 v\u0161e)",
     ground: "dryGrass",
     time: "den",
@@ -9246,7 +9266,6 @@ var ITER6_SPREAD = [
   // ---------------------------------------------------------------------------------------------- řetěz vznícení
   {
     id: "chain",
-    group: "\u0160\xED\u0159en\xED",
     name: "P\u0159estup tepla: \u0159et\u011Bz vzn\xEDcen\xED",
     ground: "dirt",
     time: "den",
@@ -9546,7 +9565,6 @@ var wdir = (obj, v) => v.clone().applyQuaternion(obj.quaternion).normalize();
 var ITER7_GUNS = [
   {
     id: "pistol",
-    group: "Zbran\u011B",
     name: "V\xFDst\u0159el z pistole 9 mm",
     ground: "concrete",
     time: "soumrak",
@@ -9585,7 +9603,6 @@ var ITER7_GUNS = [
   },
   {
     id: "machineGun",
-    group: "Zbran\u011B",
     name: "Kulomet: d\xE1vky a \u017Ehnouc\xED hlave\u0148",
     ground: "dirt",
     time: "soumrak",
@@ -9647,7 +9664,6 @@ var ITER7_GUNS = [
   },
   {
     id: "cannon",
-    group: "Zbran\u011B",
     name: "V\xFDst\u0159el z d\u011Bla a dopad gran\xE1tu",
     ground: "dryGrass",
     time: "den",
@@ -9713,7 +9729,6 @@ var ITER7_GUNS = [
 var ITER7_CHAIN = [
   {
     id: "chainBlast",
-    group: "Exploze",
     name: "\u0158et\u011Bzov\xE1 exploze: sklad munice",
     ground: "dirt",
     time: "den",
@@ -9797,7 +9812,6 @@ var ITER7_CHAIN = [
 var ITER7_INCEND = [
   {
     id: "molotov",
-    group: "Kapaliny",
     name: "Z\xE1paln\xE1 l\xE1hev",
     ground: "concrete",
     time: "soumrak",
@@ -9858,7 +9872,6 @@ var ITER7_INCEND = [
   },
   {
     id: "flamethrower",
-    group: "Kapaliny",
     name: "Plamenomet",
     ground: "dirt",
     time: "soumrak",
@@ -9963,7 +9976,6 @@ var ITER7_INCEND = [
   },
   {
     id: "jetFire",
-    group: "Z\xE1\u017Eeh",
     name: "Tryskov\xFD plamen: ho\u0159\xE1k \u2192 utr\u017Een\xFD ventil",
     ground: "concrete",
     time: "noc",
@@ -10006,7 +10018,6 @@ var ITER7_INCEND = [
   },
   {
     id: "trail",
-    group: "Kapaliny",
     name: "Ho\u0159\xEDc\xED stopa k sudu",
     ground: "concrete",
     time: "soumrak",
@@ -10079,7 +10090,6 @@ var EX_FUELS = { "palety (A)": "A", "nafta (B)": "B", "benz\xEDn (B)": "B", "ho\
 var ITER7_AFTER = [
   {
     id: "extinguish",
-    group: "Ha\u0161en\xED",
     name: "Ha\u0161en\xED: hasivo \xD7 co ho\u0159\xED",
     ground: "concrete",
     time: "soumrak",
@@ -10161,7 +10171,6 @@ var ITER7_AFTER = [
   },
   {
     id: "aftermath",
-    group: "N\xE1sledky",
     name: "N\xE1sledky: saze na zdi, sklo, hlin\xEDk",
     ground: "concrete",
     time: "den",
@@ -10267,7 +10276,6 @@ var ITER7_AFTER = [
   },
   {
     id: "flashover",
-    group: "N\xE1sledky",
     name: "M\xEDstnost: celkov\xE9 vzplanut\xED a plameny z okna",
     ground: "dirt",
     time: "soumrak",
@@ -10365,7 +10373,6 @@ var STAR = { red: 1, green: 2, blue: 3, yellow: 4, purple: 5, white: 6 };
 var ITER7_SPECIAL = [
   {
     id: "dust",
-    group: "Exploze",
     name: "V\xFDbuch prachu (mouka)",
     ground: "concrete",
     time: "soumrak",
@@ -10413,7 +10420,6 @@ var ITER7_SPECIAL = [
   },
   {
     id: "fireworks",
-    group: "Exploze",
     name: "Oh\u0148ostroj: kulov\xE1 puma",
     ground: "grass",
     time: "noc",
@@ -10476,7 +10482,6 @@ var ITER7_SPECIAL = [
   },
   {
     id: "thermite",
-    group: "Materi\xE1ly",
     name: "Kovy: termit a ho\u0159\u010D\xEDk",
     ground: "concrete",
     time: "soumrak",
@@ -10547,7 +10552,6 @@ var ITER7_SPECIAL = [
   },
   {
     id: "whirl",
-    group: "Ohn\u011B",
     name: "Ohniv\xFD v\xEDr",
     ground: "dryGrass",
     time: "soumrak",
@@ -10632,7 +10636,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- jiskra
   {
     id: "spark",
-    group: "Z\xE1\u017Eeh",
     name: "Jiskra (brou\u0161en\xED oceli)",
     ground: "concrete",
     time: "noc",
@@ -10681,7 +10684,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- svíčka
   {
     id: "candle",
-    group: "Z\xE1\u017Eeh",
     name: "Plamen sv\xED\u010Dky",
     ground: "dirt",
     time: "noc",
@@ -10740,7 +10742,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- louč
   {
     id: "torch",
-    group: "Z\xE1\u017Eeh",
     name: "Lou\u010D",
     ground: "dirt",
     time: "noc",
@@ -10760,7 +10761,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- ohýnek
   {
     id: "smallFire",
-    group: "Ohn\u011B",
     name: "Oh\xFDnek",
     ground: "grass",
     time: "soumrak",
@@ -10779,7 +10779,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- táborák
   {
     id: "campfire",
-    group: "Ohn\u011B",
     name: "Ohe\u0148 (t\xE1bor\xE1k)",
     ground: "grass",
     time: "soumrak",
@@ -10798,7 +10797,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- velká hranice
   {
     id: "bonfire",
-    group: "Ohn\u011B",
     name: "Po\u017E\xE1r (velk\xE1 hranice)",
     ground: "dirt",
     time: "noc",
@@ -10817,7 +10815,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- stoh slámy
   {
     id: "haystack",
-    group: "Materi\xE1ly",
     name: "Ho\u0159\xEDc\xED stoh sl\xE1my",
     ground: "dryGrass",
     time: "soumrak",
@@ -10845,7 +10842,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- pneumatiky
   {
     id: "tires",
-    group: "Materi\xE1ly",
     name: "Ho\u0159\xEDc\xED pneumatiky",
     ground: "dirt",
     time: "den",
@@ -10869,7 +10865,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- nafta
   {
     id: "diesel",
-    group: "Kapaliny",
     name: "Rozlit\xE1 nafta 20 l",
     ground: "concrete",
     time: "soumrak",
@@ -10899,7 +10894,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- auto
   {
     id: "car",
-    group: "Velk\xE9 po\u017E\xE1ry",
     name: "Po\u017E\xE1r auta",
     ground: "asphalt",
     time: "soumrak",
@@ -10936,7 +10930,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- sud s benzínem
   {
     id: "barrel",
-    group: "Exploze",
     name: "V\xFDbuch sudu s benz\xEDnem",
     ground: "dirt",
     time: "soumrak",
@@ -11002,7 +10995,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- acetylen
   {
     id: "acetylene",
-    group: "Exploze",
     name: "V\xFDbuch sm\u011Bsi acetylen + kysl\xEDk (s\xE1\u010Dek)",
     ground: "grass",
     time: "soumrak",
@@ -11031,7 +11023,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- granát
   {
     id: "grenade",
-    group: "Exploze",
     name: "V\xFDbuch gran\xE1tu",
     ground: "dirt",
     time: "den",
@@ -11062,7 +11053,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- 1 t TNT
   {
     id: "tnt",
-    group: "Exploze",
     name: "Exploze 1 t TNT",
     ground: "dryGrass",
     time: "den",
@@ -11090,7 +11080,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- les
   {
     id: "forest",
-    group: "Velk\xE9 po\u017E\xE1ry",
     name: "Lesn\xED po\u017E\xE1r",
     ground: "forest",
     time: "soumrak",
@@ -11107,7 +11096,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- křoví
   {
     id: "brush",
-    group: "Velk\xE9 po\u017E\xE1ry",
     name: "Ho\u0159en\xED such\xE9ho k\u0159ov\xED",
     ground: "dryGrass",
     time: "den",
@@ -11124,7 +11112,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- dům
   {
     id: "house",
-    group: "Velk\xE9 po\u017E\xE1ry",
     name: "Po\u017E\xE1r domu",
     ground: "grass",
     time: "noc",
@@ -11139,7 +11126,6 @@ var BASE = [
   // ---------------------------------------------------------------------------------------------- laboratoř
   {
     id: "lab",
-    group: "Laborato\u0159",
     name: "Parametrick\xFD plamen",
     ground: "concrete",
     time: "noc",
@@ -11173,6 +11159,7 @@ insertAfter(SCENARIOS, "tires", [i7("thermite")]);
 insertAfter(SCENARIOS, "leak", [i7("trail"), i7("molotov"), i7("flamethrower")]);
 insertAfter(SCENARIOS, "acetyleneCyl", [i7("dust"), i7("fireworks"), ...ITER7_CHAIN]);
 insertAfter(SCENARIOS, "tnt", [...ITER7_GUNS, ...ITER7_AFTER]);
+applyGroups(SCENARIOS);
 function landscapeFire(ctx, o) {
   const { size, cell } = o, nx = Math.round(size / cell), ny = nx;
   const r = mulberry32(o.seed), f2 = fbm2(o.seed, 3, 5);

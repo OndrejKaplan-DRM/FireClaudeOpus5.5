@@ -433,3 +433,16 @@ hořlavé materiály. Oheň, který se šíří podle hořlavosti materiálu …
 - Falešné poplachy auditu (opraví se ve skillu, ne tady): ořez dt (`dt = Math.min(raw, 0.1)` v `App.loop`), hlavičkový
   komentář s ukázkou v `src/index.js`.
 - Zbylý dluh do iterace 8 nebo později: viz `TODO.md` → Standardy.
+
+### D-059 · 2026-12-05 · Skupiny scénářů, denní jas, hlášení čekání (odpovědi Ondřeje po ověření D-057 na HD 520)
+- Ondřej 5. 12.: plameny a kouř na T0 vidí; přepnutí na T1 bez bliknutí, jen se chvíli čeká → D-057 na HD 520 ověřená.
+- Skupiny: jediný zdroj `src/scenarios/groups.js` (skupina i pořadí), pole `group` ve scénářích zrušeno; scénář bez
+  skupiny shodí start hned (ne tichá díra). 11 skupin: Zážeh a malé plameny · Ohně ze dřeva · Hořlavé kapaliny a plyny ·
+  Pevné materiály a kovy · **Velké požáry** (auto, dům, stoh, les + křoví; volba 5a) · Šíření a uzavřený prostor ·
+  Hašení a následky · Výbuchy plynů, par a prachu · Trhaviny a pyrotechnika · Zbraně · Laboratoř.
+  Převod starých scénářů na jeden popis (`fireSpec`) zůstává v iteraci 8.
+- Denní strop jasu `DAY_FLAME_K` 9 → 10,5 (volba 3c „nepatrně přidej“; v noci beze změny, `lumRef` netknutý).
+- `App.busyText()`: HUD ukazuje „překládám shadery pro T1…“ / „peču flipbooky NN %“ – čekání po přepnutí kvality je
+  vidět (volba 2a „jen pomalé – čeká se“).
+- Pořadí iterace 8 (volba 4 → c + a): nejdřív vzhled (vektory pohybu ve flipboocích, směrové osvětlení kouře), s ním
+  ověření na hardwaru a pět hrdinských scénářů; stavebnice scény potom.

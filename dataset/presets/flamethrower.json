@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "flamethrower",
  "name": "Plamenomet",
- "group": "Kapaliny",
+ "group": "Hořlavé kapaliny a plyny",
  "desc": "Tryska vrhá 1,5 l/s zahuštěného benzínu rychlostí 30 m/s na 16 m. Ve vzduchu shoří asi třetina (hořící povrch proudu), zbytek dopadne a hoří na zemi a na cíli – proto je plamenomet zbraň proti úkrytům, ne proti prostoru. Potenciální výkon 50 MW; po třech sekundách zbude hořící pás a hustý černý kouř.",
  "time": "soumrak",
  "timeScale": 1,

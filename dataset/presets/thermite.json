@@ -2,7 +2,7 @@
  "format": "firelab-preset/1",
  "id": "thermite",
  "name": "Kovy: termit a hořčík",
- "group": "Materiály",
+ "group": "Pevné materiály a kovy",
  "desc": "Termit (oxid železitý + hliník) nepotřebuje vzduch: 4 MJ/kg, ~2 500 °C, žádný plamen – jen oslnivá sprška jisker a tekuté železo, které proteče květináčem a propálí ocelovou desku. Zapaluje se hořčíkovou páskou. Hořčík hoří bíle při ~3 100 °C a voda ho neuhasí: rozloží se na vodík a požár vybuchne (ve 30. sekundě kbelík vody).",
  "time": "soumrak",
  "timeScale": 1,
