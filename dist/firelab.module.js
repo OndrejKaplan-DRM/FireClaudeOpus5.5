@@ -3862,7 +3862,7 @@ function fireSpec(s) {
     case "room": {
       const [fw, fd] = s.floor ?? [4, 3.5], H = s.H ?? 2.6, [ow, oh] = s.opening ?? [1.2, 1.4], Af = fw * fd;
       const Ao = ow * oh, AT = 2 * (Af + fw * H + fd * H) - Ao, c2 = compartment({ Ao, Ho: oh, AT });
-      const f2 = FUELS[s.fuel ?? "houseContents"] || FUELS.woodDry, load = s.load ?? 25;
+      const load = s.load ?? 25;
       const E = load * Af * 175e5, Qfuel = (s.hrrpua ?? 25e4) * Af;
       const alpha = T2_ALPHA[s.growth ?? "fast"], tFo = Math.sqrt(c2.Qfo / alpha), Qpeak = Math.max(Qfuel, c2.Qfo);
       const Qin = Math.min(Qpeak, c2.Qmax), Qext = Math.max(0, Qpeak - c2.Qmax);
@@ -6066,6 +6066,12 @@ var FireAudio = class {
       this.master.connect(this.comp);
       this.comp.connect(this.lim);
       this.lim.connect(this.ctx.destination);
+      this._vis = () => {
+        if (!this.ctx) return;
+        if (document.hidden) this.ctx.suspend();
+        else if (this.on) this.ctx.resume();
+      };
+      document.addEventListener("visibilitychange", this._vis);
     }
     this.ctx.resume();
     this.on = true;
@@ -6074,6 +6080,15 @@ var FireAudio = class {
   disable() {
     this.on = false;
     if (this.ctx) this.ctx.suspend();
+  }
+  /** Úplný úklid (řízený konec aplikace): hlasy, posluchač, kontext. */
+  dispose() {
+    this.clear();
+    this.on = false;
+    if (this._vis) document.removeEventListener("visibilitychange", this._vis);
+    this.ctx?.close?.();
+    this.ctx = null;
+    this._vis = null;
   }
   clear() {
     if (!this.ctx) return;
@@ -10291,8 +10306,8 @@ var ITER7_AFTER = [
       gp.position.set(0, wy, zf - 0.12);
       ctx.add(gp);
       const sp = fireSpec({ kind: "room", floor: [dim.w, dim.d], H: dim.H, opening: dim.win, load: 25 }), rm = sp.room;
-      const seat = fx.addSource({ pos: V4(-0.9, 0.78, -1.1), fuel: "houseContents", seed: 3, volume: true, D: 0.9, end: Infinity, Q: (t) => t < rm.tFo ? sp.Q(t) : 0, L: (q) => Math.max(0.08, Math.min(dim.H - 0.9, 0.235 * Math.pow(q / 1e3, 0.4) - 0.9)) });
-      const full = fx.addSource({ pos: V4(0, 0.08, 0), fuel: "houseContents", seed: 4, volume: true, D: 3, footprint: { type: "rect", w: dim.w - 0.5, d: dim.d - 0.5 }, start: rm.tFo, end: Infinity, Q: (t) => Math.min(rm.Qin, sp.Q(t + rm.tFo)) * Math.min(1, t / 6), L: () => dim.H - 0.25, mult: { smoke: 0.3 } });
+      fx.addSource({ pos: V4(-0.9, 0.78, -1.1), fuel: "houseContents", seed: 3, volume: true, D: 0.9, end: Infinity, Q: (t) => t < rm.tFo ? sp.Q(t) : 0, L: (q) => Math.max(0.08, Math.min(dim.H - 0.9, 0.235 * Math.pow(q / 1e3, 0.4) - 0.9)) });
+      fx.addSource({ pos: V4(0, 0.08, 0), fuel: "houseContents", seed: 4, volume: true, D: 3, footprint: { type: "rect", w: dim.w - 0.5, d: dim.d - 0.5 }, start: rm.tFo, end: Infinity, Q: (t) => Math.min(rm.Qin, sp.Q(t + rm.tFo)) * Math.min(1, t / 6), L: () => dim.H - 0.25, mult: { smoke: 0.3 } });
       const win = fx.addSource({
         pos: V4(0, dim.sill + 0.55, zf + 0.22),
         fuel: "houseContents",
@@ -10490,7 +10505,8 @@ var ITER7_SPECIAL = [
       ctx.add(pot);
       const ud = pot.userData, u = ud.char;
       const sp = fireSpec({ kind: "metal", fuel: "thermite", mass: 1 }), mg = fireSpec({ kind: "metal", fuel: "magnesium", mass: 0.4, duration: 45 });
-      const t0 = 4, rib = fx.addSource({ pos: V4(0, ud.top.y + 0.03, 0), fuel: "magnesium", seed: 2, Q: 900, D: 0.02, start: 1.5, end: t0 + 0.5, T: 3200, mult: { smoke: 1, sparks: 3 } });
+      const t0 = 4;
+      fx.addSource({ pos: V4(0, ud.top.y + 0.03, 0), fuel: "magnesium", seed: 2, Q: 900, D: 0.02, start: 1.5, end: t0 + 0.5, T: 3200, mult: { smoke: 1, sparks: 3 } });
       const th = fx.addSource({ pos: V4(0, ud.top.y, 0), seed: 3, volume: true, ...sourceOptions(sp), start: t0, end: t0 + sp.duration, label: "termit" });
       const pud = meltPuddle({ lod: ctx.lod, R: 0.25, seed: 9 });
       pud.position.set(0.02, 4e-3, 0.02);
@@ -10948,7 +10964,7 @@ var BASE = [
     build(ctx) {
       const b = barrel({ lod: ctx.lod });
       ctx.add(b);
-      const pre = ctx.fx.addSource({ pos: V5(0.3, 0.01, 0.2), fuel: "gasoline", Q: 4e5, D: 0.7, end: 6, volume: true, seed: 40 });
+      ctx.fx.addSource({ pos: V5(0.3, 0.01, 0.2), fuel: "gasoline", Q: 4e5, D: 0.7, end: 6, volume: true, seed: 40 });
       const M = 25, fb = bleveFireball(M), film = () => ctx.controls.film;
       const Wburst = 0.05;
       let boom2 = false;

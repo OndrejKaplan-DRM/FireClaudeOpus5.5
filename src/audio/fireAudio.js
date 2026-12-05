@@ -131,10 +131,19 @@ export class FireAudio {
       // omezovač za kompresorem: rány mají náběh 4 ms, kompresor (3 ms) je nechytí celé → bez něj ořez
       this.lim = this.ctx.createDynamicsCompressor(); this.lim.threshold.value = -2; this.lim.knee.value = 0; this.lim.ratio.value = 20; this.lim.attack.value = 0.001; this.lim.release.value = 0.1;
       this.master.connect(this.comp); this.comp.connect(this.lim); this.lim.connect(this.ctx.destination);
+      // smyčky hučení a praskání (loop = true) by ve skryté kartě hrály dál – rAF tam stojí, zvuk ne (D5)
+      this._vis = () => { if (!this.ctx) return; if (document.hidden) this.ctx.suspend(); else if (this.on) this.ctx.resume(); };
+      document.addEventListener('visibilitychange', this._vis);
     }
     this.ctx.resume(); this.on = true; return true;
   }
   disable() { this.on = false; if (this.ctx) this.ctx.suspend(); }
+  /** Úplný úklid (řízený konec aplikace): hlasy, posluchač, kontext. */
+  dispose() {
+    this.clear(); this.on = false;
+    if (this._vis) document.removeEventListener('visibilitychange', this._vis);
+    this.ctx?.close?.(); this.ctx = null; this._vis = null;
+  }
   clear() { if (!this.ctx) return; const at = this.ctx.currentTime; for (const v of this.voices.values()) v.stop(at); this.voices.clear(); }
   /** Každý snímek: posluchač = kamera, hlasy nejbližších ohňů, nové výbuchy a lupnutí (fx.audioEvents). */
   update(fx, camera) {

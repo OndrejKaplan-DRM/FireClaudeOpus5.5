@@ -217,7 +217,7 @@ export function atlasPreviewCanvas(raw) {
   const W = raw.width, H = raw.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); const src = raw.getContext('2d').getImageData(0, 0, W, H), dst = g.createImageData(W, H);
   for (let i = 0; i < W * H; i++) {
-    const x = i % W, R = src.data[i * 4] / 255, G = src.data[i * 4 + 1] / 255, B = src.data[i * 4 + 2] / 255;
+    const x = i % W, R = src.data[i * 4] / 255, G = src.data[i * 4 + 1] / 255;
     let r, gg, b;
     if (x < W / 2) { const t = G; r = R * 255; gg = R * (60 + 170 * t); b = R * (10 + 120 * t * t); }
     else { const k = 30 + 200 * G; r = k * R + 18 * (1 - R); gg = k * R + 18 * (1 - R); b = k * R + 22 * (1 - R); }

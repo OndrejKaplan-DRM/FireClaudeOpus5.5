@@ -5,7 +5,6 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { texSet } from './assets/textures.js';
 import { tris } from './assets/geo.js';
 import { atlasToCanvas, atlasPreviewCanvas, bakeAtlas, bakeAtlasSingleDraw } from './fx/bake.js';
-window.__fireBake = { bakeAtlas, bakeAtlasSingleDraw }; // diagnostika a testy (tools/diag-gpucost.mjs, test-nogl.mjs)
 import { FUELS, EXPLOSIVES } from './physics/fuels.js';
 import { WIND_CLASSES } from './physics/wind.js';
 import { TIERS } from './engine/tiers.js';
@@ -56,7 +55,6 @@ function fatal(kind, e) {
     if (act === 'go') { l.classList.remove('fatal'); l.classList.add('gone'); }
   };
 }
-window.__fireFatal = fatal;
 let app;
 try { app = new App(canvas, q); } catch (e) { fatal('start', e); throw e; }
 // Ztráta kontextu za běhu: zastavit kreslení, říct to. Po obnovení pokračovat BEZ načítání stránky (dřív reload → riziko
@@ -64,6 +62,7 @@ try { app = new App(canvas, q); } catch (e) { fatal('start', e); throw e; }
 // → šetrný režim a hlášení s protokolem (D-057).
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
+  if (app.stopped) return; // vlastní řízený konec (App.quit), ne porucha
   const n = recordLoss();
   dlog(`KONTEXT ZTRACEN (${n}. za 2 min)${e.statusMessage ? ': ' + e.statusMessage : ''}; stupeň ${app.tier.name}, atlas ${app.fx.atlasJob?.done ? 'hotový' : 'rozpracovaný ' + Math.round((app.fx.atlasJob?.progress || 0) * 100) + ' %'}`);
   app._pausedBeforeLoss = app.paused; app.paused = true; app.contextLost = true;
@@ -78,6 +77,11 @@ canvas.addEventListener('webglcontextrestored', () => {
   if (n < 2) { loaderEl.classList.remove('fatal'); loaderEl.classList.add('gone'); } else fatal('safe');
   app.onMessage(n >= 2 ? 'Grafika obnovena v šetrném režimu (opakovaná ztráta kontextu).' : 'Grafika obnovena, flipbooky se pečou znovu.');
 });
+app.onQuit = () => {
+  loaderEl.classList.remove('gone', 'fatal'); loaderEl.classList.add('fatal');
+  loaderEl.innerHTML = '<div class="box"><h3>FireLab ukončen</h3><p>Smyčka stojí, zvuk, scéna i grafický kontext jsou uvolněné.</p><p><button data-a="again">Spustit znovu</button></p></div>';
+  loaderEl.onclick = (ev) => { if (ev.target?.dataset?.a === 'again') location.reload(); };
+};
 if (q.wind) app.setWind(+q.wind);
 if (q.o2) app.setO2(+q.o2);
 if (q.time) app.timeOverride = q.time;
@@ -136,6 +140,7 @@ window.__fire = {
   textures() { const out = {}; for (const n of ['bark', 'woodEnd', 'woodPlank', 'rubber', 'metalRed', 'metalBlue', 'metalOlive', 'carPaint', 'steel', 'straw', 'plaster', 'brick', 'roof', 'needles', 'leaves', 'stone', 'tnt', 'acetylene']) { const t = texSet(n); out[n] = t.map.userData.canvas?.toDataURL('image/png'); if (t.normalMap) out[n + '_normal'] = t.normalMap.userData.canvas?.toDataURL('image/png'); } return out; },
   atlas() { const raw = atlasToCanvas(app.renderer, app.fx.atlasRT); return { raw: raw.toDataURL('image/png'), preview: atlasPreviewCanvas(raw).toDataURL('image/png'), meta: app.fx.atlasRT.texture.userData }; },
   db() { return { FUELS, EXPLOSIVES, WIND_CLASSES, TIERS }; },
-  diag: () => diagText(), DIAG,
+  diag: () => diagText(), DIAG, fatal, ui, quit: () => app.quit(),
+  bake: { bakeAtlas, bakeAtlasSingleDraw }, // diagnostika a testy (tools/diag-gpucost.mjs, test-nogl.mjs)
   ready: false,
 };

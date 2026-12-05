@@ -13,8 +13,8 @@ import { FUELS } from '../physics/fuels.js';
 import { MATERIALS } from '../physics/materials.js';
 import { fireSpec, sourceOptions, explosionSpec, liquidSpread, jetFlameLength } from '../physics/spec.js';
 import { fluxEffect, stepGlass, masonryLook } from '../physics/heat.js';
-import { GUNS, muzzleSpec, stepBarrelTemp } from '../physics/gun.js';
-import { AGENTS, fireClass, agentEffect, waterDemand } from '../physics/suppress.js';
+import { muzzleSpec, stepBarrelTemp } from '../physics/gun.js';
+import { AGENTS, agentEffect, waterDemand } from '../physics/suppress.js';
 import { sympathetic } from '../physics/sim.js';
 import { blastSummary } from '../physics/blast.js';
 import { mulberry32 } from '../engine/rng.js';
@@ -411,8 +411,8 @@ export const ITER7_AFTER = [
       const sofa = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.8), new THREE.MeshStandardMaterial({ color: 0x5b4a3a, roughness: 0.95 })); sofa.position.set(-0.9, 0.41, -1.1); ctx.add(sofa);
       const gp = P3.glassPane({ w: dim.win[0] - 0.1, h: dim.win[1] - 0.1, seed: 2 }); gp.position.set(0, wy, zf - 0.12); ctx.add(gp);
       const sp = fireSpec({ kind: 'room', floor: [dim.w, dim.d], H: dim.H, opening: dim.win, load: 25 }), rm = sp.room;
-      const seat = fx.addSource({ pos: V(-0.9, 0.78, -1.1), fuel: 'houseContents', seed: 3, volume: true, D: 0.9, end: Infinity, Q: (t) => (t < rm.tFo ? sp.Q(t) : 0), L: (q) => Math.max(0.08, Math.min(dim.H - 0.9, 0.235 * Math.pow(q / 1000, 0.4) - 0.9)) });
-      const full = fx.addSource({ pos: V(0, 0.08, 0), fuel: 'houseContents', seed: 4, volume: true, D: 3, footprint: { type: 'rect', w: dim.w - 0.5, d: dim.d - 0.5 }, start: rm.tFo, end: Infinity, Q: (t) => Math.min(rm.Qin, sp.Q(t + rm.tFo)) * Math.min(1, t / 6), L: () => dim.H - 0.25, mult: { smoke: 0.3 } });
+      fx.addSource({ pos: V(-0.9, 0.78, -1.1), fuel: 'houseContents', seed: 3, volume: true, D: 0.9, end: Infinity, Q: (t) => (t < rm.tFo ? sp.Q(t) : 0), L: (q) => Math.max(0.08, Math.min(dim.H - 0.9, 0.235 * Math.pow(q / 1000, 0.4) - 0.9)) });
+      fx.addSource({ pos: V(0, 0.08, 0), fuel: 'houseContents', seed: 4, volume: true, D: 3, footprint: { type: 'rect', w: dim.w - 0.5, d: dim.d - 0.5 }, start: rm.tFo, end: Infinity, Q: (t) => Math.min(rm.Qin, sp.Q(t + rm.tFo)) * Math.min(1, t / 6), L: () => dim.H - 0.25, mult: { smoke: 0.3 } });
       const win = fx.addSource({ pos: V(0, dim.sill + 0.55, zf + 0.22), fuel: 'houseContents', seed: 5, volume: true, D: 1.1, footprint: { type: 'rect', w: dim.win[0] - 0.15, d: 0.35 }, start: rm.tFo + 2, end: Infinity, shapeK: 1.3,
         Q: (t) => (rm.Qext + 0.25 * rm.Qin) * Math.min(1, t / 5) * (sp.Q(t + rm.tFo + 2) / sp.Qpeak), L: () => rm.zf + dim.win[1] * 0.6, mult: { smoke: 1.8 } });
       const soot = fx.addWallSoot({ pos: V(0, top + 1.55, zf), axis: 'z', sign: 1, w: 4.4, h: 3.1, fire: [2.2, 0], b0: 0.6, Lf: rm.zf, seed: 8 });
@@ -527,7 +527,7 @@ export const ITER7_SPECIAL = [
     build(ctx) {
       const fx = ctx.fx, r = mulberry32(4), pot = P3.thermitePot({ lod: ctx.lod }); ctx.add(pot); const ud = pot.userData, u = ud.char;
       const sp = fireSpec({ kind: 'metal', fuel: 'thermite', mass: 1 }), mg = fireSpec({ kind: 'metal', fuel: 'magnesium', mass: 0.4, duration: 45 });
-      const t0 = 4, rib = fx.addSource({ pos: V(0, ud.top.y + 0.03, 0), fuel: 'magnesium', seed: 2, Q: 900, D: 0.02, start: 1.5, end: t0 + 0.5, T: 3200, mult: { smoke: 1, sparks: 3 } });
+      const t0 = 4; fx.addSource({ pos: V(0, ud.top.y + 0.03, 0), fuel: 'magnesium', seed: 2, Q: 900, D: 0.02, start: 1.5, end: t0 + 0.5, T: 3200, mult: { smoke: 1, sparks: 3 } });
       const th = fx.addSource({ pos: V(0, ud.top.y, 0), seed: 3, volume: true, ...sourceOptions(sp), start: t0, end: t0 + sp.duration, label: 'termit' });
       const pud = P3.meltPuddle({ lod: ctx.lod, R: 0.25, seed: 9 }); pud.position.set(0.02, 0.004, 0.02); ctx.add(pud); pud.userData.mat.color.setRGB(0.25, 0.22, 0.2); pud.userData.mat.metalness = 0.8; pud.userData.mat.roughness = 0.5;
       const pile = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.06, 12), new THREE.MeshStandardMaterial({ color: 0xb9bcc0, roughness: 0.4, metalness: 0.9 })); pile.position.set(0.9, 0.03, 0.1); ctx.add(pile);

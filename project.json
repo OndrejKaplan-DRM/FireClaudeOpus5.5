@@ -37,11 +37,12 @@
   },
   "std": {
     "stage": "S2",
-    "std_version": "1.0.0",
+    "std_version": "1.2.0",
     "dist_committed": "dist/firelab.module.js je knihovna pro xEngine (git submodul) a dist/index.html se otevírá dvojklikem; obojí se vždy přestaví z src/ příkazem npm run build",
     "src_dirs": [
       "src"
-    ]
+    ],
+    "type": "app"
   },
   "url": "https://claude.ai/artifact/ALsY87Cfm3Sd3U4eQVJMak"
 }

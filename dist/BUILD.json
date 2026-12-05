@@ -1,0 +1,18 @@
+{
+  "name": "FireLab",
+  "version": "0.1.0",
+  "commit": "e2c9d74",
+  "branch": "standardy",
+  "date": "2026-12-05 21:41 UTC",
+  "url": "https://claude.ai/artifact/ALsY87Cfm3Sd3U4eQVJMak",
+  "files": {
+    "index.html": {
+      "bytes": 1048548,
+      "sha256": "a7882e3fef95b1707edb30ef33c605ca0f23fd33a787792bb44776e18c5a1850"
+    },
+    "firelab.module.js": {
+      "bytes": 531765,
+      "sha256": "0cef7138f9193beb5acf6417afe56e113da1db2476192e3f9bdf8a9bccb20000"
+    }
+  }
+}

@@ -12,7 +12,7 @@ for (const tier of [0, 1]) {
     const px = new Uint8Array(4);
     const sync = () => { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
     const time = (fn, n = 1) => { sync(); const t0 = performance.now(); for (let i = 0; i < n; i++) fn(); sync(); return (performance.now() - t0) / n; };
-    const { bakeAtlas, bakeAtlasSingleDraw } = window.__fireBake || {};
+    const { bakeAtlas, bakeAtlasSingleDraw } = window.__fire.bake || {};
     F.ff(1);
     const frame = time(() => F.renderOnce(), 5);
     const o = { res: a.tier.flipbookRes, steps: a.tier.bakeSteps };

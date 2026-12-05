@@ -35,13 +35,16 @@ async function zipStore(name, blob) {
   const end = new DataView(new ArrayBuffer(22)); [[0, 0x06054b50, 4], [8, 1, 2], [10, 1, 2], [12, 46 + fn.length, 4], [16, 30 + fn.length + data.length, 4]].forEach(([o, v, n]) => (n === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true)));
   return new Blob([lh, fn, data, ch, fn, end], { type: 'application/zip' });
 }
+// údaje o sestavení vkládá tools/build.mjs (esbuild define __BUILD__); bez buildu (testy modulů) náhradní hodnoty
+const BUILD = typeof __BUILD__ !== 'undefined' ? __BUILD__ : { version: '?', date: '?', commit: '?', branch: '', url: '' };
+let uiRef = null; // UI pro hlášky z download() (bez globální proměnné, C4)
 async function download(name, data) {
   let blob = data instanceof Blob ? data : dataURLtoBlob(data);
   if (SANDBOX) {
     const dl = window.claude?.use ? await window.claude.use('downloads') : null;
-    if (!dl) { window.__fireUI?.toast('Ukládání souborů tu není dostupné – použij dist/index.html z repozitáře.'); return; }
+    if (!dl) { uiRef?.toast('Ukládání souborů tu není dostupné – použij dist/index.html z repozitáře.'); return; }
     if (name.endsWith('.glb')) { blob = await zipStore(name, blob); name = name.replace(/\.glb$/, '.zip'); }
-    try { await dl.save({ filename: name, data: blob }); } catch (e) { if (e?.code !== 'declined') window.__fireUI?.toast('Uložení se nepovedlo: ' + (e?.code || e?.message)); }
+    try { await dl.save({ filename: name, data: blob }); } catch (e) { if (e?.code !== 'declined') uiRef?.toast('Uložení se nepovedlo: ' + (e?.code || e?.message)); }
     return;
   }
   const a = document.createElement('a'); a.download = name; a.href = URL.createObjectURL(blob);
@@ -51,7 +54,7 @@ async function download(name, data) {
 const EVENT_NAMES = { ignite: 'vznícení', reignite: 'znovu vzplálo', burnout: 'vyhořelo', explode: 'VÝBUCH', extinguished: 'uhašeno', crack: 'sklo prasklo', fallout: 'sklo vypadlo', melt: 'taví se', melted: 'roztaveno' };
 export class UI {
   constructor(app) {
-    this.app = app; this.tab = 'fyzika'; this.hist = []; window.__fireUI = this;
+    this.app = app; this.tab = 'fyzika'; this.hist = []; uiRef = this;
     this.build();
     app.onMessage = (m) => this.toast(m);
     app.onScenario = () => this.refresh();
@@ -221,6 +224,7 @@ export class UI {
         ['Zahozené částice (limit)', st.dropped, ''],
       ]));
       p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: (e) => copyDiag(e.target) }, 'Kopírovat protokol grafiky'), ' ', h('span', { class: 'note' }, `GPU: ${a.gpu || '?'}`)));
+      p.append(h('div', { class: 'note' }, `O aplikaci: FireLab ${BUILD.version} · sestaveno ${BUILD.date} z ${BUILD.commit}${BUILD.branch ? ' (' + BUILD.branch + ')' : ''} · oficiální adresa ${BUILD.url}`));
       if (a.scn?.tiers && a.mode !== 'asset') p.append(h('h5', {}, 'Tři cesty tohoto scénáře'), this.rowsTable(a.scn.tiers.map((x, i) => [['Levná', 'Střední', 'Drahá'][i] + (Math.floor(a.tierId / 2) === i ? ' ◀ teď' : ''), x.replace(/^T\d–T\d: /, ''), x.slice(0, 5)])));
     } else if (this.tab === 'ovládání') {
       if (!full) return;
@@ -239,6 +243,8 @@ export class UI {
       p.append(range('Denní jas plamene (strop adaptace)', 0, 16, 0.5, a.dayFlameK, (v) => (a.dayFlameK = v), (v) => '×' + (1 + v).toFixed(1)));
       p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { a.setSafe(!a.safe); this.refresh(); this.renderPane(true); } }, a.safe ? 'Vypnout šetrný režim' : 'Šetrný režim (slabá grafika)'),
         ' ', h('span', { class: 'note' }, 'T0 s polovičním rozlišením a menším atlasem flipbooků. Zapne se sám, když se grafika dvakrát po sobě resetuje.')));
+      p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => a.quit() }, 'Ukončit FireLab'),
+        ' ', h('span', { class: 'note' }, 'Zastaví simulaci a uvolní zvuk i grafiku (karta pak nezatěžuje GPU). Znovu: Spustit znovu.')));
       if (a.scn?.controls) {
         p.append(h('h4', {}, 'Parametry scénáře'));
         for (const c of a.scn.controls) {

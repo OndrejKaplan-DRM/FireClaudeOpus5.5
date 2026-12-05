@@ -9,11 +9,10 @@ import * as B from '../assets/big.js';
 import { makeMaterial } from '../assets/textures.js';
 import { FUELS } from '../physics/fuels.js';
 import { MATERIALS } from '../physics/materials.js';
-import { fireSpec, sourceOptions, explosionSpec, torricelli, drainHead } from '../physics/spec.js';
-import { timeToIgnition, fluxEffect, sheetLook } from '../physics/heat.js';
+import { fireSpec, sourceOptions, explosionSpec, drainHead } from '../physics/spec.js';
+import { timeToIgnition, fluxEffect } from '../physics/heat.js';
 import { blastSummary } from '../physics/blast.js';
 import { mulberry32 } from '../engine/rng.js';
-import { PRE } from '../fx/shared.js';
 import { fireRows, fmtW } from './rows.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

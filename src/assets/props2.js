@@ -1,7 +1,7 @@
 // Rekvizity iterace 6 (rozšíření palety): zapalovač, sud bez víka s kapalinou, pramínek paliva a rozteklý pruh,
 // tlaková láhev (acetylen) a její úlomky, paleta, bedna. Vše procedurálně z kódu, LOD 0–4, hořlavé kusy s applyChar.
 import * as THREE from 'three';
-import { segs, lathe, tube, mesh, noise3, displace, mergeByMaterial } from './geo.js';
+import { segs, lathe, mesh, noise3, displace, mergeByMaterial } from './geo.js';
 import { makeMaterial } from './textures.js';
 import { applyChar } from '../fx/char.js';
 import { mulberry32 } from '../engine/rng.js';

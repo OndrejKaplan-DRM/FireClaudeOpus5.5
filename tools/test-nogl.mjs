@@ -91,7 +91,7 @@ async function openRaw(q) { // bez čekání na hotovou přípravu (ztráta upro
 { // 5) atlas po buňkách = atlas jedním kreslením (bit po bitu), bake nikdy jedním obřím kreslením
   const { browser, page } = await open({ q: 'tier=0&scn=campfire', vp: { width: 900, height: 600 } });
   const r = await page.evaluate(() => {
-    const { bakeAtlas, bakeAtlasSingleDraw } = window.__fireBake, ren = window.__fire.app.renderer;
+    const { bakeAtlas, bakeAtlasSingleDraw } = window.__fire.bake, ren = window.__fire.app.renderer;
     const read = (rt) => { const b = new Uint8Array(rt.width * rt.height * 4); ren.readRenderTargetPixels(rt, 0, 0, rt.width, rt.height, b); return b; };
     ren.info.reset(); const calls0 = ren.info.render.calls;
     const A = bakeAtlas(ren, { res: 24, steps: 10 }); const callsTiled = ren.info.render.calls - calls0;
@@ -102,6 +102,20 @@ async function openRaw(q) { // bez čekání na hotovou přípravu (ztráta upro
     return { diff, max, n: a.length, callsTiled, mean: sum / a.length };
   });
   check(r.diff === 0 && r.callsTiled >= 128 && r.mean > 1, `atlas po buňkách vs. jedním kreslením: ${r.diff} rozdílných hodnot z ${r.n} (max ${r.max}), kreslení ${r.callsTiled}`);
+  await browser.close();
+}
+{ // 6) řízený konec (D3): smyčka stojí, kontext uvolněn, žádné hlášení o poruše, obrazovka Spustit znovu
+  const { browser, page, errs } = await open({ q: 'scn=campfire', vp: { width: 900, height: 600 }, loop: true });
+  await page.waitForTimeout(500);
+  const r = await page.evaluate(async () => {
+    const F = window.__fire; F.quit();
+    await new Promise((res) => setTimeout(res, 600));
+    const t = F.app.t; await new Promise((res) => setTimeout(res, 400));
+    const l = document.getElementById('loader');
+    return { stopped: F.app.stopped, frozen: F.app.t === t, lost: F.app.renderer.getContext().isContextLost(), text: l.innerText, again: !!l.querySelector('button[data-a="again"]'), log: F.DIAG.lines.filter((x) => /KONTEXT ZTRACEN|ukončeno/.test(x)) };
+  });
+  const ok = r.stopped && r.frozen && r.lost && /ukončen/.test(r.text) && r.again && !r.log.some((x) => /KONTEXT ZTRACEN/.test(x)) && !errs.some((e) => /PAGEERROR/.test(e));
+  check(ok, `řízený konec: smyčka ${r.frozen ? 'stojí' : 'BĚŽÍ'}, kontext ${r.lost ? 'uvolněn' : 'DRŽÍ'}, obrazovka ${r.again ? 'Spustit znovu' : 'CHYBÍ'}, hlášení poruchy ${r.log.some((x) => /KONTEXT ZTRACEN/.test(x)) ? 'ANO (chyba)' : 'ne'}`);
   await browser.close();
 }
 console.log(fail ? `\n${fail} chyb` : '\nstart bez grafiky, ztráty kontextu, diagnostika a šetrný režim ošetřeny');

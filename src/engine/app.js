@@ -107,6 +107,23 @@ export class App {
     return r.compileAsync(this.scene, this.camera).then(() => end('přeloženy'), (e) => end('chyba ' + (e?.message || e))).finally(() => clearTimeout(timer));
   }
 
+  /**
+   * Řízený konec (standard D3): zastavit smyčku, uvolnit zvuk, rozpracovaný bake, scénu a grafický kontext.
+   * Znovu se spouští načtením stránky (obrazovka „Spustit znovu“ v main.js přes onQuit).
+   */
+  quit() {
+    if (this.stopped) return;
+    this.stopped = true;
+    cancelAnimationFrame(this._raf);
+    this.audio?.dispose();
+    if (this.fx.atlasJob && !this.fx.atlasJob.done) this.fx.atlasJob.dispose();
+    this.clearScene();
+    this.renderer.dispose();
+    this.renderer.forceContextLoss(); // grafická paměť hned zpět systému (slabé iGPU)
+    dlog('ukončeno: smyčka zastavena, zvuk, scéna a grafický kontext uvolněny');
+    this.onQuit?.();
+  }
+
   /** Po obnovení grafického kontextu: three.js prostředky obnoví samo, obsah render targetů (atlas, historie) ne. */
   onContextRestored() {
     this.contextLost = false; this.compiling = false;
@@ -248,7 +265,8 @@ export class App {
   loop() {
     let frames = 0;
     const tick = () => {
-      requestAnimationFrame(tick);
+      if (this.stopped) return;
+      this._raf = requestAnimationFrame(tick);
       if (this.contextLost) return; // grafický kontext je pryč – nekreslit, čeká se na obnovení (main.js)
       const raw = this.clock.getDelta(), dt = Math.min(raw, 0.1);
       const t0 = performance.now();

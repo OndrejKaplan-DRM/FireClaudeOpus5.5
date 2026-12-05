@@ -161,7 +161,7 @@ export function fireSpec(s) {
       // místnost s jedním otvorem: růst t², celkové vzplanutí (flashover), pak hoření řízené větráním; co se dovnitř nevejde, hoří venku
       const [fw, fd] = s.floor ?? [4, 3.5], H = s.H ?? 2.6, [ow, oh] = s.opening ?? [1.2, 1.4], Af = fw * fd;
       const Ao = ow * oh, AT = 2 * (Af + fw * H + fd * H) - Ao, c = C.compartment({ Ao, Ho: oh, AT });
-      const f = FUELS[s.fuel ?? 'houseContents'] || FUELS.woodDry, load = s.load ?? 25;           // požární zatížení [kg dřeva na m²] ★3
+      const load = s.load ?? 25;           // požární zatížení [kg dřeva na m²] ★3
       const E = load * Af * 17.5e6, Qfuel = (s.hrrpua ?? 250e3) * Af;                              // 250 kW/m² podlahy (byt) ★3
       const alpha = C.T2_ALPHA[s.growth ?? 'fast'], tFo = Math.sqrt(c.Qfo / alpha), Qpeak = Math.max(Qfuel, c.Qfo);
       const Qin = Math.min(Qpeak, c.Qmax), Qext = Math.max(0, Qpeak - c.Qmax);

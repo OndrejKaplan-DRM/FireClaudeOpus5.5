@@ -1,7 +1,8 @@
 {
- "std_version": "1.0.0",
- "date": "2026-12-05T20:35",
+ "std_version": "1.2.0",
+ "date": "2026-12-05T22:45",
  "stage": "S2",
+ "eslint": true,
  "results": {
   "A1": {
    "f": 1.0,
@@ -47,10 +48,11 @@
    }
   },
   "B2": {
-   "f": 0.065,
+   "f": 0.247,
    "values": {
-    "max_fn_lines": 239,
-    "fns_over_soft": 12
+    "max_fn_lines": 208,
+    "fns_over_soft": 10,
+    "complex_per_kloc": 2.12
    }
   },
   "B3": {
@@ -68,7 +70,8 @@
   "B5": {
    "f": 1.0,
    "values": {
-    "commented_blocks": 0
+    "commented_blocks": 0,
+    "unused_symbols": 5
    }
   },
   "C1": {
@@ -92,9 +95,9 @@
    }
   },
   "C4": {
-   "f": 0.75,
+   "f": 1.0,
    "values": {
-    "globals": 4
+    "globals": 1
    }
   },
   "C5": {
@@ -104,9 +107,9 @@
    }
   },
   "D1": {
-   "f": 0.0,
+   "f": 0.333,
    "values": {
-    "unreleased_kinds": 3
+    "unreleased_kinds": 2
    }
   },
   "D2": {
@@ -116,9 +119,9 @@
    }
   },
   "D3": {
-   "f": 0.0,
+   "f": 1.0,
    "values": {
-    "has_quit": 0
+    "has_quit": 1
    }
   },
   "D4": {
@@ -128,15 +131,15 @@
    }
   },
   "D5": {
-   "f": 0.5,
+   "f": 1.0,
    "values": {
-    "loop_hygiene_missing": 1
+    "loop_hygiene_missing": 0
    }
   },
   "E1": {
-   "f": 0.0,
+   "f": 0.5,
    "values": {
-    "panel_features": 1
+    "panel_features": 3
    }
   },
   "E2": {
@@ -188,7 +191,7 @@
    "values": {
     "entry_mb": 1.0,
     "dist_mb": 1.5,
-    "dist_files": 2
+    "dist_files": 3
    }
   },
   "F5": {
@@ -224,7 +227,7 @@
   "G5": {
    "f": 1.0,
    "values": {
-    "console_calls": 1
+    "console_calls": 3
    }
   },
   "H1": {
@@ -234,9 +237,9 @@
    }
   },
   "H2": {
-   "f": 0.0,
+   "f": 1.0,
    "values": {
-    "build_info": 0
+    "build_info": 1
    }
   },
   "H3": {
@@ -246,9 +249,9 @@
    }
   },
   "H4": {
-   "f": 0.0,
+   "f": 1.0,
    "values": {
-    "stats_fresh": 0
+    "stats_fresh": 1
    }
   },
   "H5": {
@@ -282,9 +285,9 @@
    }
   },
   "I5": {
-   "f": 0.0,
+   "f": 1.0,
    "values": {
-    "dist_integrity": 0
+    "dist_integrity": 1
    }
   },
   "J1": {
@@ -308,7 +311,7 @@
   "J4": {
    "f": 1.0,
    "values": {
-    "unsummarized": 0
+    "unsummarized": 1
    }
   },
   "J5": {

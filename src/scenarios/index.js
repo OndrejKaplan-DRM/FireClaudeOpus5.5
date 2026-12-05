@@ -11,7 +11,7 @@ import { bleveFireball, heFireball, blastSummary, gasTNT, gurneySphere } from '.
 import { arrivalTimes, headROS, byram, lengthToBreadth, crownInitiation } from '../physics/spread.js';
 import { mulberry32 } from '../engine/rng.js';
 import { fbm2 } from '../assets/textures.js';
-import { PRE, FLAMEK, sharedUniforms, GLSL_COMMON } from '../fx/shared.js';
+import { PRE, sharedUniforms, GLSL_COMMON } from '../fx/shared.js';
 import { forestDetail } from './forestDetail.js';
 import { fmtW, fireRows } from './rows.js';
 import { ITER6_FIRST, ITER6_LIQUIDS, ITER6_BLAST, ITER6_SPREAD } from './iter6.js';
@@ -229,7 +229,7 @@ const BASE = [
     controls: [{ id: 'film', label: 'Filmový výbuch (umělecký)', type: 'check', value: false }],
     build(ctx) {
       const b = P.barrel({ lod: ctx.lod }); ctx.add(b);
-      const pre = ctx.fx.addSource({ pos: V(0.3, 0.01, 0.2), fuel: 'gasoline', Q: 4e5, D: 0.7, end: 6, volume: true, seed: 40 });
+      ctx.fx.addSource({ pos: V(0.3, 0.01, 0.2), fuel: 'gasoline', Q: 4e5, D: 0.7, end: 6, volume: true, seed: 40 });
       const M = 25, fb = bleveFireball(M), film = () => ctx.controls.film;
       const Wburst = 0.05;
       let boom = false; const vel = V(0, 0, 0); let spin = 0;
