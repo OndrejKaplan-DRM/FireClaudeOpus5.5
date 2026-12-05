@@ -119,7 +119,7 @@ posuvníkem 50 g – 5 t.
 
 # Iterace 7 (2026-11-28): jádro bez grafiky, zbraně, hašení, následky na stavbě
 
-Celá analýza a kritika: `ANALYZA_2026-11-28.md`. Tady jen to, co se z modelu dá přímo použít.
+Celá analýza a kritika: `docs/ANALYZA_2026-11-28.md`. Tady jen to, co se z modelu dá přímo použít.
 
 ## 9. Simulace bez grafiky: `FireSim` a `ThermalBody` (physics/sim.js)
 

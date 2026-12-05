@@ -14,7 +14,7 @@ import { timeToIgnition, fluxEffect, sheetLook } from '../physics/heat.js';
 import { blastSummary } from '../physics/blast.js';
 import { mulberry32 } from '../engine/rng.js';
 import { PRE } from '../fx/shared.js';
-import { fireRows, fmtW } from './index.js';
+import { fireRows, fmtW } from './rows.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const kW = (q) => (q / 1000).toFixed(q < 10000 ? 1 : 0) + ' kW/m²';

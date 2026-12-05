@@ -1,0 +1,27 @@
+{
+  "name": "FireLab",
+  "version": "0.1.0",
+  "build_date": "2026-12-05T20:35",
+  "commit": "06676a4",
+  "commits": null,
+  "first_commit": null,
+  "last_commit": "2026-11-29T02:29:42+01:00",
+  "history_complete": false,
+  "sessions": 1,
+  "journal_entries": 9,
+  "minutes_logged": 0,
+  "tests": 7,
+  "ai": {
+    "tools": [
+      "Claude"
+    ],
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tokens": "neznámé"
+  },
+  "author": "Ondřej Kaplan",
+  "repo": "https://github.com/OndrejKaplan-DRM/FireClaudeOpus5.5",
+  "license": "CC0-1.0",
+  "note": "Údaje, které nejde zjistit (tokeny, přesný čas modelu), jsou \"neznámé\"; nic se neodhaduje."
+}

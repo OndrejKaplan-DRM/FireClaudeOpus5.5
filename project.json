@@ -1,0 +1,47 @@
+{
+  "name": "FireLab",
+  "id": "firelab",
+  "stage": "S2",
+  "author": "Ondřej Kaplan",
+  "repo": "https://github.com/OndrejKaplan-DRM/FireClaudeOpus5.5",
+  "distribution": "free",
+  "ai": {
+    "tools": [
+      "Claude"
+    ],
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tokens": "neznámé"
+  },
+  "env": {
+    "gpu_low": "Intel HD 520"
+  },
+  "profiles": {
+    "T0": {
+      "device": "Lenovo T460, Intel HD 520",
+      "note": "každý efekt musí mít cestu pro T0"
+    },
+    "T1": {},
+    "T2": {},
+    "T3": {
+      "device": "herní PC ČR ~35 000 Kč, RTX 4060 třída, 8 GB VRAM"
+    },
+    "T4": {
+      "device": "Ultra, RTX 4070–4080"
+    },
+    "T5": {
+      "device": "Kino, RTX 4090/5090"
+    },
+    "source": "src/engine/tiers.js (rozpočty částic, objemů a △ podle stupně)"
+  },
+  "std": {
+    "stage": "S2",
+    "std_version": "1.0.0",
+    "dist_committed": "dist/firelab.module.js je knihovna pro xEngine (git submodul) a dist/index.html se otevírá dvojklikem; obojí se vždy přestaví z src/ příkazem npm run build",
+    "src_dirs": [
+      "src"
+    ]
+  },
+  "url": "https://claude.ai/artifact/ALsY87Cfm3Sd3U4eQVJMak"
+}

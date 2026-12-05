@@ -2,9 +2,18 @@
 
 Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Vydáno do veřejného artefaktu 29. 11. 02:29 (verze `1795915774-5653`, souhlas Ondřeje – odpověď 1a). Iterace 1 viz git historie.
 
+## Standardy (sw-standardy, audit 2026-12-05, D-058)
+Etapa S2 splněna. Zbývá podle priority (`python3 STANDARDS/scripts/std.py check .`, report `.std/out/report.html`):
+- [ ] C2 Fyzikální konstanty opsané ve více souborech (293 K ve 4 souborech, 34 ručně psaných π a převodů stupňů) → `physics/constants.js`.
+- [ ] B2 Dlouhé funkce (`fx/world.js:328` 239 ř., `integrations/xengine/fire-system.js:75` 214 ř.).
+- [ ] D1 Posluchače a interval bez úklidu; `App.dispose()` pro hostitele, který FireLab vypíná.
+- [ ] C1 Úložiště v `engine/diag.js` bez schématu (jediné místo, malá priorita).
+- [ ] H2 Verze a commit vložit do `dist/` při buildu (esbuild `define`), ukázat v UI.
+- [ ] E1 Standardní panel (celá obrazovka, o aplikaci, konec) – rozhodnout, jestli ho FireLab jako laboratoř potřebuje.
+
 ## Bílé plátno na Intel HD 520 (hlášení 28. 11. 23:26, data 29. 11. 01:58) – opraveno, čeká na ověření
 - [x] Příčina: bake atlasu jedním kreslením (~140× snímek T0) → TDR ve Windows → ztráta kontextu; po obnově prázdný atlas
-      (žádné plameny), po přepnutí kvality druhý bake → bílé plátno. `HLASENI_2026-11-28_HD520.md` (rozuzlení), D-057.
+      (žádné plameny), po přepnutí kvality druhý bake → bílé plátno. `docs/HLASENI_2026-11-28_HD520.md` (rozuzlení), D-057.
 - [x] Bake po buňkách s fence (`AtlasBake`), atlas se nepeče znovu při stejném rozlišení, obnova kontextu bez načítání,
       `?diag=1`, `?safe=1` + tlačítko v Ovládání, shadery na pozadí, hlídač pomalé grafiky. `test:nogl` rozšířený (7 kontrol).
 - [ ] **Ondřej ověří na HD 520:** plameny a kouř na T0, přepnutí na T1 bez bliknutí obrazovky. Když ne → `?diag=1` a protokol.
@@ -21,7 +30,7 @@ Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Vydáno do veřejného
 - Pravidlo z D-057 platí i pro (c): nové předvýpočty na GPU jen po dlaždicích.
 
 ## Hotovo (iterace 7 – jádro bez grafiky, zbraně, hašení, následky; Ondřej 2026-11-28 19:46)
-- [x] Nezávislá kritika iterace 6 (15 nálezů, 11 opraveno) a dvakrát aliasy: `ANALYZA_2026-11-28.md`.
+- [x] Nezávislá kritika iterace 6 (15 nálezů, 11 opraveno) a dvakrát aliasy: `docs/ANALYZA_2026-11-28.md`.
 - [x] Jádro bez grafiky `physics/sim.js` (`ThermalBody`, `FireSim`), strop počtu ohňů, protokol událostí. D-049.
 - [x] Nové druhy `fireSpec` (tryska turbulentní, pruh, místnost, kov) a `explosionSpec` (prach, páry, pyrotechnika, film). D-050.
 - [x] Výstřely `physics/gun.js` + `fx/gun.js` (7 zbraní jednou funkcí). D-051.
@@ -50,7 +59,7 @@ Stav k 2026-11-29: **iterace 7 + oprava D-057 v `main`**. Vydáno do veřejného
 - [x] Scénáře: zapalovač, hořící sud s naftou, prostřelený sud s hořícím pramínkem, acetylenová láhev v požáru, řetěz
       vznícení, obecný výbuch. Rekvizity: zapalovač, sud bez víka, láhev a úlomky, paleta, bedna. D-044, D-045.
 - [x] xEngine: předvolby z popisu, `heatFluxFull`, `ignitionTimeAt`, návrh komponenty `flammable` (F-10). D-046.
-- [x] Dokumenty: `MODEL.md` (obecný model), `ANALYZA_2026-11-27.md` (5Why, konzilium, FAQ, mentální modely, ELI20).
+- [x] Dokumenty: `MODEL.md` (obecný model), `docs/ANALYZA_2026-11-27.md` (5Why, konzilium, FAQ, mentální modely, ELI20).
 
 ## Další iterace (Ondřej 2026-11-27 17:46)
 Paletu FireEngine rozšiřovat a zobecňovat: projít každý objekt, texturu, fyziku i průběh a přiblížit je realitě.

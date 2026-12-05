@@ -37,7 +37,7 @@ Hotovo z §4 a §5: zapálení mezi objekty (D-043), jeden popis ohně a obecný
 Přibylo 6 scénářů (celkem 24) a 5 assetů (23). Obecný model je popsaný v `MODEL.md`, paleta 42 fotek v `REFERENCE.md`.
 Z tabulek níže se tím změnily řádky označené **O** (opraveno) nebo **V** (ověřeno snímkem); ostatní čekají.
 
-## 1. Scénáře a jejich průběh (24 z iterací 1–6; 15 nových viz `ANALYZA_2026-11-28.md` §D)
+## 1. Scénáře a jejich průběh (24 z iterací 1–6; 15 nových viz `docs/ANALYZA_2026-11-28.md` §D)
 | Scénář | Dnes | Hlavní rozdíly proti realitě | Průběh k ověření (literatura) | Stav |
 |---|---|---|---|---|
 | spark (bruska) | ★3 | jiskry oceli se nevětví („hvězdičky“ uhlíku), chybí rozžhavený kov v místě řezu, odrazy od podlahy | barva podle slitiny, délka stop | — |

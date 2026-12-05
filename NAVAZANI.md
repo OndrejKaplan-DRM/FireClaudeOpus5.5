@@ -13,7 +13,7 @@
 
 ## Stav po opravě D-057 (2026-11-29 v noci)
 - Bílé plátno na HD 520 vyřešené v kódu: bake atlasu po buňkách (příčina: jedno obří kreslení → reset grafiky Windows),
-  obnova kontextu bez načítání, `?diag=1`, `?safe=1`, hlídač pomalé grafiky. Rozbor: `HLASENI_2026-11-28_HD520.md`
+  obnova kontextu bez načítání, `?diag=1`, `?safe=1`, hlídač pomalé grafiky. Rozbor: `docs/HLASENI_2026-11-28_HD520.md`
   (rozuzlení na konci), D-057. **Čeká na ověření u Ondřeje.**
 - **Artefakt vydán 2026-11-29 02:29 jako verze `1795915774-5653`** (iterace 7 + D-057; `main` 950fe52) s Ondřejovým souhlasem.
 - Ondřej 29. 11.: vydávat do veřejného artefaktu ano (1a); iterace 8 = a + b + c (`AUDIT.md` nahoře); staré scénáře do
@@ -27,11 +27,11 @@
   až po Ondřejově výslovném souhlasu; do té doby dostává `dist/index.html` jako soubor.
 - Ondřej hlásil 21:11, že se artefakt nespustil („Error creating WebGL context“), a 23:26, že se spustí, ale **pohled je
   bílý** (Intel HD 520, kontext se ztratí v prvním snímku). Příčina neznámá. **První úkol další sešny:**
-  `HLASENI_2026-11-28_HD520.md` (rozbor, co chtít od Ondřeje, plán opravy – návrh D-057). Na naší straně zatím D-048.
+  `docs/HLASENI_2026-11-28_HD520.md` (rozbor, co chtít od Ondřeje, plán opravy – návrh D-057). Na naší straně zatím D-048.
 - Předávka sešny 27.–28. 11.: projekt `claude/FireLab_predavka_2026-11-28_cast1.md` … `_cast3.md`.
 - Testy: fyzika 116, kouřové T0 a T3 všech 39 scénářů, UI, rozložení (dpr 1–3), start bez WebGL, zvuk, xEngine.
 - Otevřené otázky pro Ondřeje a plán iterace 8: `AUDIT.md` (první oddíl), `TODO.md` („Otevřené po iteraci 7“).
-- Číst navíc: `ANALYZA_2026-11-28.md`, `RESERSE_HRY.md`, `MODEL.md` §9–14.
+- Číst navíc: `docs/ANALYZA_2026-11-28.md`, `RESERSE_HRY.md`, `MODEL.md` §9–14.
 
 ## Stav po iteraci 6 (2026-11-27 večer)
 - `main`: 23bac35 (iterace 6: kód a dokumenty), 27d1ac9 (dataset). Artefakt FireLab verze `1795804912-6128`.
@@ -55,7 +55,7 @@
 > CLAUDE.md, STRATEGIE.md, TODO.md, AUDIT.md a DECISIONS.md. Předávka z 2026-11-28 je v projektu
 > `claude/FireLab_predavka_2026-11-28_cast1.md` … `_cast3.md` – přečti ji celou.
 > Stav: iterace 7 hotová v `main` (39 scénářů, jádro bez grafiky, zbraně, hašení, následky), v artefaktu je jen stará verze.
-> První úkol: `HLASENI_2026-11-28_HD520.md` – na mém notebooku (Intel HD 520) je pohled bílý, grafický kontext se ztratí
+> První úkol: `docs/HLASENI_2026-11-28_HD520.md` – na mém notebooku (Intel HD 520) je pohled bílý, grafický kontext se ztratí
 > v prvním snímku. Udělej pojistku proti smyčce znovunačítání, diagnostický start, šetrný první snímek a nouzovou cestu,
 > otestuj a pošli mi soubor; do veřejného artefaktu publikuj až po mém výslovném souhlasu.
 > Potom pokračuj podle AUDIT.md (iterace 8) a mých odpovědí na otázky z předávky. Na konci mi dej 3–5 otázek a/b.

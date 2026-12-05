@@ -404,7 +404,7 @@ hořlavé materiály. Oheň, který se šíří podle hořlavosti materiálu …
 - Stopy na zdi (`WallSoot`) se násobí osvětlením (obloha, slunce, oheň); bez toho ve tmě svítily.
 
 ### D-057 · 2026-11-29 · Bílé plátno na Intel HD 520: bake po buňkách, obnova bez načítání, diagnostika, šetrný režim
-- Příčina (★4, `HLASENI_2026-11-28_HD520.md`, rozuzlení): bake atlasu flipbooků byl jedno kreslení přes 2048 × 1024 px
+- Příčina (★4, `docs/HLASENI_2026-11-28_HD520.md`, rozuzlení): bake atlasu flipbooků byl jedno kreslení přes 2048 × 1024 px
   (~140× snímek T0, jedna buňka ~1×). Na HD 520 přesáhlo 2 s hlídače Windows → reset grafiky (DXGI_ERROR_DEVICE_HUNG), ztráta kontextu.
   Po první obnově chyběl atlas (render target three.js neobnoví) → žádné plameny ani kouř; po přepnutí kvality znovu bake
   → druhý reset → bílé plátno.
@@ -421,3 +421,15 @@ hořlavé materiály. Oheň, který se šíří podle hořlavosti materiálu …
   snímků (4 × > 250 ms → o stupeň níž; na softwarovém kreslení vypnutý, `?gov=0`).
 - Nezkoušeno: osmibitová plocha bez hloubkové textury a Lambert místo Standard (původní návrh nouzové cesty) – podle
   příčiny nejsou potřeba; vrátit se k nim, kdyby šetrný režim na HD 520 nestačil.
+
+### D-058 · 2026-12-05 · Standardy STANDARDS, etapa S2; konec cyklu importů scénářů
+- Ondřej (2026-12-05): projekty se řídí skillem sw-standardy (repo `OndrejKaplan-DRM/STANDARDS`); FireLab jako první
+  zkouška „mávnutí proutkem“. Etapa **S2 Produkt** (veřejný artefakt, dlouhý vývoj, víc sešen).
+- Audit před: křivka 39/47/68 % (cíl 25/50/75 %). Opraveno bez zásahu do vzhledu a fyziky: `project.json` (profily T0–T5
+  odkazem na `tiers.js`), deník `.std/`, `CREDITS.md`, `CHANGELOG.md`, datovaná hlášení do `docs/`, výjimka pro verzovaný
+  `dist/` (xEngine ho bere jako submodul) v `project.json` → `std.dist_committed`.
+- Kód: `fireRows`/`fmtW` do `src/scenarios/rows.js` (cyklus `index.js` ↔ `iter6.js` ↔ `iter7.js`); `index.js` je dál
+  re-exportuje, `ui.js` beze změny. `npm test` (39 scénářů), `test:ui`, `test:physics` zelené.
+- Falešné poplachy auditu (opraví se ve skillu, ne tady): ořez dt (`dt = Math.min(raw, 0.1)` v `App.loop`), hlavičkový
+  komentář s ukázkou v `src/index.js`.
+- Zbylý dluh do iterace 8 nebo později: viz `TODO.md` → Standardy.

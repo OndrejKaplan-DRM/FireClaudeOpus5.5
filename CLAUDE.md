@@ -11,15 +11,22 @@ Cizí data se nepoužívají (povolené by byly jen CC0 šablony – zatím žá
 ## Navázání a plán
 - Postup a zásady: `STRATEGIE.md`. Plán další iterace (projít každý objekt, texturu, fyziku i průběh): `AUDIT.md`.
   Jak začít novou sešnu (repo, GitHub, artefakt, startovní prompt): `NAVAZANI.md`. Reference: `REFERENCE.md`.
-- Bílé plátno na Intel HD 520 (`HLASENI_2026-11-28_HD520.md`): příčina nalezena a opravena 2026-11-29 (D-057, bake po
+- Bílé plátno na Intel HD 520 (`docs/HLASENI_2026-11-28_HD520.md`): příčina nalezena a opravena 2026-11-29 (D-057, bake po
   buňkách); **čeká na ověření na Ondřejově notebooku**. Kdyby to nestačilo: `?diag=1` → protokol od Ondřeje.
 - Stav k 2026-11-29: iterace 1–7 hotové + D-057. Iterace 7 = jádro bez grafiky, zbraně, hašení, následky; 39 scénářů, 36 assetů.
   Iterace 8 podle Ondřeje (29. 11.): (a) ověření na hardwaru a dotažení pěti scénářů + (b) stavebnice scény a export
   + (c) vzhled (vektory pohybu, osvětlení kouře); staré scénáře (auto, dům, stoh, les) převést na jeden popis a dát do jedné
   skupiny, všechny zachovat. Plán: `AUDIT.md`, `TODO.md`.
   Artefakt je **veřejný**: novou verzi publikovat jen po výslovném souhlasu Ondřeje v dané sešně (D-055).
-- Obecný model (jeden popis ohně a výbuchu, přestup tepla, vznícení, následky): **`MODEL.md`**. Analýza tématu: `ANALYZA_2026-11-27.md`.
-  Kritika iterace 6, zobecnění a plán: `ANALYZA_2026-11-28.md`. Co řešily hry a enginy: `RESERSE_HRY.md`.
+- Obecný model (jeden popis ohně a výbuchu, přestup tepla, vznícení, následky): **`MODEL.md`**. Analýza tématu: `docs/ANALYZA_2026-11-27.md`.
+  Kritika iterace 6, zobecnění a plán: `docs/ANALYZA_2026-11-28.md`. Co řešily hry a enginy: `RESERSE_HRY.md`.
+
+## Standardy (STANDARDS)
+Projekt se řídí skillem sw-standardy: https://github.com/OndrejKaplan-DRM/STANDARDS (etapa S2, D-058).
+- Na začátku sešny: `.std/lessons.md` a Varování v `.std/digest.md`; `python3 <STANDARDS>/scripts/std.py session start "co dnes" --repo .`
+- Pokus, rozhodnutí, příčina chyby → `std.py log …` hned. Rozhodnutí dál i do `DECISIONS.md`.
+- Před commitem `std.py check . --ratchet` (nesmí se nic zhoršit). Konec sešny: `std.py session end "…" --repo .` a kopie
+  `.std/journal.jsonl` do `STANDARDS/denik/journal/firelab.jsonl` (stálé pravidlo, bez ptaní).
 
 ## Jak spustit
 ```bash

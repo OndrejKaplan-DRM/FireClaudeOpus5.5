@@ -8865,6 +8865,25 @@ function forestDetail(ctx, { flora, arr, fuel, seed = 1 }) {
   };
 }
 
+// src/scenarios/rows.js
+var fmtW = (q) => q >= 1e6 ? (q / 1e6).toFixed(2) + " MW" : q >= 1e3 ? (q / 1e3).toFixed(1) + " kW" : q.toFixed(0) + " W";
+var deg = (r) => (r * 180 / Math.PI).toFixed(0) + "\xB0";
+function fireRows(src, label = "") {
+  const ph = src.ph || src.physics(0), f = src.fuel, p = label ? label + ": " : "";
+  return [
+    [p + "Palivo", f.name, `\u0394Hc ${(f.dHc / 1e6).toFixed(1)} MJ/kg`],
+    [p + "Tepeln\xFD v\xFDkon Q", fmtW(ph.Q), "model sc\xE9n\xE1\u0159e"],
+    [p + "V\xFD\u0161ka plamene L", ph.L.toFixed(ph.L < 1 ? 3 : 2) + " m", src.o.L ? "m\u011B\u0159en\xE1 hodnota" : "Heskestad \u26055"],
+    [p + "N\xE1klon plamene", deg(ph.tilt.theta) + `  (u* = ${ph.tilt.us.toFixed(2)})`, "AGA \u26054"],
+    [p + "Teplota sv\xEDtiv\xE9 z\xF3ny", ph.T.toFixed(0) + " K", "pyrometrie saz\xED \u26053"],
+    [p + "Pulzace plamene", ph.fp.toFixed(1) + " Hz", "Cetegen & Ahmed \u26054"],
+    [p + "Optick\xE1 tl. kou\u0159e \u03C4", ph.tau.toFixed(2), "Mulholland \u03C3s \u26053"],
+    [p + "Ekvivalen\u010Dn\xED pom\u011Br \u03A6", ph.vent.phi.toFixed(2) + `  saze \xD7${ph.vent.sootMul.toFixed(2)}`, "Tewarson \u26052"],
+    [p + "V\xFDt\u011B\u017Eek saz\xED / CO", (f.ys * ph.vent.sootMul).toFixed(3) + " / " + Math.max(f.yCO, ph.vent.coYield).toFixed(3) + " kg/kg", "SFPE \u26053"],
+    [p + "Sv\xEDtivost", ph.I < 1e4 ? ph.I.toFixed(1) + " cd" : (ph.I / 1e3).toFixed(0) + " kcd", "odhad \u26052"]
+  ];
+}
+
 // src/scenarios/iter6.js
 import * as THREE24 from "three";
 var V2 = (x, y, z) => new THREE24.Vector3(x, y, z);
@@ -10589,23 +10608,6 @@ var ITER7_SPECIAL = [
 
 // src/scenarios/index.js
 var V5 = (x, y, z) => new THREE27.Vector3(x, y, z);
-var fmtW = (q) => q >= 1e6 ? (q / 1e6).toFixed(2) + " MW" : q >= 1e3 ? (q / 1e3).toFixed(1) + " kW" : q.toFixed(0) + " W";
-var deg = (r) => (r * 180 / Math.PI).toFixed(0) + "\xB0";
-function fireRows(src, label = "") {
-  const ph = src.ph || src.physics(0), f = src.fuel, p = label ? label + ": " : "";
-  return [
-    [p + "Palivo", f.name, `\u0394Hc ${(f.dHc / 1e6).toFixed(1)} MJ/kg`],
-    [p + "Tepeln\xFD v\xFDkon Q", fmtW(ph.Q), "model sc\xE9n\xE1\u0159e"],
-    [p + "V\xFD\u0161ka plamene L", ph.L.toFixed(ph.L < 1 ? 3 : 2) + " m", src.o.L ? "m\u011B\u0159en\xE1 hodnota" : "Heskestad \u26055"],
-    [p + "N\xE1klon plamene", deg(ph.tilt.theta) + `  (u* = ${ph.tilt.us.toFixed(2)})`, "AGA \u26054"],
-    [p + "Teplota sv\xEDtiv\xE9 z\xF3ny", ph.T.toFixed(0) + " K", "pyrometrie saz\xED \u26053"],
-    [p + "Pulzace plamene", ph.fp.toFixed(1) + " Hz", "Cetegen & Ahmed \u26054"],
-    [p + "Optick\xE1 tl. kou\u0159e \u03C4", ph.tau.toFixed(2), "Mulholland \u03C3s \u26053"],
-    [p + "Ekvivalen\u010Dn\xED pom\u011Br \u03A6", ph.vent.phi.toFixed(2) + `  saze \xD7${ph.vent.sootMul.toFixed(2)}`, "Tewarson \u26052"],
-    [p + "V\xFDt\u011B\u017Eek saz\xED / CO", (f.ys * ph.vent.sootMul).toFixed(3) + " / " + Math.max(f.yCO, ph.vent.coYield).toFixed(3) + " kg/kg", "SFPE \u26053"],
-    [p + "Sv\xEDtivost", ph.I < 1e4 ? ph.I.toFixed(1) + " cd" : (ph.I / 1e3).toFixed(0) + " kcd", "odhad \u26052"]
-  ];
-}
 function blastRows2(W, label = "TNT ekv.") {
   return [
     [label, W >= 1 ? W.toFixed(1) + " kg" : (W * 1e3).toFixed(0) + " g", "Kinney\u2013Graham \u26054"],
